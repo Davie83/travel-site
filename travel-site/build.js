@@ -1067,9 +1067,18 @@ function seoulMapData() {
   if (!_seoulMapData) _seoulMapData = JSON.parse(fs.readFileSync(path.join(CONTENT, 'seoul-map.json'), 'utf8'));
   return _seoulMapData;
 }
+let _areaMapData = null;
+function areaMapData(regionSlug) {
+  if (!_areaMapData) {
+    _areaMapData = JSON.parse(fs.readFileSync(path.join(CONTENT, 'area-maps.json'), 'utf8'));
+    _areaMapData.seoul = seoulMapData();
+  }
+  return _areaMapData[regionSlug] || null;
+}
 function areaMapHTML(regionSlug, inRegion, base, code, t) {
-  if (regionSlug !== 'seoul') return '';
-  const M = seoulMapData();
+  const M = areaMapData(regionSlug);
+  if (!M) return '';
+  const isSeoul = regionSlug === 'seoul';
   const d = localeDir(code);
   const e = escapeHtml;
   const proj = (lat, lng) => [M.T.x0 + M.T.kx * lng, M.T.y0 - M.T.ky * lat];
@@ -1084,10 +1093,8 @@ function areaMapHTML(regionSlug, inRegion, base, code, t) {
   if (areas.length < 2) return '';
   const r1 = x => Math.round(x * 10) / 10;
 
-  // 구 다각형이 핀을 품고 있으면 강조색
-  const inside = (pt, poly) => {
-    const n = (poly.match(/-?[0-9.]+/g) || []).map(Number); const q = [];
-    for (let i = 0; i + 1 < n.length; i += 2) q.push([n[i], n[i + 1]]);
+  // 시·군·구 다각형이 핀을 품고 있으면 강조색 (여러 조각은 하나라도 품으면)
+  const inRing = (pt, q) => {
     let c = false;
     for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
       const xi = q[i][0], yi = q[i][1], xj = q[j][0], yj = q[j][1];
@@ -1095,26 +1102,46 @@ function areaMapHTML(regionSlug, inRegion, base, code, t) {
     }
     return c;
   };
+  const inside = (pt, dstr) => dstr.split('M').filter(Boolean).some(seg => {
+    const n = (seg.match(/-?[0-9.]+/g) || []).map(Number); const q = [];
+    for (let i = 0; i + 1 < n.length; i += 2) q.push([n[i], n[i + 1]]);
+    return inRing(pt, q);
+  });
   const guSvg = M.gu.map((g, i) => {
     const has = areas.some(a => a.xy && inside(a.xy, g.d));
     return '<path class="g' + (i % 5) + (has ? ' has' : '') + '" d="' + g.d + '"/>';
   }).join('');
 
+  // 보기 영역
+  let full, zoom = null;
+  if (isSeoul) {
+    const pad0 = 50;
+    full = [M.bbox[0] - pad0, M.bbox[1] - pad0, M.bbox[2] - M.bbox[0] + 2 * pad0, M.bbox[3] - M.bbox[1] + 2 * pad0];
+    const c1 = proj(37.595, 126.895), c2 = proj(37.525, 127.03);
+    const zw = c2[0] - c1[0], zh = zw * full[3] / full[2];
+    zoom = [c1[0], (c1[1] + c2[1]) / 2 - zh / 2, zw, zh];
+  } else {
+    full = M.view;
+  }
+  // 핀·라벨 크기 — 지도가 화면에 그려지는 배율이 낮으면(세로로 긴 지역) 핀을 키워 글자가 읽히게 합니다
+  const shownScale = Math.min(880 / full[2], 700 / full[3]);
+  const ps = isSeoul ? 1 : Math.max(1, Math.min(2.2, 0.64 / shownScale));
+
   // 핀 라벨 겹침 피하기 — 아래/위/오른쪽/왼쪽 순으로 비어 있는 자리를 고릅니다
   const FS = 24;
-  const wOf = s => Array.from(s).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? FS : FS * 0.58), 0);
+  const wOf = s => Array.from(s).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? FS : FS * 0.58), 0) * ps;
   const placed = [];
   const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
   const pins = areas.filter(a => a.xy).sort((a, b) => b.n - a.n).map(a => {
-    const x = a.xy[0], y = a.xy[1], w = wOf(a.name) + 12;
-    const pinBox = [x - 22, y - 56, x + 22, y + 4];
+    const x = a.xy[0], y = a.xy[1], w = wOf(a.name) + 12 * ps, s = ps;
+    const pinBox = [x - 22 * s, y - 56 * s, x + 22 * s, y + 4 * s];
     const spots = [
-      { dx: 0, dy: 30, anchor: 'middle', box: [x - w / 2, y + 6, x + w / 2, y + 36] },
-      { dx: 0, dy: -64, anchor: 'middle', box: [x - w / 2, y - 92, x + w / 2, y - 60] },
-      { dx: 26, dy: -22, anchor: 'start', box: [x + 24, y - 44, x + 24 + w, y - 12] },
-      { dx: -26, dy: -22, anchor: 'end', box: [x - 24 - w, y - 44, x - 24, y - 12] }
+      { dx: 0, dy: 30, anchor: 'middle', box: [x - w / 2, y + 6 * s, x + w / 2, y + 36 * s] },
+      { dx: 0, dy: -64, anchor: 'middle', box: [x - w / 2, y - 92 * s, x + w / 2, y - 60 * s] },
+      { dx: 26, dy: -22, anchor: 'start', box: [x + 24 * s, y - 44 * s, x + 24 * s + w, y - 12 * s] },
+      { dx: -26, dy: -22, anchor: 'end', box: [x - 24 * s - w, y - 44 * s, x - 24 * s, y - 12 * s] }
     ];
-    let pick = spots.find(s => !placed.some(b => hit(s.box, b)) && !placed.some(b => hit(pinBox, b))) || spots[0];
+    const pick = spots.find(sp => !placed.some(b => hit(sp.box, b)) && !placed.some(b => hit(pinBox, b))) || spots[0];
     placed.push(pick.box, pinBox);
     a.spot = pick;
     return a;
@@ -1126,23 +1153,14 @@ function areaMapHTML(regionSlug, inRegion, base, code, t) {
       '<g class="pb"><path class="pd" d="M0 0L-12 -25A20 20 0 1 1 12 -25Z"/><text class="pn" x="0" y="-27" text-anchor="middle">' + a.n + '</text></g>' +
       '<text class="pl" x="' + a.spot.dx + '" y="' + a.spot.dy + '" text-anchor="' + a.spot.anchor + '">' + e(a.name) + '</text></a>';
   }).join('');
-
-  // 보기 영역: 전체 / 도심 확대(경위도 박스)
-  const pad = 50;
-  const full = [M.bbox[0] - pad, M.bbox[1] - pad, M.bbox[2] - M.bbox[0] + 2 * pad, M.bbox[3] - M.bbox[1] + 2 * pad];
-  const c1 = proj(37.595, 126.895), c2 = proj(37.525, 127.03);
-  const zw = c2[0] - c1[0], zh = zw * full[3] / full[2];
-  const zcy = (c1[1] + c2[1]) / 2;
-  const zoom = [c1[0], zcy - zh / 2, zw, zh];
   const view = a => a.map(r1).join(' ');
 
-  const river = '<path class="rv-w" d="' + M.river + '"/><path class="rv" d="' + M.river + '"/><path class="rv-f" d="' + M.river + '"/>';
-  const svg = '<svg class="areamap-svg" viewBox="' + view(full) + '" data-full="' + view(full) + '" data-zoom="' + view(zoom) + '" role="img" aria-label="' + e(t.areaMapTitle) + '" xmlns="http://www.w3.org/2000/svg">' +
+  const river = M.river ? '<g class="river" aria-hidden="true" filter="url(#am-rough)"><path class="rv-w" d="' + M.river + '"/><path class="rv" d="' + M.river + '"/><path class="rv-f" d="' + M.river + '"/></g>' : '';
+  const svg = '<svg class="areamap-svg" viewBox="' + view(full) + '" data-full="' + view(full) + '"' + (zoom ? ' data-zoom="' + view(zoom) + '"' : '') + ' style="--ps:' + r1(ps) + '" role="img" aria-label="' + e(t.areaMapTitle) + '" xmlns="http://www.w3.org/2000/svg">' +
     '<defs><filter id="am-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs>' +
     '<rect class="sea" x="' + r1(full[0]) + '" y="' + r1(full[1]) + '" width="' + r1(full[2]) + '" height="' + r1(full[3]) + '"/>' +
     '<g class="land" filter="url(#am-rough)">' + M.land.map(p => '<path d="' + p + '"/>').join('') + '</g>' +
-    '<g class="gus" filter="url(#am-rough)">' + guSvg + '</g>' +
-    '<g class="river" aria-hidden="true" filter="url(#am-rough)">' + river + '</g>' +
+    '<g class="gus" filter="url(#am-rough)">' + guSvg + '</g>' + river +
     '<g class="pins">' + pinSvg + '</g></svg>';
 
   // 오른쪽 동네 목록 + "동네 묶음" 타일 (둘 다 진짜 링크 — 지도를 못 쓰는 환경·검색엔진용)
@@ -1164,7 +1182,7 @@ function areaMapHTML(regionSlug, inRegion, base, code, t) {
     '    <input type="radio" name="amv" id="amv-map" class="amv" checked><input type="radio" name="amv" id="amv-tiles" class="amv">\n' +
     '    <div class="amtabs"><label for="amv-map">' + e(t.areaMapTabMap) + '</label><label for="amv-tiles">' + e(t.areaMapTabTiles) + '</label></div>\n' +
     '    <div class="am-pane am-map">\n' +
-    '      <div class="am-canvas">' + svg + '<button type="button" class="am-zoom" data-in="' + e(t.areaMapZoomIn) + '" data-out="' + e(t.areaMapZoomOut) + '" aria-pressed="false">' + e(t.areaMapZoomIn) + '</button></div>\n' +
+    '      <div class="am-canvas">' + svg + (zoom ? '<button type="button" class="am-zoom" data-in="' + e(t.areaMapZoomIn) + '" data-out="' + e(t.areaMapZoomOut) + '" aria-pressed="false">' + e(t.areaMapZoomIn) + '</button>' : '') + '</div>\n' +
     '      <ul class="am-list">' + list + '</ul>\n' +
     '    </div>\n' +
     '    <div class="am-pane am-tiles"><div class="rtiles atiles">' + tiles + '</div></div>\n' +

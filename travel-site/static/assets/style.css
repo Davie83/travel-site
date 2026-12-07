@@ -2499,7 +2499,7 @@ body:has(.hero-band) .langs{margin-left:auto;}
 #amv-tiles:checked ~ .am-tiles{display:block;}
 .am-map{grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start;}
 .am-canvas{position:relative;border-radius:18px;overflow:hidden;background:var(--map-sea);box-shadow:0 2px 0 var(--line);}
-.areamap-svg{display:block;width:100%;height:auto;max-height:640px;--ps:1;}
+.areamap-svg{display:block;width:100%;height:auto;max-height:700px;--ps:1;}
 .areamap-svg .sea{fill:var(--map-sea);}
 .areamap-svg .land path{fill:var(--map-land);stroke:var(--map-edge);stroke-width:1.5;}
 .areamap-svg .gus path{stroke:var(--map-edge);stroke-width:2.2;stroke-linejoin:round;}

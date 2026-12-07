@@ -14,7 +14,7 @@ lng: 127.001688
 addr: 서울 종로구 종로 214
 closed: none
 spicy: 1
-subway: 1 종로5가 8
+subway: 1 종로5가
 order: 백숙칼국수 주세요
 orderRoman: Baeksuk kalguksu juseyo
 info:

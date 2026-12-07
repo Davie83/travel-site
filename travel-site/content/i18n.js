@@ -46,6 +46,18 @@ module.exports = {
     },
 
     findByRegion: '지역으로 찾기',
+
+    heroTitle: '오늘, 한국에서 뭐 먹을까요?',
+
+    heroFlagLabel: '이런 곳만 보기',
+
+    heroFlags: { mild: '전혀 안 매운', walk5: '역에서 도보 5분', order: '주문 문장 있는', nopo: '노포' },
+
+    homeRegionsTitle: '지역별로 둘러보기',
+
+    homeMapTitle: '지도와 내 주변',
+
+    viewAll: '전체 보기',
     mapTabRegion: '지역별',
     mapTabNearby: '내 주변',
     pickAll:    '전체',
@@ -66,10 +78,10 @@ module.exports = {
        라멘"·"근처" 같은 구체적인 표현인데 제목엔 그 단어가 아예 없어서 (Sep 2026,
        GSC 분석) 추가했습니다. */
     genreTitles: {
-      'korean-hangover-soup': '해장국·복국 맛집 — 직접 가본 곳만',
-      'korean-sashimi': '회·횟집 맛집 — 직접 가본 곳만',
-      'gomtang-seolleongtang': '곰탕·설렁탕 맛집 — 직접 가본 곳만',
-      'korean-set-meals': '백반·정식·쌈밥 맛집 — 직접 가본 곳만',
+      'korean-hangover-soup': '해장국/복국 맛집 — 직접 가본 곳만',
+      'korean-sashimi': '회/횟집 맛집 — 직접 가본 곳만',
+      'gomtang-seolleongtang': '곰탕/설렁탕 맛집 — 직접 가본 곳만',
+      'korean-set-meals': '백반/정식/쌈밥 맛집 — 직접 가본 곳만',
       'japanese-in-korea': '서울 돈코츠 라멘 맛집 — 직접 가본 곳만'
     },
     genreIntros: {
@@ -142,9 +154,9 @@ module.exports = {
     spicyAria:  (n, name) => `매운맛 5단계 중 ${n}단계 — ${name}`,
     tipsTitle: '한국 여행 준비 — 도착 첫날 막히는 것들',
     tipsDesc:  '교통카드는 어디서 사고, 환전은 어디가 유리하고, 구글 지도가 왜 길찾기를 못 하는지. 실제로 필요한 것만 모았습니다.',
-    tipsTags:  'K-ETA · 교통카드 · 환전 · 1330',
+    tipsTags:  'K-ETA / 교통카드 / 환전 / 1330',
     tipsCta:   '여행 팁 보기',
-    tipsNudge: '한국이 처음이라면 — 교통카드·현금·길찾기부터',
+    tipsNudge: '한국이 처음이라면 — 교통카드 / 현금 / 길찾기부터',
     tipsTocHeading: '항목별로 보기',
     tipsAllLabel:   '← 여행 팁 전체 보기',
     regionCount:  n => `전체 ${n}개 지역`,
@@ -167,10 +179,10 @@ module.exports = {
     mapZoomIn:      '확대',
     mapZoomOut:     '축소',
     mapPanelNote:   '위치 감각을 보여주는 약식 지도입니다 — 실제 지도가 아닙니다.',
-    mapPanelAttrib: '지도 © OpenStreetMap 기여자 ·',
+    mapPanelAttrib: '지도 © OpenStreetMap 기여자 /',
     guideBackSuffix: '전체 글 보기',
     guideBannerLabel: '이 동네 맛집 모음 보기',
-    searchPlaceholder: '지역·음식 검색 (예: 제주, 삼겹살, 국밥)',
+    searchPlaceholder: '지역 / 음식 검색 (예: 제주, 삼겹살, 국밥)',
     searchGo:      '검색',
     searchTitle:   '검색 결과',
     searchCountTpl: '{n}개가 검색되었습니다',
@@ -223,7 +235,7 @@ module.exports = {
     savedRemove:   '목록에서 지우기',
     savedOthers:   '아직 저장하지 않은 글',
     authorBy:      '글쓴이',
-    authorCred:    '구글 지도 지역 가이드 · 레벨 {level} · 사진 누적 조회 {views}회 이상',
+    authorCred:    '구글 지도 지역 가이드 / 레벨 {level} / 사진 누적 조회 {views}회 이상',
     routeTitle:    '내 동선',
     routeHint:     '저장한 곳이 순서대로 동선이 됩니다. 위아래로 옮겨 순서를 바꾸세요.',
     routeSort:     '가까운 순서로',
@@ -290,6 +302,18 @@ module.exports = {
     },
 
     findByRegion: 'Browse by region',
+
+    heroTitle: 'What should you eat in Korea today?',
+
+    heroFlagLabel: 'Show only',
+
+    heroFlags: { mild: 'Not spicy at all', walk5: '5-min walk from a station', order: 'Has an order phrase', nopo: 'Old-school spots' },
+
+    homeRegionsTitle: 'Browse by region',
+
+    homeMapTitle: 'Map and near me',
+
+    viewAll: 'View all',
     mapTabRegion: 'By region',
     mapTabNearby: 'Near me',
     pickAll:    'All',
@@ -385,7 +409,7 @@ module.exports = {
     spicyAria:  (n, name) => `Spice level ${n} of 5 — ${name}`,
     tipsTitle: 'Korea travel basics — what trips people up on day one',
     tipsDesc:  'Where to buy a transit card, where the exchange rate is actually good, and why Google Maps cannot give you driving directions here. Only what you will really need.',
-    tipsTags:  'K-ETA · Transit card · Exchange · 1330',
+    tipsTags:  'K-ETA / Transit card / Exchange / 1330',
     tipsCta:   'Read the travel tips',
     tipsNudge: 'First time in Korea? T-money, cash, and getting around',
     tipsTocHeading: 'Browse by topic',
@@ -410,7 +434,7 @@ module.exports = {
     mapZoomIn:      'Zoom in',
     mapZoomOut:     'Zoom out',
     mapPanelNote:   'A rough sketch map for a sense of distance — not an actual map.',
-    mapPanelAttrib: 'Map © OpenStreetMap contributors ·',
+    mapPanelAttrib: 'Map © OpenStreetMap contributors /',
     guideBackSuffix: 'see all posts',
     guideBannerLabel: 'See our picks for this neighborhood',
     searchPlaceholder: 'Search a place or food (e.g. Jeju, Korean BBQ, gukbap)',
@@ -466,7 +490,7 @@ module.exports = {
     savedRemove:   'Remove from list',
     savedOthers:   'Not saved yet',
     authorBy:      'Written by',
-    authorCred:    'Google Maps Local Guide · Level {level} · {views}+ photo views',
+    authorCred:    'Google Maps Local Guide / Level {level} / {views}+ photo views',
     routeTitle:    'My route',
     routeHint:     'Saved places become your route, in order. Move them up or down to reorder.',
     routeSort:     'Sort by distance',
@@ -533,6 +557,18 @@ module.exports = {
     },
 
     findByRegion: '地域から探す',
+
+    heroTitle: '今日、韓国で何を食べますか？',
+
+    heroFlagLabel: '条件で絞る',
+
+    heroFlags: { mild: '全然辛くない', walk5: '駅から徒歩5分', order: '注文フレーズつき', nopo: '老舗' },
+
+    homeRegionsTitle: '地域から探す',
+
+    homeMapTitle: '地図と現在地',
+
+    viewAll: 'すべて見る',
     mapTabRegion: '地域別',
     mapTabNearby: '近く',
     pickAll:    'すべて',
@@ -550,15 +586,15 @@ module.exports = {
     genreIntroTpl: '実際に足を運んで書いた{name}の記録が{count}件です。星の数ではなく、価格帯・注文方法・辛さの度合い・観光客が座って居心地よいかを書いています。対象地域は{regions}で、下のボタンで絞り込めます。',
     genreTitles: {
       'korean-hangover-soup': '韓国の二日酔いスープ（ヘジャンクク）、実際に食べた店',
-      'korean-sashimi': '韓国の刺身・活魚の店、実際に行った店',
-      'gomtang-seolleongtang': 'コムタン・ソルロンタンの店、実際に食べた店',
-      'korean-set-meals': '韓国の定食（ペクパン・サムパプ）、実際に行った店',
+      'korean-sashimi': '韓国の刺身/活魚の店、実際に行った店',
+      'gomtang-seolleongtang': 'コムタン/ソルロンタンの店、実際に食べた店',
+      'korean-set-meals': '韓国の定食（ペクパン/サムパプ）、実際に行った店',
       'japanese-in-korea': 'ソウルの豚骨ラーメン店 — 実際に行った店だけ',
-      'bars-makgeolli':    '韓国の鍋料理・市場グルメ・マッコリ',
+      'bars-makgeolli':    '韓国の鍋料理/市場グルメ/マッコリ',
       'chinese-korean':    '韓国式中華のおすすめ',
       'korean-bbq':        '韓国式BBQ(焼肉)のおすすめ',
       'korean-noodles':    '韓国の麺料理',
-      'korean-seafood':    '韓国の魚介・海鮮グルメ',
+      'korean-seafood':    '韓国の魚介/海鮮グルメ',
       'korean-dumplings':  '韓国のマンドゥ(餃子)'
     },
     genreIntros: {
@@ -631,7 +667,7 @@ module.exports = {
     spicyAria:  (n, name) => `辛さ 5段階中 ${n} — ${name}`,
     tipsTitle: '韓国旅行の基本 — 到着初日につまずくこと',
     tipsDesc:  '交通カードはどこで買うか、両替はどこが有利か、Googleマップがなぜ道案内できないか。実際に必要なものだけ集めました。',
-    tipsTags:  'K-ETA · 交通カード · 両替 · 1330',
+    tipsTags:  'K-ETA / 交通カード / 両替 / 1330',
     tipsCta:   '旅行のヒントを見る',
     tipsNudge: '韓国が初めてなら — 交通カード・現金・道案内から',
     tipsTocHeading: 'トピック別に見る',
@@ -656,7 +692,7 @@ module.exports = {
     mapZoomIn:      '拡大',
     mapZoomOut:     '縮小',
     mapPanelNote:   '距離感をつかむための略図です — 実際の地図ではありません。',
-    mapPanelAttrib: '地図 © OpenStreetMap コントリビューター ·',
+    mapPanelAttrib: '地図 © OpenStreetMap コントリビューター /',
     guideBackSuffix: 'の記事をすべて見る',
     guideBannerLabel: 'このエリアのおすすめまとめを見る',
     searchPlaceholder: '地域・料理で検索（例：済州、サムギョプサル、クッパ）',
@@ -712,7 +748,7 @@ module.exports = {
     savedRemove:   'リストから削除',
     savedOthers:   'まだ保存していない記事',
     authorBy:      '書いた人',
-    authorCred:    'Google マップ ローカルガイド · レベル{level} · 写真の累計閲覧 {views} 回以上',
+    authorCred:    'Google マップ ローカルガイド / レベル{level} / 写真の累計閲覧 {views} 回以上',
     routeTitle:    'ルート',
     routeHint:     '保存した場所が順番にルートになります。上下に動かして順番を変えてください。',
     routeSort:     '近い順に',
@@ -779,6 +815,18 @@ module.exports = {
     },
 
     findByRegion: '按地區瀏覽',
+
+    heroTitle: '今天，在韓國吃什麼好呢？',
+
+    heroFlagLabel: '只看這類',
+
+    heroFlags: { mild: '完全不辣', walk5: '離站步行5分鐘', order: '附點餐用語', nopo: '老店' },
+
+    homeRegionsTitle: '依地區瀏覽',
+
+    homeMapTitle: '地圖與附近',
+
+    viewAll: '查看全部',
     mapTabRegion: '依地區',
     mapTabNearby: '我附近',
     pickAll:    '全部',
@@ -797,8 +845,8 @@ module.exports = {
     genreTitles: {
       'korean-hangover-soup': '韓式解酒湯（해장국），親自吃過的店',
       'korean-sashimi': '韓國生魚片與生魚蓋飯餐廳，親自去過的店',
-      'gomtang-seolleongtang': '牛骨湯（곰탕·설렁탕）名店，親自吃過的店',
-      'korean-set-meals': '韓式定食（백반·정식·쌈밥），親自去過的店',
+      'gomtang-seolleongtang': '牛骨湯（곰탕/설렁탕）名店，親自吃過的店',
+      'korean-set-meals': '韓式定食（백반/정식/쌈밥），親自去過的店',
       'japanese-in-korea': '首爾豚骨拉麵店 — 只收實際去過的店',
       'bars-makgeolli':    '韓式火鍋、市場小吃與馬格利',
       'chinese-korean':    '韓式中餐推薦',
@@ -877,9 +925,9 @@ module.exports = {
     spicyAria:  (n, name) => `辣度 5級中的第 ${n} 級 — ${name}`,
     tipsTitle: '韓國旅遊基礎 — 抵達第一天最容易卡住的事',
     tipsDesc:  '交通卡在哪裡買、換錢在哪裡划算、Google 地圖為什麼不能導航。只收錄真正需要的內容。',
-    tipsTags:  'K-ETA · 交通卡 · 換錢 · 1330',
+    tipsTags:  'K-ETA / 交通卡 / 換錢 / 1330',
     tipsCta:   '查看旅遊須知',
-    tipsNudge: '第一次來韓國？先看交通卡·現金·找路',
+    tipsNudge: '第一次來韓國？先看交通卡 / 現金 / 找路',
     tipsTocHeading: '按主題瀏覽',
     tipsAllLabel:   '← 返回全部旅遊須知',
     regionCount:  n => `共 ${n} 個地區`,
@@ -902,7 +950,7 @@ module.exports = {
     mapZoomIn:      '放大',
     mapZoomOut:     '縮小',
     mapPanelNote:   '這是幫助掌握距離感的示意圖 — 並非實際地圖。',
-    mapPanelAttrib: '地圖 © OpenStreetMap 貢獻者 ·',
+    mapPanelAttrib: '地圖 © OpenStreetMap 貢獻者 /',
     guideBackSuffix: '全部文章',
     guideBannerLabel: '看這個街區的精選推薦',
     searchPlaceholder: '搜尋地區或料理（例：濟州、韓式烤肉、湯飯）',
@@ -958,7 +1006,7 @@ module.exports = {
     savedRemove:   '從清單中移除',
     savedOthers:   '還沒有收藏的文章',
     authorBy:      '撰稿者',
-    authorCred:    'Google 地圖在地嚮導 · 等級 {level} · 相片累計瀏覽 {views} 次以上',
+    authorCred:    'Google 地圖在地嚮導 / 等級 {level} / 相片累計瀏覽 {views} 次以上',
     routeTitle:    '我的路線',
     routeHint:     '收藏的地點會按順序變成路線。用上下箭頭調整順序。',
     routeSort:     '按距離排序',

@@ -56,7 +56,7 @@ module.exports = {
      인접한 지역 간 색 차이를 수치로 검증한 값이니 임의로 바꾸면
      붙어 있는 지역이 같은 색으로 보일 수 있습니다.                */
   regions: [
-    { slug: 'seoul',       color: '#312a7e', colorDark: '#827adc',   // 남색
+    { slug: 'seoul',       color: '#b5442a', colorDark: '#e27d5f',   // 2026-12 개편: 지역색 없음(포인트 색 하나)
       names: { ko: '서울',      en: 'Seoul',              ja: 'ソウル',   zh: '首爾' },
       seoTitle: { ko: '서울 맛집·여행 가이드', en: 'Seoul Food & Travel Guide', ja: 'ソウルのグルメ・観光ガイド', zh: '首爾美食與景點指南' },   // <title> 전용 (Oct 2026 — 지역 제목에 검색 의도 추가). H1 은 그대로
       intro: {
@@ -83,14 +83,14 @@ module.exports = {
             en: 'Namdaemun is built around the veterans of Namdaemun Market — naengmyeon, home-style set meals, braised hairtail and sashimi sets scattered through the market alleys. Inside are Buwon Myeonok (second-floor naengmyeon and dumpling soup), Ujeong Sikdang (home-style set meals), Honam Sikdang in the braised-hairtail alley, and Maknae Hoejip (a sashimi set served only at weekday lunch); toward the market\'s Sejong-daero entrance there\'s Szimpatikus, Korean-ingredient Western food. The market alleys are hard to find the first time — check the name on the map before you go in.',
             ja: '南大門は南大門市場の老舗が集まる地区で、冷麺・ペクバン・太刀魚の煮付け・刺身定食が市場の路地に点在しています。市場の中にはプウォンミョノク（2階の冷麺・餃子スープ）、ウジョンシクタン（ペクバン）、太刀魚の煮付け横丁のホナムシクタン、平日ランチだけのマンネフェッチプ（刺身定食）があり、市場の世宗大路側の入口には韓国食材の洋食シンポティクシがあります。市場の路地は最初は見つけにくいので、地図で店名を確認してから入ってください。',
             zh: '南大門是南大門市場老店聚集的地方，冷麵、家常定食、燉白帶魚、生魚片定食散落在市場巷子裡。市場裡有富元麵屋（二樓的冷麵、餃子湯）、友情食堂（家常定食）、燉白帶魚巷的湖南食堂，還有只在平日午餐供應的老么生魚片家（生魚片定食）；市場世宗大路一側的入口有用韓國食材做的西餐 SZIMPATIKUS。市場巷子第一次不好找，進去前先在地圖上確認店名。' } },
-        { slug: 'gwanghwamun',  names: { ko: '광화문·서대문', en: 'Gwanghwamun & Seodaemun', ja: '光化門・西大門', zh: '光化門·西大門' },
+        { slug: 'gwanghwamun',  names: { ko: '광화문/서대문', en: 'Gwanghwamun & Seodaemun', ja: '光化門/西大門', zh: '光化門/西大門' },
           intro: {
             ko: '광화문·서대문은 정동길과 서대문역, 서촌, 광화문 일대를 아우릅니다. 코리아나호텔 25층 루프탑의 달빛야장(한돈세트 4인 15만 원, 2026.10 기준), 정동길의 양식당 어반가든, 서대문역 가까운 막썰이회와 돈의문 도조커피, 서대문 백년가게 평양옥의 닭곰탕, 서촌 골목의 해산물집 서촌계단집을 다녀왔습니다.\n**동선 팁** — 낮에는 막썰이회의 점심정식이나 평양옥의 닭곰탕, 식후 커피는 도조커피로 이어가고, 밤에는 달빛야장에서 광화문 야경을 보며 한잔하는 흐름이 가능합니다. 도조커피는 직장인 상권이라 혼자 조용히 있기는 어렵습니다.',
             en: 'Gwanghwamun & Seodaemun covers Jeongdong-gil, Seodaemun Station, Seochon and the Gwanghwamun area. I have visited Dalbit Yajang on the 25th-floor rooftop of Koreana Hotel (the Hando pork set is 150,000 KRW for four, as of Oct 2026), Urban Garden, a Western restaurant on Jeongdong-gil, Maksseorihoe near Seodaemun Station and Dozo Coffee in Donuimun, the chicken gomtang at Pyeongyangok, a Seodaemun shop certified by Seoul as a Baengnyeon Gage (long-established shop), and Seochon Gyedanjip, a seafood place in a Seochon alley.\n**Route tips** — by day you can have the lunch set at Maksseorihoe or the chicken gomtang at Pyeongyangok and follow with coffee at Dozo Coffee, and at night have a drink at Dalbit Yajang with the Gwanghwamun night view. Dozo Coffee is in an office district, so a quiet seat alone is hard to find.',
             ja: '光化門・西大門は貞洞路、西大門駅、西村、光化門エリアを含みます。コリアナホテル25階ルーフトップのダルビッ・ヤジャン（韓豚セット4人15万ウォン、2026年10月時点）、貞洞路の洋食店アーバンガーデン、西大門駅近くのマクソリフェ西大門と敦義門のDOZO COFFEE 敦義門店、西大門の百年店ピョンヤンオクの鶏コムタン、西村の路地の海鮮店ソチョン階段家に行きました。\n**動線のヒント** — 昼はマクソリフェのランチ定食やピョンヤンオクの鶏コムタン、食後のコーヒーはDOZO COFFEEへ、夜はダルビッ・ヤジャンで光化門の夜景を見ながら一杯、という流れが可能です。DOZO COFFEEはオフィス街なので、一人で静かに過ごすのは難しいです。',
             zh: '光化門·西大門涵蓋貞洞路、西大門站、西村與光化門一帶。我去過的有：코리아나호텔 달빛야장（Koreana Hotel Dalbit Yajang）25 樓頂樓的韓豚套餐（4 人 15 萬韓元，截至2026年10月）、貞洞路的西餐廳 Urban Garden、西大門站附近的 막썰이회（Maksseorihoe）、敦義門的 DOZO COFFEE 敦義門店、西大門獲首爾市認證為「百年店鋪」的平壤屋的雞肉곰탕，以及西村巷弄裡的海鮮店西村階梯家。\n**動線小提醒** — 白天可以吃 막썰이회的午餐套餐或平壤屋的雞肉곰탕，飯後去 DOZO COFFEE 喝咖啡；晚上到 달빛야장一邊看光化門夜景一邊小酌。DOZO COFFEE 位於上班族商圈，很難一個人安靜地坐著。'
           } },
-        { slug: 'jongno',       names: { ko: '종로·을지로', en: 'Jongno & Euljiro',       ja: '鍾路・乙支路',  zh: '鍾路·乙支路' },
+        { slug: 'jongno',       names: { ko: '종로/을지로', en: 'Jongno & Euljiro',       ja: '鍾路/乙支路',  zh: '鍾路/乙支路' },
           intro: {
             ko: '종로·을지로는 을지로3가 노포와 익선동 한옥 골목이 붙어 있는 구간으로, 순대국·LA갈비 같은 노포와 한옥 디저트, 꼼장어 소금구이가 함께 있습니다. 산수갑산 순대국, 시골집 LA갈비처럼 오래된 집에서 저녁을 먹고 익선동 동백양과점에서 수플레로 마무리하거나, 종각역 앞 공평동꼼장어에서 자정까지 소주 한잔 걸치는 식으로 묶기 좋습니다. 을지로 골목은 간판이 작으니 상호를 확인하고 찾으세요.',
             en: 'Jongno & Euljiro runs from the veteran sundae-guk and LA-galbi houses of Euljiro 3-ga into the hanok dessert alleys of Ikseondong, with salt-grilled hagfish (kkomjangeo) thrown in. It pairs well: dinner at an old place — Sansu Gapsan for sundae-guk, Sigoljip for LA-galbi — then either soufflé pancakes at Dongbaek Yanggwajeom in Ikseondong, or grilled hagfish and soju until midnight at Gongpyeongdong Kkomjangeo by Jonggak Station. Euljiro signs are small, so go by the name.',
@@ -114,21 +114,21 @@ module.exports = {
             en: 'Mapo centres on the grill houses, offal spots and converted-house cafes around Mapo Station and Gongdeok. There is Cheongchun Gurakbu (beef tripe and intestine) in the Mapo galbi alley, Urban Mungtigi (thick-cut raw beef) by Mapo Station, and Hongbak Agujjim and Mapo Yangji Seolleongtang in Gongdeok, plus Seosan Kkotge for a booking-only soy-marinated crab set and Cheongeoram for beef tripe hot pot with a clean vegetable broth — then coffee at Fritz Dohwa, in a converted Western-style house. Mapo Sogeumgui, Cheongeoram and Hongbak Agujjim are closed Sundays.',
             ja: '麻浦は麻浦駅・孔徳エリアの焼肉店やホルモン店、洋館を改装したカフェが集まる地区です。麻浦カルビ横丁のチョンチュングラクブ（ヤン・テチャン）、麻浦駅のオーバンムンティギ（厚切りの生牛肉）、孔徳のホンバクアグチムと麻浦ヤンジソルロンタン、予約制のカンジャンケジャン定食ソサンコッケ、野菜だしですっきりしたコプチャン鍋のチョンオラムがあり、洋館を改装したフリッツ桃花店でコーヒーをしめにできます。麻浦塩焼き・チョンオラム・ホンバクアグチムは日曜が休みです。',
             zh: '麻浦以麻浦站、孔德一帶的烤肉店、牛腸店和老洋房改的咖啡館為主。麻浦排骨巷的青春俱樂部（牛腸、牛肚），麻浦站的 Urban Mungtigi（厚切生牛肉），孔德的洪博鮟鱇魚和麻浦陽支雪濃湯，還有需要預約的醬油蟹套餐瑞山花蟹、湯頭靠蔬菜熬得清爽的青於藍牛腸火鍋，最後可以在老洋房改的 Fritz 桃花店喝杯咖啡收尾。麻浦鹽烤、青於藍、洪博鮟鱇魚週日公休。' } },
-        { slug: 'gwangjin',     names: { ko: '광진·건대',  en: 'Gwangjin & Konkuk Univ.', ja: '広津・建大',   zh: '廣津·建大' } },
-        { slug: 'seongdong',    names: { ko: '성동·왕십리', en: 'Seongdong & Wangsimni',  ja: '城東・往十里',  zh: '城東·往十里' } },
-        { slug: 'itaewon',      names: { ko: '이태원·한남', en: 'Itaewon & Hannam',       ja: '梨泰院・漢南',  zh: '梨泰院·漢南' } },
-        { slug: 'gangnam',      names: { ko: '강남·서초',  en: 'Gangnam & Seocho',       ja: '江南・瑞草',    zh: '江南·瑞草' },
+        { slug: 'gwangjin',     names: { ko: '광진/건대',  en: 'Gwangjin & Konkuk Univ.', ja: '広津/建大',   zh: '廣津/建大' } },
+        { slug: 'seongdong',    names: { ko: '성동/왕십리', en: 'Seongdong & Wangsimni',  ja: '城東/往十里',  zh: '城東/往十里' } },
+        { slug: 'itaewon',      names: { ko: '이태원/한남', en: 'Itaewon & Hannam',       ja: '梨泰院/漢南',  zh: '梨泰院/漢南' } },
+        { slug: 'gangnam',      names: { ko: '강남/서초',  en: 'Gangnam & Seocho',       ja: '江南/瑞草',    zh: '江南/瑞草' },
           intro: {
             ko: '강남·서초는 역삼역과 테헤란로 일대가 중심이고, 신사동과 서초·양재까지 이어집니다. 센터필드 지하의 한국집(1952년부터 이어온 전주비빔밥)과 바로 옆 테라로사, 역삼 논현로 골목의 르와조(산미 없이 진한 드립커피), 테헤란로의 대우부대찌개, 역삼역 3번 출구 인근의 바스버거, 진상횟집의 와다백반, 바게트케이의 바게트, 신사동 파 니엔테, 양재의 영동족발까지 직접 다녀왔습니다.\n**동선 팁** — 점심은 한국집·대우부대찌개·진상횟집이 역삼역 일대에 모여 있고, 식후 커피는 테라로사나 르와조로 이어가기 좋습니다. 바게트케이는 아침 7시부터 열고, 진상횟집은 일요일에 쉽니다(2026.10 기준).',
             en: 'Gangnam & Seocho centres on Yeoksam Station and Teheran-ro, and reaches out to Sinsa-dong, Seocho and Yangjae. I have visited Hankookjip (Jeonju bibimbap, a tradition since 1952) in the Centerfield basement and Terarosa next door, Loiseau on a Nonhyeon-ro side street (rich drip coffee without acidity), Daewoo Budae-jjigae on Teheran-ro, Bas Burger near Exit 3 of Yeoksam Station, the wada baekban at Jinsang Hoetjip, the baguettes at Baguette K, Far Niente in Sinsa-dong and Yeongdong Jokbal in Yangjae.\n**Route tips** — Hankookjip, Daewoo Budae-jjigae and Jinsang Hoetjip are close together around Yeoksam Station for lunch, and Terarosa or Loiseau work for coffee afterwards. Baguette K opens at 7:00 AM and Jinsang Hoetjip is closed on Sundays (as of Oct 2026).',
             ja: '江南・瑞草は駅三駅とテヘラン路周辺が中心で、新沙洞、瑞草、良才まで続きます。センターフィールド地下のハングッチプ（1952年から続く全州ビビンバ）とすぐ隣のテラロサ、ノニョン路の路地のロワゾー（酸味がなく濃いドリップコーヒー）、テヘラン路のテウ部隊チゲ、駅三駅3番出口近くのバスバーガー、チンサンフェッチプのワダペクパン、バゲット・ケーのバゲット、新沙洞のファー・ニエンテ、良才のヨンドンチョッパルまで実際に行きました。\n**動線のヒント** — ランチはハングッチプ・テウ部隊チゲ・チンサンフェッチプが駅三駅周辺に集まっていて、食後のコーヒーはテラロサやロワゾーがおすすめです。バゲット・ケーは午前7時から開き、チンサンフェッチプは日曜休みです（2026年10月時点）。',
             zh: '江南·瑞草以驛三站和德黑蘭路一帶為中心，延伸到新沙洞、瑞草與良才。我親自去過 Centerfield 地下的韓國家（한국집，1952年起的全州拌飯）和隔壁的 TERAROSA、論峴路巷子裡的 L’OISEAU（不酸而濃郁的手沖咖啡）、德黑蘭路的大宇部隊鍋、驛三站3號出口附近的 BAS BURGER、진상횟집（Jinsang Hoetjip）的 와다백반、바게트케이（Baguette K）的法棍、新沙洞的 Far Niente，以及良才的 영동족발（Yeongdong Jokbal）。\n**動線小提醒** — 午餐的韓國家、大宇部隊鍋和 진상횟집都集中在驛三站一帶，飯後的咖啡可以接著去 TERAROSA 或 L’OISEAU。바게트케이 7:00 開門，진상횟집週日公休（截至2026年10月）。'
           } },
-        { slug: 'magok',        names: { ko: '강서·마곡',  en: 'Gangseo & Magok',        ja: '江西・麻谷',    zh: '江西·麻谷' } },
+        { slug: 'magok',        names: { ko: '강서/마곡',  en: 'Gangseo & Magok',        ja: '江西/麻谷',    zh: '江西/麻谷' } },
         { slug: 'gangbuk',      names: { ko: '강북',       en: 'Gangbuk',                ja: '江北',          zh: '江北' } }
       ] },
-    { slug: 'gyeonggi',    color: '#884096', colorDark: '#d5a4df',   // 보라
-      names: { ko: '경기·인천', en: 'Gyeonggi & Incheon', ja: '京畿・仁川', zh: '京畿·仁川' },
+    { slug: 'gyeonggi',    color: '#b5442a', colorDark: '#e27d5f',   // 2026-12 개편: 지역색 없음(포인트 색 하나)
+      names: { ko: '경기/인천', en: 'Gyeonggi & Incheon', ja: '京畿/仁川', zh: '京畿/仁川' },
       seoTitle: { ko: '경기·인천 맛집·여행 가이드', en: 'Gyeonggi & Incheon Food and Travel Guide', ja: '京畿・仁川のグルメ・観光ガイド', zh: '京畿·仁川美食與景點指南' },   // <title> 전용 (Oct 2026 — 지역 제목에 검색 의도 추가). H1 은 그대로
       intro: {
         ko: '서울 바깥으로 반나절이면 닿는 경기·인천을 모았습니다. 인천 연안부두 오성식당의 밴댕이회무침, 영종도 파라다이스시티의 스파 씨메르, 강화도의 숯불 생선구이·강화풍물시장·동막해수욕장, 김포 대곶의 약산손두부, 가평의 잣순두부, 고양의 장작 통닭구이처럼 그 지역에서만 제대로 먹는 음식과 시간을 보내기 좋은 곳이 있습니다.\n**동선 팁** — 강화도는 섬이라 대중교통보다 차가 훨씬 편합니다. 초지대교를 건너기 전에 약산손두부에서 아침을 먹고, 섬 초입의 생선구이로 점심을 이으면 동선이 자연스럽습니다. 인천 연안부두는 지하철이 없어 인천역에서 버스로 가거나 자차·택시가 편합니다.',
@@ -154,7 +154,7 @@ module.exports = {
         { slug: 'goyang',   names: { ko: '고양',   en: 'Goyang',         ja: '高陽',   zh: '高陽' } },
         { slug: 'gimpo',    names: { ko: '김포',   en: 'Gimpo',          ja: '金浦',   zh: '金浦' } }
       ] },
-    { slug: 'gangwon',     color: '#2a6984', colorDark: '#7cc1de',   // 청록
+    { slug: 'gangwon',     color: '#b5442a', colorDark: '#e27d5f',   // 2026-12 개편: 지역색 없음(포인트 색 하나)
       names: { ko: '강원',      en: 'Gangwon',            ja: '江原',     zh: '江原' },
       seoTitle: { ko: '강원 맛집·여행 가이드', en: 'Gangwon Food & Travel Guide', ja: '江原のグルメ・観光ガイド', zh: '江原美食與景點指南' },   // <title> 전용 (Oct 2026 — 지역 제목에 검색 의도 추가). H1 은 그대로
       intro: {
@@ -169,7 +169,7 @@ module.exports = {
         { slug: 'yangyang',  names: { ko: '양양', en: 'Yangyang',  ja: '襄陽', zh: '襄陽' } },
         { slug: 'jumunjin',  names: { ko: '주문진', en: 'Jumunjin', ja: '注文津', zh: '注文津' } }
       ] },
-    { slug: 'chungcheong', color: '#498235', colorDark: '#9fd98c',   // 초록
+    { slug: 'chungcheong', color: '#b5442a', colorDark: '#e27d5f',   // 2026-12 개편: 지역색 없음(포인트 색 하나)
       names: { ko: '충청',      en: 'Chungcheong',        ja: '忠清',     zh: '忠清' },
       seoTitle: { ko: '충청 맛집·여행 가이드', en: 'Chungcheong Food & Travel Guide', ja: '忠清のグルメ・観光ガイド', zh: '忠清美食與景點指南' },   // <title> 전용 (Oct 2026 — 지역 제목에 검색 의도 추가). H1 은 그대로
       intro: {
@@ -182,7 +182,7 @@ module.exports = {
         { slug: 'chungbuk', names: { ko: '충북', en: 'Chungbuk', ja: '忠北', zh: '忠北' } },
         { slug: 'chungnam', names: { ko: '충남', en: 'Chungnam', ja: '忠南', zh: '忠南' } }
       ] },
-    { slug: 'jeolla',      color: '#998329', colorDark: '#e7d488',   // 황금
+    { slug: 'jeolla',      color: '#b5442a', colorDark: '#e27d5f',   // 2026-12 개편: 지역색 없음(포인트 색 하나)
       names: { ko: '전라',      en: 'Jeolla',             ja: '全羅',     zh: '全羅' },
       seoTitle: { ko: '전라 맛집·여행 가이드', en: 'Jeolla Food & Travel Guide', ja: '全羅のグルメ・観光ガイド', zh: '全羅美食與景點指南' },   // <title> 전용 (Oct 2026 — 지역 제목에 검색 의도 추가). H1 은 그대로
       intro: {
@@ -200,7 +200,7 @@ module.exports = {
           } },
         { slug: 'jeonnam', names: { ko: '전남광주', en: 'Jeonnam-Gwangju', ja: '全南光州', zh: '全南光州' } }
       ] },
-    { slug: 'gyeongsang',  color: '#993633', colorDark: '#e39996',   // 벽돌
+    { slug: 'gyeongsang',  color: '#b5442a', colorDark: '#e27d5f',   // 2026-12 개편: 지역색 없음(포인트 색 하나)
       names: { ko: '경상',      en: 'Gyeongsang',         ja: '慶尚',     zh: '慶尚' },
       seoTitle: { ko: '경상 맛집·여행 가이드', en: 'Gyeongsang Food & Travel Guide', ja: '慶尚のグルメ・観光ガイド', zh: '慶尚美食與景點指南' },   // <title> 전용 (Oct 2026 — 지역 제목에 검색 의도 추가). H1 은 그대로
       intro: {
@@ -214,7 +214,7 @@ module.exports = {
         { slug: 'jinhae',   names: { ko: '진해', en: 'Jinhae',   ja: '鎮海', zh: '鎮海' } },
         { slug: 'daegu',    names: { ko: '대구', en: 'Daegu',    ja: '大邱', zh: '大邱' } }
       ] },
-    { slug: 'busan',       color: '#257e77', colorDark: '#72dfd6',   // 바다
+    { slug: 'busan',       color: '#b5442a', colorDark: '#e27d5f',   // 2026-12 개편: 지역색 없음(포인트 색 하나)
       names: { ko: '부산',      en: 'Busan',              ja: '釜山',     zh: '釜山' },
       seoTitle: { ko: '부산 맛집·여행 가이드', en: 'Busan Food & Travel Guide', ja: '釜山のグルメ・観光ガイド', zh: '釜山美食與景點指南' },   // <title> 전용 (Oct 2026 — 지역 제목에 검색 의도 추가). H1 은 그대로
       intro: {
@@ -228,7 +228,7 @@ module.exports = {
         { slug: 'yeongdo',   names: { ko: '영도',   en: 'Yeongdo',   ja: '影島',   zh: '影島' } },
         { slug: 'busan-station', names: { ko: '부산역', en: 'Busan Station', ja: '釜山駅', zh: '釜山站' } }
       ] },
-    { slug: 'jeju',        color: '#c25e10', colorDark: '#f5a45a',   // 감귤
+    { slug: 'jeju',        color: '#b5442a', colorDark: '#e27d5f',   // 2026-12 개편: 지역색 없음(포인트 색 하나)
       names: { ko: '제주',      en: 'Jeju',               ja: '済州',     zh: '濟州' },
       seoTitle: { ko: '제주 맛집·여행 가이드', en: 'Jeju Food & Travel Guide', ja: '済州のグルメ・観光ガイド', zh: '濟州美食與景點指南' },   // <title> 전용 (Oct 2026 — 지역 제목에 검색 의도 추가). H1 은 그대로
       intro: {
@@ -286,17 +286,17 @@ module.exports = {
       stops: ['seoul-hadongkwan', 'seoul-gangbyeon-seojae', 'seoul-mutan'] },
 
     { slug: 'yeouido-ifc',
-      names: { ko: '여의도·IFC — 콩국수 점심과 여의도 저녁 한 상',
+      names: { ko: '여의도/IFC — 콩국수 점심과 여의도 저녁 한 상',
                en: 'Yeouido & IFC — cold-noodle lunch, then dinner around the mall',
-               ja: '汝矣島・IFC — コングクスのランチ、夜はモール周辺で一膳',
-               zh: '汝矣島·IFC — 豆漿麵午餐，晚餐在商場周邊' },
+               ja: '汝矣島/IFC — コングクスのランチ、夜はモール周辺で一膳',
+               zh: '汝矣島/IFC — 豆漿麵午餐，晚餐在商場周邊' },
       stops: ['seoul-jinjujip-kongguksu', 'seoul-konthai-yeouido', 'seoul-sinseung-banjeom'] },
 
     { slug: 'myeongdong-namsan',
-      names: { ko: '명동·남산 — 점심 나물비빔밥, 카페, 저녁 칼국수, 야식 뼈숯불',
+      names: { ko: '명동/남산 — 점심 나물비빔밥, 카페, 저녁 칼국수, 야식 뼈숯불',
                en: 'Myeongdong & Namsan — bibimbap lunch, a cafe stop, kalguksu for dinner, then grilled bones late-night',
-               ja: '明洞・南山 — 昼はナムルビビンバ、カフェ、夜はカルグクス、深夜は骨付き炭火',
-               zh: '明洞·南山 — 午餐野菜拌飯、咖啡、晚餐刀切麵、消夜骨頭炭烤' },
+               ja: '明洞/南山 — 昼はナムルビビンバ、カフェ、夜はカルグクス、深夜は骨付き炭火',
+               zh: '明洞/南山 — 午餐野菜拌飯、咖啡、晚餐刀切麵、消夜骨頭炭烤' },
       stops: ['seoul-mokmyeoksanbang', 'seoul-tailor-coffee', 'seoul-myeongdong-gyoja', 'seoul-myeongdong-shindonggung'] },
 
     { slug: 'namdaemun-market',
@@ -307,24 +307,24 @@ module.exports = {
       stops: ['seoul-honam-sikdang', 'seoul-maknae-hoejip', 'seoul-buwon-myeonok'] },
 
     { slug: 'mapo-station',
-      names: { ko: '마포 — 마포역 고깃집·생소고기와 양옥 카페',
+      names: { ko: '마포 — 마포역 고깃집/생소고기와 양옥 카페',
                en: 'Mapo — grills and raw beef by Mapo Station, then a converted-house cafe',
-               ja: '麻浦 — 麻浦駅の焼肉・生牛肉と洋館カフェ',
+               ja: '麻浦 — 麻浦駅の焼肉/生牛肉と洋館カフェ',
                zh: '麻浦 — 麻浦站的烤肉、生牛肉，加老洋房咖啡' },
       stops: ['seoul-cheongchun-gurakbu', 'seoul-urban-mungtigi', 'seoul-fritz-dohwa'] },
 
     { slug: 'euljiro-ikseon',
-      names: { ko: '을지로·익선동 — 노포 순대국·LA갈비에서 익선동 디저트',
+      names: { ko: '을지로/익선동 — 노포 순대국/LA갈비에서 익선동 디저트',
                en: 'Euljiro & Ikseondong — veteran sundae-guk and LA-galbi, then Ikseondong dessert',
-               ja: '乙支路・益善洞 — 老舗のスンデクッパ・LAカルビから益善洞のデザート',
-               zh: '乙支路·益善洞 — 老店血腸湯、LA排骨，再到益善洞甜點' },
+               ja: '乙支路/益善洞 — 老舗のスンデクッパ/LAカルビから益善洞のデザート',
+               zh: '乙支路/益善洞 — 老店血腸湯、LA排骨，再到益善洞甜點' },
       stops: ['seoul-sansu-gapsan', 'seoul-sigoljip', 'seoul-dongbaek-yanggwajeom'] },
 
     { slug: 'yeoksam-teheran',
       names: { ko: '역삼 테헤란로 — 점심 비빔밥, 커피 한 잔, 저녁 수제버거',
                en: 'Yeoksam, Teheran-ro — bibimbap lunch, a coffee break, then burgers for dinner',
-               ja: '駅三・テヘラン路 — 昼はビビンバ、コーヒー休憩、夜はハンバーガー',
-               zh: '驛三・德黑蘭路 — 午餐拌飯、咖啡小憩、晚餐手作漢堡' },
+               ja: '駅三/テヘラン路 — 昼はビビンバ、コーヒー休憩、夜はハンバーガー',
+               zh: '驛三/德黑蘭路 — 午餐拌飯、咖啡小憩、晚餐手作漢堡' },
       stops: ['seoul-hankookjip-centerfield', 'seoul-terarosa-yeoksam', 'seoul-basburger-yeoksam'] },
 
     { slug: 'hongdae-night',
@@ -335,10 +335,10 @@ module.exports = {
       stops: ['seoul-roofcatme-hongdae', 'seoul-kimnkim-daege', 'seoul-hakata-bunko'] },
 
     { slug: 'yeongdeungpo-dangsan',
-      names: { ko: '영등포·당산 — 쌀국수와 한강 산책, 저녁 숙성회',
+      names: { ko: '영등포/당산 — 쌀국수와 한강 산책, 저녁 숙성회',
                en: 'Yeongdeungpo & Dangsan — pho, a walk by the Han River, then aged sashimi for dinner',
-               ja: '永登浦・堂山 — フォーと漢江散歩、夜は熟成刺身',
-               zh: '永登浦·堂山 — 河粉配漢江散步，晚餐熟成生魚片' },
+               ja: '永登浦/堂山 — フォーと漢江散歩、夜は熟成刺身',
+               zh: '永登浦/堂山 — 河粉配漢江散步，晚餐熟成生魚片' },
       stops: ['seoul-pho-ong-nam', 'seoul-dorimhang'] },
 
     { slug: 'jeju-west',
@@ -367,7 +367,7 @@ module.exports = {
     { slug: 'jeju-city-market-day',
       names: { ko: '제주시 오일장 날 — 시장 구경, 점심은 미풍해장국 또는 대춘해장국(월요일 휴무), 저녁 전복솥밥 정식',
                en: 'Jeju City on a market day — the five-day market, lunch at Mipung or Daechun Haejangguk (Daechun is closed Mondays), abalone pot-rice set for dinner',
-               ja: '済州市の五日市の日 — 市場散策、昼はミプン・ヘジャンククかテチュンヘジャンクク（テチュンは月曜休み）、夜はアワビ釜飯定食',
+               ja: '済州市の五日市の日 — 市場散策、昼はミプン/ヘジャンククかテチュンヘジャンクク（テチュンは月曜休み）、夜はアワビ釜飯定食',
                zh: '濟州市的市集日 — 逛五日市集、午餐吃미풍해장국（Mipung）或대춘해장국（Daechun，週一公休）、晚餐鮑魚石鍋飯定食' },
       stops: ['jeju-oiljang', 'jeju-mipung-haejangguk', 'jeju-daechun-haejangguk', 'jeju-jangmo-siktak'] },
 
@@ -602,11 +602,11 @@ module.exports = {
        글까지 걸리는 걸 막기 위해서입니다. 화면 표시(제목·배지)는 그대로 "국밥·탕"
        "냉면·국수" 를 씁니다 — names 는 안 건드립니다. */
     { slug: 'korean-soup',      emoji: '🍲',
-      names: { ko: '국밥·탕',    en: 'Korean Soup & Gukbap', ja: 'クッパ・スープ', zh: '湯飯' },
+      names: { ko: '국밥/탕',    en: 'Korean Soup & Gukbap', ja: 'クッパ/スープ', zh: '湯飯' },
       searchNames: { ko: '', en: '', ja: '', zh: '' },
       tags:  ['국밥', '곰탕', '돼지국밥', '순대국', '순대국밥', '복국', '감자탕', '해장', '설렁탕', '도가니탕', '부대찌개', '콩나물국밥'] },
     { slug: 'korean-noodles',   emoji: '🍜',
-      names: { ko: '냉면·국수',  en: 'Korean Noodles',    ja: '韓国の麺',      zh: '韓式麵食' },
+      names: { ko: '냉면/국수',  en: 'Korean Noodles',    ja: '韓国の麺',      zh: '韓式麵食' },
       searchNames: { ko: '', en: '', ja: '', zh: '' },
       tags:  ['냉면', '막국수', '콩국수', '국수', '칼국수', '퍼'] },
     { slug: 'chinese-korean',   emoji: '🥢',
@@ -617,7 +617,7 @@ module.exports = {
        "라멘" 검색에 걸리는 걸 막습니다 (Sep 2026, 홈 히어로 인기검색어
        칩 추가하면서 제주나기·쯔루하시 후게츠가 걸리는 걸 발견). */
     { slug: 'japanese-in-korea', emoji: '🍥',
-      names: { ko: '라멘·일식',  en: 'Ramen & Japanese',  ja: 'ラーメン・和食', zh: '拉麵·日料' },
+      names: { ko: '라멘/일식',  en: 'Ramen & Japanese',  ja: 'ラーメン/和食', zh: '拉麵/日料' },
       searchNames: { ko: '일식', en: 'Japanese', ja: '和食', zh: '日式' },
       tags:  ['라멘', '돈코츠', '일식', '오코노미야끼', '야끼소바'] },
     /* 만두 — 만두가 간판인 집만. 라멘집의 '교자', 중식집의 '군만두'(사이드)는 제외하려고
@@ -629,10 +629,10 @@ module.exports = {
       names: { ko: '비빔밥',     en: 'Bibimbap',          ja: 'ビビンバ',      zh: '拌飯' },
       tags:  ['비빔밥', '육회비빔밥'] },
     { slug: 'western',          emoji: '🍽️',
-      names: { ko: '양식·레스토랑', en: 'Western & Restaurants', ja: '洋食・レストラン', zh: '西餐·餐廳' },
+      names: { ko: '양식/레스토랑', en: 'Western & Restaurants', ja: '洋食/レストラン', zh: '西餐/餐廳' },
       tags:  ['양식', '파스타', '뇨끼', '리조또', '그라탕', '스테이크', '멕시칸', '타코', '파히타', '와인뷔페', '퓨전', '피자'] },
     { slug: 'cafe-dessert',     emoji: '☕',
-      names: { ko: '카페·디저트', en: 'Cafes & Dessert',  ja: 'カフェ・スイーツ', zh: '咖啡·甜點' },
+      names: { ko: '카페/디저트', en: 'Cafes & Dessert',  ja: 'カフェ/スイーツ', zh: '咖啡/甜點' },
       tags:  ['카페', '드립커피', '디저트', '베이커리', '수플레', '팬케이크'] },
     /* 한식 — 특정 장르에 안 걸리는 한식 몇 개(곱창전골·시장 음식)를 담습니다.
        slug 는 예전 주소를 살리려고 그대로 둡니다 (표시 이름만 '한식'). */
@@ -646,15 +646,15 @@ module.exports = {
       names: { ko: '해장국', en: 'Korean Hangover Soup', ja: '二日酔いスープ', zh: '解酒湯' },
       tags:  ['해장국', '해장', '내장탕'] },
     { slug: 'korean-sashimi',       emoji: '🐟',
-      names: { ko: '회·횟집', en: 'Korean Sashimi', ja: '刺身・活魚', zh: '生魚片' },
+      names: { ko: '회/횟집', en: 'Korean Sashimi', ja: '刺身/活魚', zh: '生魚片' },
       searchNames: { ko: '회', en: 'Sashimi', ja: '刺身', zh: '生魚片' },
       tags:  ['회', '숙성회', '모둠회', '회덮밥', '횟집', '물회', '사시미', '우니'] },
     { slug: 'gomtang-seolleongtang', emoji: '🍜',
-      names: { ko: '곰탕·설렁탕', en: 'Gomtang & Seolleongtang', ja: 'コムタン・ソルロンタン', zh: '牛骨湯' },
+      names: { ko: '곰탕/설렁탕', en: 'Gomtang & Seolleongtang', ja: 'コムタン/ソルロンタン', zh: '牛骨湯' },
       searchNames: { ko: '', en: '', ja: '', zh: '' },
       tags:  ['곰탕', '설렁탕', '도가니탕'] },
     { slug: 'korean-set-meals',     emoji: '🍱',
-      names: { ko: '백반·정식', en: 'Korean Set Meals', ja: '韓国の定食', zh: '韓式定食' },
+      names: { ko: '백반/정식', en: 'Korean Set Meals', ja: '韓国の定食', zh: '韓式定食' },
       searchNames: { ko: '', en: '', ja: '', zh: '' },
       tags:  ['백반', '정식', '쌈밥'] }
 

@@ -25,11 +25,12 @@
     const tabBox   = document.querySelector(`.rtabs[data-target="${grid.id}"]`);
     const pickBox  = document.querySelector(`.picks[data-target="${grid.id}"]`);
     const genreBox = document.querySelector(`.gchips[data-target="${grid.id}"]`);
+    const flagBox  = document.querySelector(`.flags[data-target="${grid.id}"]`);
 
-    if (!input && !chipBox && !tabBox && !pickBox && !genreBox) return;   // 관련 글 목록 등은 그대로 둡니다
+    if (!input && !chipBox && !tabBox && !pickBox && !genreBox && !flagBox) return;   // 관련 글 목록 등은 그대로 둡니다
 
     // 검색어 · 지역 · 카테고리 · 장르 · 소문난/끌리는 을 함께 기억합니다 (하나를 바꿔도 나머지가 풀리지 않음)
-    const state = { keyword: '', region: 'all', area: 'all', cat: 'all', genre: 'all', pick: 'all' };
+    const state = { keyword: '', region: 'all', area: 'all', cat: 'all', genre: 'all', pick: 'all', flag: 'all' };
     const hasLimit = grid.classList.contains('limit-4');
     let sorted = false;   // 검색 관련도 순으로 재정렬한 상태인지
 
@@ -63,7 +64,7 @@
     function apply() {
       const kw = state.keyword.trim().toLowerCase();
       const terms = kw ? kw.split(/\s+/).filter(Boolean) : [];
-      const filtering = !!kw || state.region !== 'all' || state.area !== 'all' || state.cat !== 'all' || state.genre !== 'all' || state.pick !== 'all';
+      const filtering = !!kw || state.region !== 'all' || state.area !== 'all' || state.cat !== 'all' || state.genre !== 'all' || state.pick !== 'all' || state.flag !== 'all';
       let shown = 0;
       const hits = [];
 
@@ -73,7 +74,8 @@
         const okCat    = state.cat    === 'all' || card.dataset.cat    === state.cat;
         const okGenre  = state.genre  === 'all' || card.dataset.genre  === state.genre;
         const okPick   = state.pick   === 'all' || card.dataset.pick   === state.pick;
-        const sc       = (okRegion && okArea && okCat && okGenre && okPick) ? kwScore(card, terms) : 0;
+        const okFlag   = state.flag === 'all' || (' ' + (card.dataset.flags || '') + ' ').indexOf(' ' + state.flag + ' ') !== -1;
+        const sc       = (okRegion && okArea && okCat && okGenre && okPick && okFlag) ? kwScore(card, terms) : 0;
         card.hidden = !(sc > 0);
         if (sc > 0) { shown++; if (kw) hits.push({ c: card, s: sc }); }
       });
@@ -213,6 +215,20 @@
         if (state.genre !== 'all') resetCat();
         paintGenreBtn(btn);
         apply();
+      });
+    }
+
+    /* 홈 상단 "이런 곳만 보기" 칩 — 한 번에 하나, 다시 누르면 해제. 결과는 아래 목록에 나오므로 목록으로 옮겨 줍니다. */
+    if (flagBox) {
+      flagBox.addEventListener('click', e => {
+        const btn = e.target.closest('.flag');
+        if (!btn) return;
+        const on = !btn.classList.contains('on');
+        flagBox.querySelectorAll('.flag').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+        if (on) { btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); }
+        state.flag = on ? btn.dataset.flag : 'all';
+        apply();
+        if (on && grid.scrollIntoView) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
 

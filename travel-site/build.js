@@ -280,6 +280,10 @@ function markdown(src) {
       let text = h[2].trim(), id = '';
       const anchor = text.match(/\s*\{#([A-Za-z0-9_-]+)\}$/);
       if (anchor) { id = ` id="${anchor[1]}"`; text = text.slice(0, anchor.index).trim(); }
+      /* 2026-12 개편: 소제목 맨 앞 이모지는 화면에서 뺍니다(원본 .md 는 그대로 — 글쓰기 규칙은 유지).
+         이모지만 있는 제목이면 그대로 둡니다. */
+      const noEmoji = text.replace(/^(?:[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]|\p{Regional_Indicator})+\s*/u, '');
+      if (noEmoji) text = noEmoji;
       out.push(`<h${lv}${id}>${inline(escapeHtml(text))}</h${lv}>`);
       i++; continue;
     }
@@ -886,6 +890,81 @@ function pickCardHTML(post, base, code, t) {
           </span>
         </a>`;
 }
+/** 카드가 가진 "상황" 표시 — 홈 상단 칩(안 매운 / 도보 5분 / 주문 문장 / 노포)이 이것으로 걸러냅니다.
+    값은 전부 한국어 글에서 복사된 필드(spicy, subway, order, tagKeys)에서 나오므로 언어와 상관없이 같습니다. */
+function cardFlags(m) {
+  const f = [];
+  if (m.cat === 'food' && String(m.spicy) === '0') f.push('mild');
+  const walk = String(m.subway || '').trim().split(/\s+/).pop();
+  if (/^\d+$/.test(walk) && Number(walk) <= 5) f.push('walk5');
+  if (m.order) f.push('order');
+  if ((m.tagKeys || []).indexOf('노포') !== -1) f.push('nopo');
+  return f;
+}
+function flagChipsHTML(t, target) {
+  const labels = t.heroFlags || {};
+  return `        <div class="flags" data-target="${target}" role="group" aria-label="${escapeHtml(t.heroFlagLabel || '')}">` +
+    ['mild', 'walk5', 'order', 'nopo'].map(k =>
+      `<button type="button" class="flag" data-flag="${k}" aria-pressed="false">${escapeHtml(labels[k] || k)}</button>`).join('') +
+    `</div>`;
+}
+/** 지역을 대표하는 글 — 소문난(famous) → 최신 순으로 사진이 있는 첫 글 */
+function regionLeadPosts(posts, slug) {
+  const inR = posts.filter(p => p.meta.region === slug && p.meta.thumb);
+  const byDate = (a, b) => String(b.meta.date).localeCompare(String(a.meta.date));
+  const fam = inR.filter(p => String(p.meta.famous) === 'true' || String(p.meta.pick) === 'true').sort(byDate);
+  const rest = inR.filter(p => fam.indexOf(p) === -1).sort(byDate);
+  return fam.concat(rest);
+}
+/** 홈 "지역별로 둘러보기" 사진 타일 — 서울은 2x2, 나머지는 1칸. 지역색 없이 사진과 이름만. */
+function regionTilesHTML(posts, base, code, t, totals) {
+  const d = localeDir(code);
+  const regs = site.regions.slice().sort((a, b) => (totals[b.slug] || 0) - (totals[a.slug] || 0));
+  const tiles = regs.map((r, i) => {
+    const n = totals[r.slug] || 0;
+    const name = escapeHtml(regionName(r.slug, code));
+    const lead = regionLeadPosts(posts, r.slug)[0];
+    const img = lead ? (cardThumbPath(lead.meta.thumb) || lead.meta.thumb) : '';
+    const pic = img ? `<img src="${base}${img}${imgVer(img)}" alt="" loading="lazy" decoding="async" width="700" height="467">` : '';
+    const inner = `${pic}<span class="rtile-text"><b class="rtile-name">${name}</b><span class="rtile-n">${escapeHtml(t.statPlaces(n))}</span></span>`;
+    const cls = 'rtile' + (i === 0 ? ' rtile-lead' : '') + (img ? '' : ' is-plain');
+    return n ? `        <a class="${cls}" href="${base}${d}region/${r.slug}">${inner}</a>`
+             : `        <span class="${cls} is-empty">${inner}</span>`;
+  }).join('\n');
+  return `    <section class="section home-regions">
+      <div class="section-head"><h2>${escapeHtml(t.homeRegionsTitle)}</h2><span class="more">${escapeHtml(t.regionCount(site.regions.length))}</span></div>
+      <div class="rtiles">
+${tiles}
+      </div>
+    </section>`;
+}
+/** 홈 지역별 가로 카드 줄 — 지역마다 대표 글 3개 + "전체 보기" */
+function regionRowsHTML(posts, base, code, t, totals) {
+  const d = localeDir(code);
+  const regs = site.regions.slice().sort((a, b) => (totals[b.slug] || 0) - (totals[a.slug] || 0)).filter(r => (totals[r.slug] || 0) >= 3);
+  return regs.map(r => {
+    const list = regionLeadPosts(posts, r.slug).slice(0, 3);
+    if (list.length < 3) return '';
+    const name = escapeHtml(regionName(r.slug, code));
+    const cards = list.map(p => {
+      const m = p.meta;
+      const g = m.cat === 'food' ? genreOf(m) : null;
+      const kick = g ? genreName(g, code) : (t.category[m.cat] || m.cat);
+      const area = areaName(m.region, m.area, code);
+      const img = cardThumbPath(m.thumb) || m.thumb;
+      return `          <a class="mini" href="${base}${d}posts/${p.slug}">
+            <span class="mini-thumb"><img src="${base}${img}${imgVer(img)}" alt="" loading="lazy" decoding="async" width="240" height="160"></span>
+            <span class="mini-body"><span class="mini-kicker">${escapeHtml([kick, area].filter(Boolean).join(' / '))}</span><b>${escapeHtml(titleParts(m.title).name || m.title)}</b></span>
+          </a>`;
+    }).join('\n');
+    return `    <section class="section home-row">
+      <div class="section-head"><h2>${name}</h2><a class="more" href="${base}${d}region/${r.slug}">${escapeHtml(t.viewAll)} ›</a></div>
+      <div class="minis">
+${cards}
+      </div>
+    </section>`;
+  }).join('\n');
+}
 function pickShelfHTML(posts, base, code, t) {
   const picked = posts.filter(p => String(p.meta.pick) === 'true');
   const list = (picked.length ? picked
@@ -1469,7 +1548,7 @@ function areaIntroText(rSlug, aSlug, code, inArea) {
   return parts.join(' ');
 }
 
-const NAME_SEP = { ko: ' · ', ja: '・', zh: '、', en: ', ' };
+const NAME_SEP = { ko: ' / ', ja: ' / ', zh: ' / ', en: ', ' };
 
 /** 장르 페이지 소개 문단(평문). i18n 의 genreIntroTpl 에 글 수·지역을 채웁니다. */
 function genreIntroText(g, code, inGenre) {
@@ -1968,7 +2047,8 @@ function cardHTML(post, base, code, t) {
   const fallbackSub = !titleParts(m.title).sub && m.excerpt
     ? `\n              <p class="card-excerpt">${escapeHtml(m.excerpt)}</p>` : '';
 
-  return `        <article class="card" data-slug="${post.slug}" data-cat="${escapeHtml(m.cat)}" data-genre="${g ? escapeHtml(g.slug) : ''}" data-region="${escapeHtml(m.region)}" data-area="${escapeHtml(m.area || '')}" data-pick="${String(m.famous) === 'true' ? 'famous' : 'draw'}" data-lat="${escapeHtml(m.lat || '')}" data-lng="${escapeHtml(m.lng || '')}" data-addr="${escapeHtml(m.addr || '')}" data-closed="${escapeHtml(m.closed || '')}" data-s-name="${escapeHtml(sName)}" data-s-tag="${escapeHtml(sTag)}" data-s-place="${escapeHtml(sPlace)}" data-s-text="${escapeHtml(sText)}" style="--r:var(--region-${escapeHtml(m.region)})">
+  const flags = cardFlags(m).join(' ');
+  return `        <article class="card" data-slug="${post.slug}" data-flags="${flags}" data-cat="${escapeHtml(m.cat)}" data-genre="${g ? escapeHtml(g.slug) : ''}" data-region="${escapeHtml(m.region)}" data-area="${escapeHtml(m.area || '')}" data-pick="${String(m.famous) === 'true' ? 'famous' : 'draw'}" data-lat="${escapeHtml(m.lat || '')}" data-lng="${escapeHtml(m.lng || '')}" data-addr="${escapeHtml(m.addr || '')}" data-closed="${escapeHtml(m.closed || '')}" data-s-name="${escapeHtml(sName)}" data-s-tag="${escapeHtml(sTag)}" data-s-place="${escapeHtml(sPlace)}" data-s-text="${escapeHtml(sText)}" style="--r:var(--region-${escapeHtml(m.region)})">
           <a href="${base}${d}posts/${post.slug}">
             <div class="card-thumb${m.thumb ? ' has-photo' : ''}">${thumb}</div>
             <div class="card-body">
@@ -2078,16 +2158,51 @@ function eyebrowHTML(m, base, code, t) {
     const nm = tagName(chip, code);
     parts.push(`<a href="${linkTo(base + d)}?q=${encodeURIComponent(nm)}">${escapeHtml(nm)}</a>`);
   }
-  return `    <p class="post-eyebrow">${parts.join('<span class="dot" aria-hidden="true">·</span>')}</p>`;
+  return `          <p class="post-eyebrow">${parts.join('')}</p>`;
 }
 
 /** 제목 아래 메타 pill 줄 — 발행일 + (있으면) 지도 링크. */
 function pillsHTML(m, t) {
-  const pills = [`<span class="post-pill">🗓 <span class="n">${String(m.date).replace(/-/g, '.')}</span></span>`];
-  if (m.map) {
-    pills.push(`<a class="post-pill" href="${escapeHtml(m.map)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t.openMap)}">📍 ${escapeHtml(t.mapLabel)} ↗</a>`);
+  return `          <p class="post-date"><time datetime="${escapeHtml(String(m.date))}">${String(m.date).replace(/-/g, '.')}</time></p>`;
+}
+
+/** 오른쪽 열 — 위치(주소·지도 버튼) + 이 주변 다른 곳(좌표가 있으면 가까운 순 3곳).
+    좌표가 없는 글은 같은 동네·지역 글(nearbyPosts)에서 3곳. */
+function postSideHTML(p, posts, m, base, code, t) {
+  const d = localeDir(code);
+  const parts = [];
+  if (m.map || m.addr) {
+    const addr = m.addr ? `<p class="side-addr">${escapeHtml(m.addr)}</p>` : '';
+    const btn = m.map
+      ? `<a class="btn btn-primary btn-block" href="${escapeHtml(m.map)}" target="_blank" rel="noopener">${escapeHtml(t.openMap)}</a>`
+      : '';
+    parts.push(`        <section class="side-card box">\n          <h2>${escapeHtml(t.mapLabel)}</h2>\n          ${addr}${btn}\n        </section>`);
   }
-  return `    <div class="post-pills">${pills.join('')}</div>`;
+  const lat = Number(m.lat), lng = Number(m.lng);
+  let near = [];
+  if (Number.isFinite(lat) && Number.isFinite(lng)) {
+    near = posts
+      .filter(x => x.slug !== p.slug && Number.isFinite(Number(x.meta.lat)) && Number.isFinite(Number(x.meta.lng)))
+      .map(x => ({ x, dist: Math.hypot((Number(x.meta.lat) - lat) * 111, (Number(x.meta.lng) - lng) * 88) }))
+      .sort((a, b) => a.dist - b.dist).slice(0, 3).map(o => o.x);
+  }
+  if (near.length < 3) {
+    for (const x of nearbyPosts(p, posts).list) { if (near.length >= 3) break; if (!near.includes(x)) near.push(x); }
+  }
+  if (near.length) {
+    const rows = near.map(x => {
+      const nm = shortTitle(x.meta.title);
+      const sub = [areaName(x.meta.region, x.meta.area, code)].filter(Boolean).join(' / ');
+      const thumbRel = cardThumbPath(x.meta.thumb) || x.meta.thumb;
+      const img = thumbRel
+        ? `<img src="${base}${escapeHtml(thumbRel)}${imgVer(thumbRel)}" alt="" width="64" height="64" loading="lazy" decoding="async">`
+        : '';
+      return `          <a class="side-item" href="${base}${d}posts/${escapeHtml(x.slug)}">${img ? `<span class="side-thumb">${img}</span>` : ''}` +
+        `<span class="side-text"><b>${escapeHtml(nm)}</b>${sub ? `<span>${escapeHtml(sub)}</span>` : ''}</span></a>`;
+    }).join('\n');
+    parts.push(`        <section class="side-card box">\n          <h2>${escapeHtml(t.nearby || '')}</h2>\n${rows}\n        </section>`);
+  }
+  return parts.join('\n');
 }
 /** 헤더 왼쪽 열의 대표 사진 — 짧은 리드/바이라인 아래 여백을 채워, 오른쪽
     "한눈에 보기" 카드와 세로 길이를 맞춥니다. LCP 요소라 eager 로 받습니다. */
@@ -2236,6 +2351,28 @@ const T = {
    renderPage 호출부가 7군데라 매번 넘기지 않고 언어 루프에서 한 번 채웁니다. */
 let CURRENT_POSTS = [];
 
+/* 본문 글꼴 — Noto Sans (Google Fonts, 동적 서브셋 · font-display:swap).
+   언어마다 필요한 글꼴만 받습니다(ko/en: KR, ja: JP, zh: TC). style.css 의 --kr 폴백 스택이
+   받기 전/실패 시를 맡습니다. media=print 트릭으로 렌더링을 막지 않게 불러옵니다. */
+function fontLinkHTML(code) {
+  const fam = code === 'ja' ? 'Noto+Sans+JP' : code === 'zh' ? 'Noto+Sans+TC' : 'Noto+Sans+KR';
+  const url = `https://fonts.googleapis.com/css2?family=${fam}:wght@400;500;700&display=swap`;
+  return `<link rel="preconnect" href="https://fonts.googleapis.com">\n` +
+    `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n` +
+    `<link rel="stylesheet" href="${url}" media="print" onload="this.media='all'">\n` +
+    `<noscript><link rel="stylesheet" href="${url}"></noscript>`;
+}
+
+/* 헤더 검색창 — 제출하면 그 언어 홈의 ?q= 검색으로 갑니다(홈의 filter.js 가 읽습니다). */
+function headerSearchHTML(code, lbase) {
+  const ph = escapeHtml(I18N[code].searchPlaceholder);
+  const go = escapeHtml(I18N[code].searchGo || '');
+  return `<form class="hsearch" action="${linkTo(lbase)}" method="get" role="search">` +
+    `<input type="search" name="q" placeholder="${ph}" aria-label="${ph}" autocomplete="off" enterkeyhint="search">` +
+    `<button type="submit" aria-label="${go}" title="${go}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>` +
+    `</form>`;
+}
+
 function renderPage(o) {
   const base = baseOf(o.out);
   const loc  = site.locales.find(l => l.code === o.code);
@@ -2281,6 +2418,8 @@ function renderPage(o) {
       ? '<meta name="robots" content="noindex, max-image-preview:large">'
       : '<meta name="robots" content="max-image-preview:large">',
     skip:        escapeHtml(I18N[o.code].skip),
+    fontLink:    fontLinkHTML(o.code),
+    headerSearch: headerSearchHTML(o.code, base + localeDir(o.code)),
     menuOpen:    escapeHtml(I18N[o.code].menuOpen),
     footTips:    escapeHtml(I18N[o.code].nav.tips),
     footAbout:   escapeHtml(I18N[o.code].footerAbout),
@@ -2446,6 +2585,11 @@ async function build() {
         tipsDesc:  escapeHtml(t.tipsDesc),
         tipsTags:  escapeHtml(t.tipsTags),
         tipsCta:   escapeHtml(t.tipsCta),
+        heroTitle: escapeHtml(t.heroTitle || t.tagline),
+        homeMapTitle: escapeHtml(t.homeMapTitle),
+        flagChips: flagChipsHTML(t, 'latest-grid'),
+        regionTiles: regionTilesHTML(posts, homeBase, code, t, totalByRegion),
+        regionRows: regionRowsHTML(posts, homeBase, code, t, totalByRegion),
         heroFiller: heroFillerHTML(homeBase, code, t, byLocale[site.defaultLocale].posts.length),
         genreBlock: homeGenresHTML(homeBase, code, genreCounts, t),
         pickShelf: pickShelfHTML(posts, homeBase, code, t),
@@ -2706,17 +2850,27 @@ async function build() {
         ? `    <p class="post-lead">${inline(escapeHtml(leadMd))}</p>`
         : (m.excerpt ? `    <p class="post-lead">${escapeHtml(m.excerpt)}</p>` : '');
 
-      // 헤더 오른쪽 "한눈에 보기" 카드 — 정보표 + 제철 + 매운맛 + 주문을 한 장에 모읍니다.
-      // 넷 다 비면 카드를 만들지 않습니다 (제목만 있는 빈 상자 방지).
-      const asideParts = [
+      // "한눈에 보기" 카드(정보표 + 제철) 아래에 주문 문장·매운맛 카드를 나란히 둡니다.
+      // 비면 카드를 만들지 않습니다 (제목만 있는 빈 상자 방지).
+      const glanceParts = [
         infoTableHTML(m.info, m.map, t, true, subwayCellHTML(m.subway, t, code)),
-        seasonHTML(m, t), spicyHTML(m, t), orderHTML(m, t)
+        seasonHTML(m, t)
       ].filter(Boolean);
-      const asideHTML = asideParts.length
-        ? `      <aside class="post-aside">\n` +
-          `        <h2 class="post-aside-title">${escapeHtml(t.infoLabel || '')}</h2>\n` +
-          asideParts.join('\n') + `\n      </aside>`
+      const glanceCards = [orderHTML(m, t), spicyHTML(m, t)].filter(Boolean);
+      const glanceHTML =
+        (glanceParts.length
+          ? `        <section class="glance box">\n` +
+            `          <h2 class="glance-title">${escapeHtml(t.infoLabel || '')}</h2>\n` +
+            glanceParts.join('\n') + `\n        </section>\n`
+          : '') +
+        (glanceCards.length
+          ? `        <div class="glance-cards${glanceCards.length === 1 ? ' is-single' : ''}">\n` +
+            glanceCards.join('\n') + `\n        </div>`
+          : '');
+      const mapBtnHTML = m.map
+        ? `            <a class="btn btn-primary" href="${escapeHtml(m.map)}" target="_blank" rel="noopener">${escapeHtml(t.openMap)}</a>`
         : '';
+      const sideHTML = postSideHTML(p, posts, m, base, code, t);
 
       writeFile(out, renderPage({
         out, code, current: m.cat, ogType: 'article',
@@ -2725,11 +2879,9 @@ async function build() {
         availability,
         headExtra: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
         body: fill(T.post, {
-          regionSlug: m.region,
           saveBtn: saveBtnHTML(p.slug, t, true, base, code),
           breadcrumb: breadcrumbHTML(m, base, code, t),
           eyebrow: eyebrowHTML(m, base, code, t),
-          emblem: escapeHtml(m.emoji || ((genreOf(m) || {}).emoji) || '📍'),
           tipsNudge: tipsNudgeHTML(base, code, t),
           byline: bylineHTML(t),
           tagChips: tagChipsHTML(m, base, code, t),
@@ -2737,12 +2889,14 @@ async function build() {
           closed: escapeHtml(m.closed || ''),
           dayNames: escapeHtml(t.routeDayNames),
           closedTodayTpl: escapeHtml(t.closedTodayTpl),
-          regionHref: `${base}${d}region/${m.region}`,
           title: titleHTML(m.title),
           lead: leadHTML,
           pills: pillsHTML(m, t),
           hero: postHeroHTML(m, base),
-          aside: asideHTML,
+          glance: glanceHTML,
+          mapBtn: mapBtnHTML,
+          side: sideHTML,
+          sideLabel: escapeHtml(t.nearby || ''),
           content: markdown(restMd),
           adTop: adSlotHTML('post-top'), adBottom: adSlotHTML('post-bottom'),
           reactions: reactionsHTML(p.slug, t),

@@ -332,7 +332,7 @@
       if (d !== undefined && names[d]) out.push(names[d]);
     }
     if (!out.length) return '';
-    return tpl.replace('{days}', out.join('·'));
+    return tpl.replace('{days}', out.join('/'));
   }
 
   /* ---- 붙여넣은 값 해석 ------------------------------------------------

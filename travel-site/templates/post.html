@@ -1,36 +1,41 @@
-  <!-- 글 상세 -->
-  <article class="post" style="--r:var(--region-{{regionSlug}})"
+  <!-- 글 상세 (2026-12 개편)
+       위: 대표 사진 1장 / 가운데 두 칸: 왼쪽 제목 카드 · 한눈에 보기 · 본문, 오른쪽 위치·주변.
+       본문 안의 나머지 사진은 마크다운 그대로 단락 사이에 들어갑니다. -->
+  <article class="post" style="--r:var(--accent)"
            data-closed="{{closed}}" data-t-days="{{dayNames}}" data-t-closedtoday="{{closedTodayTpl}}">
+    <div class="wrap post-wrap">
     <p class="closed-today" hidden></p>
 
 {{breadcrumb}}
-{{eyebrow}}
 
-    <header class="post-head">
-      <div class="post-identity">
-        <div class="post-id-row">
-          <span class="post-emblem" aria-hidden="true">{{emblem}}</span>
-          <h1>{{title}}</h1>
-        </div>
-{{lead}}
-{{pills}}
-{{byline}}
 {{hero}}
-      </div>
 
-      <div class="post-aside-col">
-{{aside}}
-        {{saveBtn}}
-      </div>
-    </header>
+    <div class="post-layout">
+      <div class="post-main">
 
-    {{adTop}}
+        <header class="post-head box">
+{{eyebrow}}
+          <h1>{{title}}</h1>
+{{lead}}
+          <div class="post-actions">
+{{mapBtn}}
+            {{saveBtn}}
+          </div>
+{{pills}}
+        </header>
 
-    <div class="post-body">
+{{glance}}
+
+        {{adTop}}
+
+        <div class="post-article box">
+{{byline}}
+          <div class="post-body">
 {{content}}
-    </div>
+          </div>
+        </div>
 
-    {{adBottom}}
+        {{adBottom}}
 
 {{tagChips}}
 
@@ -38,8 +43,16 @@
 
 {{tipsNudge}}
 
-    {{reactions}}
+        {{reactions}}
+
+      </div>
+
+      <aside class="post-side" aria-label="{{sideLabel}}">
+{{side}}
+      </aside>
+    </div>
 
     {{related}}
 
+    </div>
   </article>

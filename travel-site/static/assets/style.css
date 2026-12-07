@@ -16,70 +16,71 @@ img{
 }
 
 :root{
-  --ground:#ffffff;
-  --surface:#f3f4f6;
-  --surface-2:#e9ebef;
-  --ink:#14171a;
-  --ink-mid:#3d4650;
-  --ink-mute:#606b78;
-  --line:#dfe3e8;
-  --line-hard:#c2cad3;
-  --on-region:#ffffff;
+  /* ---- 2026-12 개편: 테라코타 + 크림. 지역색은 없애고 포인트 색 하나만 씁니다. ---- */
+  --ground:#fbf6ee;          /* 페이지 바탕(크림) */
+  --card:#ffffff;            /* 카드 바탕 */
+  --surface:#f5ecdf;         /* 카드 안쪽 옅은 면 */
+  --surface-2:#efe3d3;
+  --ink:#2b211c;
+  --ink-mid:#4a3c34;
+  --ink-mute:#7a6a5f;
+  --line:#eadfd2;
+  --line-hard:#d9cbbb;
+  --accent:#b5442a;          /* 포인트 */
+  --accent-deep:#7e2d18;     /* 진한 포인트(눌림/글자) */
+  --accent-soft:#f8e6dc;     /* 옅은 포인트 면(칩) */
+  --on-region:#ffffff;       /* 포인트 면 위 글자 */
 
-  --kr:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕",
-       "Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Yu Gothic UI",
+  --kr:"Noto Sans KR","Noto Sans JP","Noto Sans TC",-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕",
+       "Apple SD Gothic Neo","Hiragino Sans","Yu Gothic UI",
        "Microsoft YaHei","PingFang SC",sans-serif;
-  --en:Georgia,"Times New Roman",serif;
+  --en:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 
-  --wrap:1120px;
-  --radius:14px;
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  --wrap:1160px;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(60,30,10,.04),0 8px 24px rgba(60,30,10,.07);
 
-  /* 히어로/지역 헤더 배경 워시 — 서울·부산·제주 색을 옅게 섞어 "여러 지역을 다루는 곳"이라는
-     인상을 줍니다. 그레인은 종이 질감으로, 앱보다는 가이드북에 가까운 촉감을 냅니다.
-     둘 다 라이트/다크에서 강도를 따로 둡니다 (아래 두 블록). */
-  --wash-1:rgba(49,42,126,.06);
-  --wash-2:rgba(37,126,119,.05);
-  --wash-3:rgba(194,94,16,.045);
-  --grain-op:.05;
+  /* 예전 히어로 워시/그레인은 쓰지 않습니다(변수만 남겨 둔 곳이 있어 0 으로 둡니다) */
+  --wash-1:transparent;
+  --wash-2:transparent;
+  --wash-3:transparent;
+  --grain-op:0;
   --grain-blend:multiply;
 }
 
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ground:#0f1114;
-    --surface:#171a1f;
-    --surface-2:#1e232a;
-    --ink:#e9ecef;
-    --ink-mid:#c2c9d1;
-    --ink-mute:#939ea9;
-    --line:#262c33;
-    --line-hard:#3a424b;
-    --on-region:#0f1114;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
-    --wash-1:rgba(130,122,220,.15);
-    --wash-2:rgba(114,223,214,.10);
-    --wash-3:rgba(245,164,90,.09);
-    --grain-op:.055;
-    --grain-blend:overlay;
+    --ground:#17110e;
+    --card:#211915;
+    --surface:#2a201a;
+    --surface-2:#33281f;
+    --ink:#f3e9df;
+    --ink-mid:#d6c8ba;
+    --ink-mute:#a8978a;
+    --line:#352a23;
+    --line-hard:#4a3c32;
+    --accent:#e27d5f;
+    --accent-deep:#f0a68e;
+    --accent-soft:rgba(226,125,95,.16);
+    --on-region:#17110e;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.4);
   }
 }
 :root[data-theme="dark"]{
-  --ground:#0f1114;
-  --surface:#171a1f;
-  --surface-2:#1e232a;
-  --ink:#e9ecef;
-  --ink-mid:#c2c9d1;
-  --ink-mute:#939ea9;
-  --line:#262c33;
-  --line-hard:#3a424b;
-  --on-region:#0f1114;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
-  --wash-1:rgba(130,122,220,.15);
-  --wash-2:rgba(114,223,214,.10);
-  --wash-3:rgba(245,164,90,.09);
-  --grain-op:.055;
-  --grain-blend:overlay;
+  --ground:#17110e;
+  --card:#211915;
+  --surface:#2a201a;
+  --surface-2:#33281f;
+  --ink:#f3e9df;
+  --ink-mid:#d6c8ba;
+  --ink-mute:#a8978a;
+  --line:#352a23;
+  --line-hard:#4a3c32;
+  --accent:#e27d5f;
+  --accent-deep:#f0a68e;
+  --accent-soft:rgba(226,125,95,.16);
+  --on-region:#17110e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.4);
 }
 
 *{box-sizing:border-box;}
@@ -122,25 +123,24 @@ img{max-width:100%;display:block;}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 
 /* ==========================================================================
-   헤더 + 언어 전환
+   헤더 + 언어 전환  (2026-12 개편)
+   1행: 로고 · 검색창 · 언어/테마/저장   2행(넓은 화면): 메뉴
    ========================================================================== */
 .site-header{
   position:sticky;top:0;z-index:50;
-  background:var(--ground);
-  background:color-mix(in srgb,var(--ground) 90%,transparent);
-  backdrop-filter:saturate(1.4) blur(10px);
+  background:var(--card);
   border-bottom:1px solid var(--line);
 }
-.header-inner{display:flex;align-items:center;gap:14px;height:62px;}
+.header-inner{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;}
 .logo{display:flex;align-items:center;gap:9px;line-height:1.05;text-decoration:none;color:inherit;flex:0 0 auto;}
-.logo-mark{flex:0 0 auto;width:30px;height:30px;display:block;}
-/* 파비콘과 같은 도안. 색은 지역색 변수(서울 남색·제주 감귤)에 묶어 자동으로 라이트/다크 대응. */
-.logo-mark .lm-ring{stroke:var(--region-seoul,#312a7e);}
-.logo-mark .lm-bowl{fill:var(--region-jeju,#c25e10);}
-.logo-mark .lm-spoon{stroke:var(--region-jeju,#c25e10);}
+.logo-mark{flex:0 0 auto;width:32px;height:32px;display:block;}
+/* 파비콘과 같은 도안. 포인트 색 하나로 통일. */
+.logo-mark .lm-ring{stroke:var(--accent-deep);}
+.logo-mark .lm-bowl{fill:var(--accent);}
+.logo-mark .lm-spoon{stroke:var(--accent);}
 .logo-mark .lm-rice{fill:#fff;}
 .logo-text{display:flex;flex-direction:column;justify-content:center;min-width:0;}
-.logo-name{font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;}
+.logo-name{font-weight:700;font-size:19px;letter-spacing:-.03em;color:var(--accent);white-space:nowrap;}
 .logo-tag{font-size:10.5px;font-weight:500;letter-spacing:0;color:var(--ink-mute);margin-top:2px;white-space:nowrap;}
 @media (max-width:560px){
   .logo-tag{display:none;}
@@ -149,27 +149,44 @@ img{max-width:100%;display:block;}
   .header-inner{gap:8px;}
   .logo{gap:7px;}
 }
-/* 아주 좁은 화면(≤400px)의 헤더 압축 규칙은 이 파일 맨 끝으로 옮겼습니다.
-   예전에는 여기(.langs·.lang·.theme-btn·.saved-link·.nav-toggle 의 기본 규칙보다 앞)에
-   있어서, 같은 우선순위인 뒤쪽 기본 규칙에 전부 덮여 한 줄도 적용되지 않았습니다
-   (2026-10 모바일에서 저장·메뉴 버튼이 화면 밖으로 밀려나던 원인). 맨 끝 "모바일 헤더" 참고. */
+/* 아주 좁은 화면(≤400px)의 헤더 압축 규칙은 이 파일 맨 끝 "모바일 헤더"에 있습니다
+   (같은 우선순위라 뒤에 있어야 먹습니다). */
 
-/* 언어 전환 — 예전엔 헤더 배경(var(--surface))과 거의 안 갈라져서 눈에 잘 안 띄었습니다.
-   사이트 크롬은 무채색만 쓰기로 했으니(색은 지역 전용) 색을 더하는 대신 대비를 올렸습니다:
-   테두리를 굵고 진하게, 배경을 한 단 더 띄우고, 지구본 아이콘은 화면 크기와 상관없이 항상
-   보이게, 선택된 언어는 반전 색(잉크색 배경)으로 눌러서 "여기서 고르는 거구나"가 바로 읽히게. */
-.langs{
-  margin-left:auto;display:flex;align-items:center;gap:2px;
-  border:1.5px solid var(--line-hard);border-radius:999px;padding:2px;background:var(--surface-2);
-  box-shadow:0 1px 3px rgba(0,0,0,.08);
+/* 헤더 검색창 — 어느 페이지에서든 홈의 검색(?q=)으로 보냅니다 */
+.hsearch{
+  flex:1 1 360px;min-width:0;max-width:640px;margin:0 auto 0 8px;
+  display:flex;align-items:center;position:relative;
 }
-.langs-ico{display:inline;font-size:13px;line-height:1;opacity:.85;margin:0 2px 0 5px;}
+.hsearch input{
+  width:100%;height:44px;padding:0 48px 0 20px;
+  border:2px solid var(--accent);border-radius:999px;
+  background:var(--card);color:var(--ink);
+  font:inherit;font-size:15px;
+}
+.hsearch input::placeholder{color:var(--ink-mute);}
+.hsearch input:focus{outline:none;box-shadow:0 0 0 3px var(--accent-soft);}
+.hsearch button{
+  position:absolute;right:5px;top:50%;transform:translateY(-50%);
+  width:34px;height:34px;border:0;border-radius:50%;cursor:pointer;
+  background:var(--accent);color:var(--on-region);font-size:15px;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.hsearch button:hover{background:var(--accent-deep);}
+.hsearch button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.hsearch svg{width:17px;height:17px;display:block;}
+
+/* 언어 전환 — 알약 한 개 안에 언어 4개. 선택된 언어는 포인트 색으로 채웁니다. */
+.langs{
+  display:flex;align-items:center;gap:2px;
+  border:1px solid var(--line-hard);border-radius:999px;padding:2px;background:var(--surface);
+}
+.langs-ico{display:inline;font-size:13px;line-height:1;opacity:.85;margin:0 2px 0 6px;}
 .lang{
-  font-family:var(--en);font-size:12px;
+  font-family:var(--kr);font-size:12.5px;font-weight:500;
   padding:4px 10px;border-radius:999px;color:var(--ink-mute);line-height:1.6;white-space:nowrap;
 }
 .lang:hover{color:var(--ink);}
-.lang.on{background:var(--ink);color:var(--ground);font-weight:700;}
+.lang.on{background:var(--accent);color:var(--on-region);font-weight:700;}
 /* 좁은 화면: 약어(KO·EN…)만. 넓은 화면(≥1100px, 헤더에 자리 있을 때): 그 언어 문자로 된 이름 */
 .lang-full{display:none;}
 .lang-abbr{display:inline;letter-spacing:.06em;}
@@ -179,22 +196,26 @@ img{max-width:100%;display:block;}
   .lang{padding:4px 9px;}
 }
 
-.nav{display:flex;gap:2px;align-items:center;}
-.nav a{padding:8px 12px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink-mute);}
-.nav a:hover{background:var(--surface);color:var(--ink);}
-.nav a[aria-current="page"]{background:var(--surface-2);color:var(--ink);}
+/* 메뉴 — 넓은 화면에서는 헤더 2행(전체 폭) */
+.nav{display:flex;gap:2px;align-items:center;flex:1 0 100%;order:10;border-top:1px solid var(--line);padding-top:6px;margin-top:2px;}
+.nav a{padding:6px 14px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--ink-mid);}
+.nav a:hover{background:var(--accent-soft);color:var(--accent-deep);}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-deep);font-weight:700;}
 
 .nav-toggle{
-  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  display:none;background:none;border:1px solid var(--line-hard);border-radius:10px;
   width:40px;height:36px;cursor:pointer;color:var(--ink);font-size:17px;
 }
 
 @media (max-width:820px){
+  .header-inner{min-height:60px;}
+  .hsearch{order:9;flex:1 0 100%;max-width:none;margin:0;}
   .nav-toggle{display:block;}
+  .langs{margin-left:auto;}
   .nav{
-    display:none;position:absolute;top:62px;left:0;right:0;
+    display:none;position:absolute;top:100%;left:0;right:0;
     flex-direction:column;align-items:stretch;gap:0;
-    background:var(--ground);border-bottom:1px solid var(--line);padding:8px;
+    background:var(--card);border-bottom:1px solid var(--line);padding:8px;margin:0;border-top:0;
   }
   .nav.open{display:flex;}
   .nav a{border-radius:10px;padding:12px 14px;}
@@ -798,86 +819,141 @@ a.more{color:var(--ink);font-weight:600;}
 .ad-slot:empty,.ad-slot.live{border:0;background:none;min-height:0;}
 
 /* ==========================================================================
-   글 상세
+   글 상세  (2026-12 개편)
+   위 대표 사진 1장 → 두 칸(왼쪽: 제목 카드 · 한눈에 보기 · 본문 / 오른쪽: 위치 · 주변)
    ========================================================================== */
-.post{max-width:944px;margin:0 auto;padding:32px 24px 60px;}
-.post > .crumbs{margin-bottom:0;}
+.post-wrap{padding-top:20px;padding-bottom:64px;}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);}
 
-/* 상단 eyebrow — 지역 · 장르 · 대표태그 (배지 줄 대체). 한글이라 자간은 좁게. */
-.post-eyebrow{
-  margin:15px 0 0;font-size:12px;font-weight:700;
-  letter-spacing:-.01em;color:var(--r);
+/* 공용 버튼 */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 22px;border-radius:10px;border:1px solid var(--accent);
+  font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer;
+  color:var(--accent);background:transparent;text-decoration:none;
 }
-.post-eyebrow a{color:inherit;}
-.post-eyebrow a:hover{text-decoration:underline;}
-.post-eyebrow .dot{margin:0 7px;opacity:.5;}
+.btn:hover{background:var(--accent-soft);}
+.btn-primary{background:var(--accent);color:var(--on-region);}
+.btn-primary:hover{background:var(--accent-deep);color:var(--on-region);}
+.btn-block{display:flex;width:100%;}
 
-/* 헤더 — 왼쪽 정체성(제목·리드·메타), 오른쪽 "한눈에 보기" 카드 */
-.post-head{
-  display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:40px;align-items:start;
-  border-bottom:1px solid var(--line);padding:16px 0 32px;margin-bottom:30px;
+/* 대표 사진 — 글당 한 장. 나머지 사진은 본문 단락 사이에 있습니다. */
+.post-hero{
+  margin:0 0 22px;border-radius:var(--radius);overflow:hidden;
+  background:var(--surface-2);max-height:480px;
 }
-.post-identity{min-width:0;}
-.post-id-row{display:flex;gap:16px;align-items:flex-start;}
-.post-emblem{
-  flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:2px solid var(--r);
-  display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;margin-top:4px;
+.post-hero img{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:480px;object-fit:cover;object-position:center 45%;}
+.post-hero.is-portrait img{aspect-ratio:2/1;}
+
+.post-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start;}
+.post-main{display:flex;flex-direction:column;gap:20px;min-width:0;}
+.post-main > *{margin-top:0;margin-bottom:0;}
+.post-side{display:flex;flex-direction:column;gap:20px;min-width:0;position:sticky;top:136px;}
+
+/* 제목 카드 */
+.post-head{padding:28px;display:flex;flex-direction:column;gap:14px;}
+.post-eyebrow{margin:0;display:flex;flex-wrap:wrap;gap:8px;}
+.post-eyebrow a{
+  background:var(--accent-soft);color:var(--accent-deep);
+  font-size:13px;font-weight:500;line-height:1.4;padding:6px 14px;border-radius:999px;
 }
+.post-eyebrow a:hover{background:var(--accent);color:var(--on-region);}
 .post-head h1{
-  margin:0;font-size:clamp(27px,3.5vw,39px);line-height:1.14;
-  letter-spacing:-.035em;font-weight:750;text-wrap:balance;
+  margin:0;font-size:clamp(28px,3.6vw,36px);line-height:1.2;
+  letter-spacing:-.03em;font-weight:700;text-wrap:balance;
 }
 .post-head h1 .t-name{display:block;}
 .post-head h1 .t-sub{
-  display:block;margin-top:9px;font-size:15.5px;font-weight:500;line-height:1.45;
+  display:block;margin-top:8px;font-size:18px;font-weight:400;line-height:1.5;
   letter-spacing:-.01em;color:var(--ink-mid);text-wrap:pretty;
 }
-.post-lead{
-  margin:20px 0 0;font-size:17.5px;line-height:1.62;color:var(--ink-mid);
-  max-width:46ch;letter-spacing:-.01em;
+.post-lead{margin:0;font-size:16px;line-height:1.75;color:var(--ink-mid);}
+.post-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.post-actions .save-btn{
+  border:1px solid var(--accent);border-radius:10px;background:transparent;color:var(--accent);
+  padding:12px 22px;font-size:15px;font-weight:700;
 }
-.post-pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;}
-.post-pill{
-  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
-  color:var(--ink-mid);background:var(--surface);border:1px solid var(--line);
-  border-radius:999px;padding:5px 12px;
-}
-.post-pill .n{font-family:var(--en);}
-a.post-pill:hover{border-color:var(--line-hard);color:var(--ink);}
+.post-actions .save-btn .save-ico{color:inherit;}
+.post-actions .save-btn:hover{background:var(--accent-soft);color:var(--accent-deep);border-color:var(--accent);}
+.post-actions .save-btn.on{background:var(--accent-soft);color:var(--accent-deep);border-color:var(--accent);}
+.post-actions .save-hint{flex:1 0 100%;margin:0;font-size:12.5px;}
+.post-date{margin:0;font-size:13px;color:var(--ink-mute);}
+.post-date time{font-variant-numeric:tabular-nums;}
 
-/* 대표 사진 — 왼쪽 열(짧은 리드/바이라인) 아래 여백을 채워 오른쪽 카드와 높이를 맞춥니다. */
-.post-hero{
-  margin:24px 0 0;border-radius:14px;overflow:hidden;
-  background:color-mix(in srgb,var(--r) 12%,var(--surface));
+/* 한눈에 보기 */
+.glance{padding:28px;}
+.glance-title{margin:0 0 16px;font-size:20px;font-weight:700;letter-spacing:-.02em;}
+.glance .info-table{width:100%;border-collapse:collapse;}
+.glance .info-table,.glance .info-table tbody{display:block;}
+.glance .info-table tr{display:grid;grid-template-columns:116px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);}
+.glance .info-table tr:first-child{border-top:0;padding-top:0;}
+.glance .info-table tr:last-child{padding-bottom:0;}
+.glance .info-table th,.glance .info-table td{display:block;padding:0;border:0;text-align:left;line-height:1.6;}
+.glance .info-table th{font-size:13px;font-weight:500;color:var(--ink-mute);padding-top:2px;}
+.glance .info-table td{font-size:15px;color:var(--ink);overflow-wrap:anywhere;}
+.glance .info-table td a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+@media (max-width:560px){
+  .glance .info-table tr{grid-template-columns:1fr;gap:2px;}
 }
-.post-hero img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;}
-/* 세로 사진(보통 세로 3:4 비율) — 3:2 로 꽉 채우면 위아래를 절반이나 잘라냅니다.
-   5:4 로 완화하면 잘리는 양이 줄고(위아래 40%→더 보임), 가로 사진 높이와도 크게
-   벌어지지 않습니다. 회전은 하지 않습니다 — 테이블이 비스듬히 보이는 구도는
-   90도 돌리면 기울어 보여서(사진마다 확인 없이는 위험) 자르는 쪽을 택했습니다. */
-.post-hero.is-portrait img{aspect-ratio:5/4;}
-@media (max-width:860px){ .post-hero{margin-top:20px;} }
+.glance .season{margin:14px 0 0;}
 
-/* 오른쪽 카드 */
-.post-aside-col{min-width:0;}
-.post-aside{
-  border:1px solid var(--line);border-left:3px solid var(--r);border-radius:12px;
-  padding:15px 18px;font-size:13.5px;
+/* 주문 문장 + 매운맛 — 나란히 두 장 */
+.glance-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.glance-cards .order-card{
+  width:auto;margin:0;padding:24px;gap:6px;border:0;border-radius:var(--radius);
+  background:var(--accent-soft);
 }
-.post-aside-title{
-  margin:0 0 10px;font-size:12px;font-weight:800;
-  letter-spacing:-.01em;color:var(--ink-mute);
+.glance-cards .order-label{font-size:13px;font-weight:700;color:var(--accent-deep);text-transform:none;letter-spacing:0;}
+.glance-cards .order-ko{font-size:24px;line-height:1.3;}
+.glance-cards .order-roman{font-size:14px;color:var(--ink-mute);}
+.glance-cards .order-hint{font-size:12.5px;}
+.glance-cards .order-say{background:var(--card);border-color:var(--accent);color:var(--accent);}
+.glance-cards .spicy{
+  margin:0;width:auto;max-width:none;padding:24px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);
+  flex-direction:column;align-items:flex-start;gap:10px;display:flex;
 }
-/* table-layout:fixed + % 폭 — 라벨이 긴 영어·일본어에서도 표가 카드 폭(100%)을
-   절대 넘지 않도록. 예전엔 th 가 white-space:nowrap + width:auto 라 "Hours · prices ·
-   closing day" 같은 라벨이 표를 밖으로 밀어내 테두리를 벗어났습니다. */
-.post-aside .info-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
-.post-aside .info-table th,.post-aside .info-table td{
-  padding:5px 0;text-align:left;vertical-align:top;border:0;line-height:1.5;
+.glance-cards .spicy-label{font-size:13px;font-weight:700;color:var(--ink-mute);opacity:1;}
+/* 고추 이모지 대신 5칸 막대 — 켜진 칸만 단계 색, 꺼진 칸은 옅은 회갈색 */
+.glance-cards .spicy-peppers{display:flex;gap:6px;width:100%;}
+.glance-cards .spicy-peppers b{
+  flex:1 1 0;height:10px;border-radius:5px;font-size:0;line-height:0;overflow:hidden;
+  background:var(--line-hard);filter:none;opacity:1;
 }
-.post-aside .info-table th{width:36%;white-space:normal;word-break:keep-all;padding-right:12px;color:var(--ink-mute);font-weight:700;}
-.post-aside .info-table td{width:64%;color:var(--ink-mid);overflow-wrap:anywhere;}
-.post-aside .info-table td a,.post-aside .info-table td .map-link{color:var(--ink-mid);text-decoration:underline;text-underline-offset:2px;}
+.glance-cards .spicy-peppers b.on{background:var(--sp-ink);}
+.glance-cards .spicy-peppers b.off{display:block;}
+.glance-cards .spicy-name{font-size:20px;font-weight:700;order:-1;}
+.glance-cards .spicy-label{order:-2;}
+
+/* 본문 카드 */
+.post-article{padding:28px;}
+.post-article .byline{
+  margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line);
+  font-size:13.5px;color:var(--ink-mute);line-height:1.6;
+}
+.post-article .byline a{color:var(--ink);font-weight:700;border-bottom:0;}
+.post-article .byline a:hover{color:var(--accent);}
+.byline-cred{display:block;margin-left:0;}
+.post-body{font-size:16px;line-height:1.9;color:var(--ink);}
+
+/* 오른쪽 열 */
+.side-card{padding:20px;display:flex;flex-direction:column;gap:12px;}
+.side-card h2{margin:0;font-size:15px;font-weight:700;}
+.side-addr{margin:0;font-size:14px;line-height:1.55;color:var(--ink-mid);}
+.side-item{display:flex;align-items:center;gap:12px;color:var(--ink);}
+.side-thumb{flex:0 0 64px;width:64px;height:64px;border-radius:8px;overflow:hidden;background:var(--surface-2);}
+.side-thumb img{width:100%;height:100%;object-fit:cover;}
+.side-text{display:flex;flex-direction:column;min-width:0;font-size:14px;line-height:1.45;}
+.side-text b{font-weight:700;}
+.side-text span{font-size:12.5px;color:var(--ink-mute);}
+.side-item:hover b{color:var(--accent);}
+
+@media (max-width:900px){
+  .post-layout{grid-template-columns:minmax(0,1fr);}
+  .post-side{position:static;}
+  .post-hero img,.post-hero.is-portrait img{aspect-ratio:16/10;}
+  .post-head,.glance,.post-article{padding:22px 18px;}
+}
 
 /* "가까운 역" — 노선 번호를 서울 지하철 공식 색 동그라미로 (실제 노선 표식처럼). */
 .subway{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1;}
@@ -892,29 +968,8 @@ a.post-pill:hover{border-color:var(--line-hard);color:var(--ink);}
 .subway-line.is-pale{color:#2a2a2a;}
 .subway-station{font-weight:700;color:var(--ink);}
 .subway-kr{font-weight:500;color:var(--ink-mute);font-size:.92em;}
-.post-aside .info-table td .subway-station{color:var(--ink-mid);}
 .subway-walk{color:var(--ink-mute);font-weight:500;}
-.subway-walk::before{content:"·";margin:0 4px 0 2px;color:var(--line-hard);}
-.post-aside .spicy,
-.post-aside .season,
-.post-aside .order-card{
-  margin:12px 0 0;padding:12px 0 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;
-}
-.post-aside .spicy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;}
-.post-aside .spicy-peppers b.off{display:none;}
-.post-aside .order-label{margin:0;}
-.post-aside .order-ko{font-size:1rem;margin:4px 0 2px;}
-.post-head .save-btn{margin-top:12px;width:100%;justify-content:center;}
-
-@media (max-width:860px){
-  .post{max-width:640px;padding:24px 18px 48px;}
-  .post-head{grid-template-columns:1fr;gap:20px;padding-bottom:24px;margin-bottom:24px;}
-  /* 카드 테두리를 벗기고 얇은 구분선만 — 모바일에서 큰 상자가 본문을 밀어내지 않게 */
-  .post-aside{border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 0;}
-  .post-head .save-btn{margin-top:14px;}
-}
-/* 본문·태그·반응은 넓어진 .post 안에서도 읽기 좋은 폭으로 */
-.post-body,.callout,.tagchips,.reactions,.tips-nudge{max-width:704px;}
+.subway-walk::before{content:"/";margin:0 6px 0 4px;color:var(--line-hard);}
 /* 빵부스러기 — 글 상단의 "사이트 › 맛집 › 서울 › 이 글" 경로.
    JSON-LD 의 BreadcrumbList 와 같은 단계를 사람에게도 보여줍니다. */
 .crumbs{
@@ -931,15 +986,11 @@ a.post-pill:hover{border-color:var(--line-hard);color:var(--ink);}
 /* 글쓴이 — 구글 지도 기여 프로필로 연결됩니다.
    검색엔진에는 JSON-LD 의 sameAs 로, 사람에게는 이 한 줄로 알립니다.
    자격은 레벨(잘 안 변함)을 앞에 두고 조회수는 "이상"으로만 씁니다. */
-.byline{margin:16px 0 0;font-size:12.5px;color:var(--ink-mute);line-height:1.55;}
-.byline a{color:var(--ink-mid);font-weight:700;border-bottom:1px solid var(--line-hard);}
-.byline a:hover{border-bottom-color:var(--ink);}
-.byline-cred{margin-left:2px;}
 
 .post-body h2{
-  margin:38px 0 12px;font-size:21px;letter-spacing:-.025em;font-weight:750;line-height:1.3;
-  padding-left:13px;border-left:4px solid var(--r);
+  margin:34px 0 10px;font-size:19px;letter-spacing:-.02em;font-weight:700;line-height:1.4;
 }
+.post-body h2:first-child{margin-top:0;}
 .post-body h3{margin:26px 0 9px;font-size:17px;font-weight:700;letter-spacing:-.02em;}
 .post-body p{margin:0 0 16px;}
 .post-body ul,.post-body ol{margin:0 0 18px;padding-left:22px;}
@@ -1176,11 +1227,6 @@ a.post-pill:hover{border-color:var(--line-hard);color:var(--ink);}
   background:var(--save);color:var(--ground);
 }
 
-/* 넓은 화면에서는 메뉴 오른쪽 끝에 둡니다 */
-@media (min-width:821px){
-  .nav{order:2;}
-  .saved-link{order:3;}
-}
 /* 좁은 화면에서는 글자를 빼고 별과 개수만 남깁니다 */
 @media (max-width:820px){
   .saved-link{padding:5px 9px;gap:5px;}
@@ -2293,3 +2339,113 @@ a[rel~="sponsored"]::after{content:" ↗";font-weight:400;}
 a[rel~="sponsored"]:hover,
 a[rel~="sponsored"]:focus-visible{filter:brightness(.94);outline:none;}
 :root[data-theme="dark"] a[rel~="sponsored"]:hover{filter:brightness(1.12);}
+
+/* ==========================================================================
+   홈 (2026-12 개편) — 테라코타 히어로 밴드 · 지역 사진 타일 · 지역별 가로 카드 · 팁 배너
+   ========================================================================== */
+:root{--band:#b5442a;--band-ink:#ffffff;--band-mute:rgba(255,255,255,.82);--band-line:rgba(255,255,255,.38);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--band:#6a2a18;--band-ink:#f8ece4;--band-mute:rgba(248,236,228,.8);--band-line:rgba(248,236,228,.3);}}
+:root[data-theme="dark"]{--band:#6a2a18;--band-ink:#f8ece4;--band-mute:rgba(248,236,228,.8);--band-line:rgba(248,236,228,.3);}
+
+.hero-band{background:var(--band);border-bottom:0;padding:52px 0 40px;color:var(--band-ink);}
+.hero-band::before{display:none;}
+.hero-band .hero-band-inner{max-width:820px;margin:0 auto;text-align:center;}
+.hero-band h1{margin:0 0 10px;font-size:clamp(28px,4.6vw,42px);font-weight:700;letter-spacing:-.035em;line-height:1.2;color:var(--band-ink);}
+.hero-band .hero-sub{margin:0 auto;max-width:60ch;font-size:15.5px;line-height:1.65;color:var(--band-mute);}
+.hero-band .search-box-lg{margin:26px auto 0;max-width:720px;text-align:left;background:var(--card);border:0;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 8px 24px rgba(0,0,0,.18);}
+.hero-band .search-box-lg input{color:var(--ink);}
+.hero-band .search-go{background:var(--accent);color:var(--on-region);border-radius:999px;padding:13px 28px;}
+.hero-band .search-go:hover{background:var(--accent-deep);color:var(--on-region);opacity:1;}
+.hero-band .search-note{margin:12px auto 0;color:var(--band-ink);}
+.hero-band .search-note a{color:var(--band-ink);text-decoration:underline;}
+
+/* 상황 칩 */
+.flags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;}
+.flag{
+  font:inherit;font-size:14px;font-weight:500;line-height:1.3;cursor:pointer;
+  padding:8px 16px;border-radius:999px;color:var(--band-ink);
+  background:rgba(255,255,255,.14);border:1px solid var(--band-line);
+}
+.flag:hover{background:rgba(255,255,255,.24);}
+.flag.on{background:var(--band-ink);color:var(--band);border-color:var(--band-ink);font-weight:700;}
+.flag:focus-visible{outline:2px solid var(--band-ink);outline-offset:2px;}
+
+/* 밴드 안 통계·인기 검색어 */
+.hero-band .hero-stats{justify-content:center;margin:22px 0 0;}
+.hero-band .hero-stat strong{color:var(--band-ink);}
+.hero-band .hero-stat span{color:var(--band-mute);}
+.hero-band .hero-stat-sep{background:var(--band-line);}
+.hero-band .hero-chips{justify-content:center;margin-top:16px;}
+.hero-band .tagchips-label{color:var(--band-mute);}
+.hero-band .tagchip{background:rgba(255,255,255,.12);border-color:var(--band-line);color:var(--band-ink);}
+.hero-band .tagchip:hover{background:rgba(255,255,255,.24);color:var(--band-ink);}
+
+/* 지역 사진 타일 — 지역색 없이 사진과 이름만. 글이 가장 많은 첫 지역(서울)은 2×2. */
+.rtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.rtile{
+  position:relative;display:block;overflow:hidden;border-radius:var(--radius);
+  aspect-ratio:4/3;background:var(--surface-2);color:#fff;isolation:isolate;
+}
+.rtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s ease;}
+.rtile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(30,14,8,.72),rgba(30,14,8,0) 62%);}
+.rtile:hover img{transform:scale(1.05);}
+.rtile-text{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:2px;}
+.rtile-name{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.25;}
+.rtile-n{font-size:13px;opacity:.88;}
+.rtile-lead{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;}
+.rtile-lead .rtile-name{font-size:26px;}
+.rtile-lead .rtile-n{font-size:14px;}
+.rtile.is-plain{background:var(--accent-soft);color:var(--ink);}
+.rtile.is-plain::after{display:none;}
+.rtile.is-empty{opacity:.55;cursor:default;}
+.rtile:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:auto;}
+.rtile:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+/* 지역별 가로 카드 줄 */
+.home-row{padding:26px 0;}
+.home-row .section-head{align-items:center;}
+.home-row .section-head h2{font-size:20px;font-weight:700;}
+.home-row .more{margin-left:auto;font-size:14px;font-weight:700;color:var(--accent);}
+.home-row .more:hover{color:var(--accent-deep);}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.mini{display:flex;align-items:center;gap:14px;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink);min-width:0;}
+.mini:hover{border-color:var(--accent);box-shadow:var(--shadow);}
+.mini-thumb{flex:0 0 112px;width:112px;height:84px;border-radius:10px;overflow:hidden;background:var(--surface-2);}
+.mini-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.mini-body{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.mini-kicker{font-size:12.5px;font-weight:500;color:var(--accent);line-height:1.35;overflow-wrap:anywhere;}
+.mini-body b{font-size:15.5px;font-weight:700;line-height:1.4;letter-spacing:-.015em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+
+/* 지도·내 주변 카드 — 이제 히어로 밖 본문 섹션 */
+.home-map .hero-map-card{max-width:520px;margin:0;}
+
+/* 여행 팁 배너 */
+.tips-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin:18px 0 8px;padding:26px 30px;border-radius:var(--radius);
+  background:var(--band);color:var(--band-ink);
+}
+.tips-banner-text{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 320px;}
+.tips-banner-text strong{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.35;}
+.tips-banner-text span{font-size:14px;color:var(--band-mute);line-height:1.5;}
+.tips-banner-cta{flex:0 0 auto;font-size:15px;font-weight:700;padding:12px 22px;border-radius:10px;background:var(--band-ink);color:var(--band);}
+.tips-banner:hover .tips-banner-cta{opacity:.9;}
+
+@media (max-width:900px){
+  .minis{grid-template-columns:1fr;}
+  .home-map .hero-map-card{max-width:none;}
+}
+@media (max-width:720px){
+  .hero-band{padding:36px 0 30px;}
+  .rtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .rtile-lead{grid-column:span 2;grid-row:auto;aspect-ratio:16/9;}
+  .rtile:last-child:nth-child(odd){grid-column:auto;aspect-ratio:4/3;}
+  .tips-banner{padding:22px 20px;}
+}
+.hero-band .hero-stats{background:transparent;border:0;max-width:520px;margin-left:auto;margin-right:auto;}
+.hero-band .hero-stat strong{font-size:20px;}
+.hero-band .hero-stat span{font-size:12px;}
+@media (min-width:721px){
+  .rtile:last-child{grid-column:span 2;aspect-ratio:auto;}
+}
+.home-map .hero-map-card{margin:0 auto;}

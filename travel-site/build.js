@@ -1043,6 +1043,123 @@ function genreQuickChipsHTML(list, code, t) {
     "동네" 패널은 지역 페이지에 들어오자마자 동네 목록이 바로 보여야 한다는
     요청으로 기본 펼침 상태로 둡니다(Sep 2026) — "음식 종류"는 그대로 접힌 채 시작합니다.
     filter.js 의 아코디언 로직(하나 열면 나머지 닫기)은 그대로라 클릭하면 정상 동작합니다. */
+/* ==========================================================================
+   서울 일러스트 지도 (2026-12 개편) — 서울 지역 페이지의 "어느 동네로 갈까요?"
+   구 경계는 통계지리정보서비스(통계청) 2013 행정구역경계를 단순화한 것(content/seoul-map.json).
+   SGIS 안내: 라이선스 제한 없음, 사용 시 "통계지리정보서비스 제공" 출처 표시 → 지도 아래에 적습니다.
+   핀은 그 동네 글들의 평균 위·경도를 같은 변환(T)으로 옮긴 위치입니다.
+   ========================================================================== */
+let _seoulMapData = null;
+function seoulMapData() {
+  if (!_seoulMapData) _seoulMapData = JSON.parse(fs.readFileSync(path.join(CONTENT, 'seoul-map.json'), 'utf8'));
+  return _seoulMapData;
+}
+function areaMapHTML(regionSlug, inRegion, base, code, t) {
+  if (regionSlug !== 'seoul') return '';
+  const M = seoulMapData();
+  const d = localeDir(code);
+  const e = escapeHtml;
+  const proj = (lat, lng) => [M.T.x0 + M.T.kx * lng, M.T.y0 - M.T.ky * lat];
+  const areas = areasOf(regionSlug).map(a => {
+    const ps = inRegion.filter(p => p.meta.area === a.slug);
+    const geo = ps.filter(p => p.meta.lat && p.meta.lng);
+    if (!ps.length) return null;
+    const lat = geo.length ? geo.reduce((s, p) => s + Number(p.meta.lat), 0) / geo.length : null;
+    const lng = geo.length ? geo.reduce((s, p) => s + Number(p.meta.lng), 0) / geo.length : null;
+    return { slug: a.slug, name: areaName(regionSlug, a.slug, code), n: ps.length, posts: ps, xy: lat === null ? null : proj(lat, lng) };
+  }).filter(Boolean);
+  if (areas.length < 2) return '';
+  const r1 = x => Math.round(x * 10) / 10;
+
+  // 구 다각형이 핀을 품고 있으면 강조색
+  const inside = (pt, poly) => {
+    const n = (poly.match(/-?[0-9.]+/g) || []).map(Number); const q = [];
+    for (let i = 0; i + 1 < n.length; i += 2) q.push([n[i], n[i + 1]]);
+    let c = false;
+    for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+      const xi = q[i][0], yi = q[i][1], xj = q[j][0], yj = q[j][1];
+      if (((yi > pt[1]) !== (yj > pt[1])) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  const guSvg = M.gu.map((g, i) => {
+    const has = areas.some(a => a.xy && inside(a.xy, g.d));
+    return '<path class="g' + (i % 5) + (has ? ' has' : '') + '" d="' + g.d + '"/>';
+  }).join('');
+
+  // 핀 라벨 겹침 피하기 — 아래/위/오른쪽/왼쪽 순으로 비어 있는 자리를 고릅니다
+  const FS = 24;
+  const wOf = s => Array.from(s).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? FS : FS * 0.58), 0);
+  const placed = [];
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const pins = areas.filter(a => a.xy).sort((a, b) => b.n - a.n).map(a => {
+    const x = a.xy[0], y = a.xy[1], w = wOf(a.name) + 12;
+    const pinBox = [x - 22, y - 56, x + 22, y + 4];
+    const spots = [
+      { dx: 0, dy: 30, anchor: 'middle', box: [x - w / 2, y + 6, x + w / 2, y + 36] },
+      { dx: 0, dy: -64, anchor: 'middle', box: [x - w / 2, y - 92, x + w / 2, y - 60] },
+      { dx: 26, dy: -22, anchor: 'start', box: [x + 24, y - 44, x + 24 + w, y - 12] },
+      { dx: -26, dy: -22, anchor: 'end', box: [x - 24 - w, y - 44, x - 24, y - 12] }
+    ];
+    let pick = spots.find(s => !placed.some(b => hit(s.box, b)) && !placed.some(b => hit(pinBox, b))) || spots[0];
+    placed.push(pick.box, pinBox);
+    a.spot = pick;
+    return a;
+  });
+  const pinSvg = pins.map(a => {
+    const href = base + d + regionSlug + '/' + a.slug;
+    const label = a.name + ' ' + a.n;
+    return '<a class="pin" href="' + href + '" aria-label="' + e(label) + '" style="transform:translate(' + r1(a.xy[0]) + 'px,' + r1(a.xy[1]) + 'px) scale(var(--ps,1))">' +
+      '<g class="pb"><path class="pd" d="M0 0L-12 -25A20 20 0 1 1 12 -25Z"/><text class="pn" x="0" y="-27" text-anchor="middle">' + a.n + '</text></g>' +
+      '<text class="pl" x="' + a.spot.dx + '" y="' + a.spot.dy + '" text-anchor="' + a.spot.anchor + '">' + e(a.name) + '</text></a>';
+  }).join('');
+
+  // 보기 영역: 전체 / 도심 확대(경위도 박스)
+  const pad = 50;
+  const full = [M.bbox[0] - pad, M.bbox[1] - pad, M.bbox[2] - M.bbox[0] + 2 * pad, M.bbox[3] - M.bbox[1] + 2 * pad];
+  const c1 = proj(37.595, 126.895), c2 = proj(37.525, 127.03);
+  const zw = c2[0] - c1[0], zh = zw * full[3] / full[2];
+  const zcy = (c1[1] + c2[1]) / 2;
+  const zoom = [c1[0], zcy - zh / 2, zw, zh];
+  const view = a => a.map(r1).join(' ');
+
+  const river = '<path class="rv-w" d="' + M.river + '"/><path class="rv" d="' + M.river + '"/><path class="rv-f" d="' + M.river + '"/>';
+  const svg = '<svg class="areamap-svg" viewBox="' + view(full) + '" data-full="' + view(full) + '" data-zoom="' + view(zoom) + '" role="img" aria-label="' + e(t.areaMapTitle) + '" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><filter id="am-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs>' +
+    '<rect class="sea" x="' + r1(full[0]) + '" y="' + r1(full[1]) + '" width="' + r1(full[2]) + '" height="' + r1(full[3]) + '"/>' +
+    '<g class="land" filter="url(#am-rough)">' + M.land.map(p => '<path d="' + p + '"/>').join('') + '</g>' +
+    '<g class="gus" filter="url(#am-rough)">' + guSvg + '</g>' +
+    '<g class="river" aria-hidden="true" filter="url(#am-rough)">' + river + '</g>' +
+    '<g class="pins">' + pinSvg + '</g></svg>';
+
+  // 오른쪽 동네 목록 + "동네 묶음" 타일 (둘 다 진짜 링크 — 지도를 못 쓰는 환경·검색엔진용)
+  const sorted = areas.slice().sort((a, b) => b.n - a.n);
+  const list = sorted.map(a =>
+    '<li><a href="' + base + d + regionSlug + '/' + a.slug + '"><span>' + e(a.name) + '</span><b>' + a.n + '</b></a></li>').join('');
+  const tiles = sorted.map((a, i) => {
+    const lead = a.posts.filter(p => p.meta.thumb).sort((x, y) => String(y.meta.date).localeCompare(String(x.meta.date)))[0];
+    const img = lead ? (cardThumbPath(lead.meta.thumb) || lead.meta.thumb) : '';
+    const pic = img ? '<img src="' + base + img + imgVer(img) + '" alt="" loading="lazy" decoding="async" width="700" height="467">' : '';
+    const names = a.posts.slice().sort((x, y) => String(y.meta.date).localeCompare(String(x.meta.date))).slice(0, 2)
+      .map(p => titleParts(p.meta.title).name || p.meta.title).join(', ');
+    return '<a class="rtile atile' + (img ? '' : ' is-plain') + '" href="' + base + d + regionSlug + '/' + a.slug + '">' + pic +
+      '<span class="rtile-text"><b class="rtile-name">' + e(a.name) + '</b><span class="rtile-n">' + e(t.statPlaces(a.n)) + '</span><span class="atile-sub">' + e(names) + '</span></span></a>';
+  }).join('');
+
+  return '  <section class="wrap areamap" aria-labelledby="areamap-h">\n' +
+    '    <div class="section-head"><h2 id="areamap-h">' + e(t.areaMapTitle) + '</h2><span class="more">' + e(t.areaMapHint) + '</span></div>\n' +
+    '    <input type="radio" name="amv" id="amv-map" class="amv" checked><input type="radio" name="amv" id="amv-tiles" class="amv">\n' +
+    '    <div class="amtabs"><label for="amv-map">' + e(t.areaMapTabMap) + '</label><label for="amv-tiles">' + e(t.areaMapTabTiles) + '</label></div>\n' +
+    '    <div class="am-pane am-map">\n' +
+    '      <div class="am-canvas">' + svg + '<button type="button" class="am-zoom" data-in="' + e(t.areaMapZoomIn) + '" data-out="' + e(t.areaMapZoomOut) + '" aria-pressed="false">' + e(t.areaMapZoomIn) + '</button></div>\n' +
+    '      <ul class="am-list">' + list + '</ul>\n' +
+    '    </div>\n' +
+    '    <div class="am-pane am-tiles"><div class="rtiles atiles">' + tiles + '</div></div>\n' +
+    '    <p class="am-credit">' + e(t.areaMapCredit) + '</p>\n' +
+    '    <script src="' + base + 'assets/areamap.js' + imgVer('assets/areamap.js') + '" defer></script>\n' +
+    '  </section>\n';
+}
+
 function filterBarHTML(areaLinksInner, genreInner, code, t) {
   const e = escapeHtml;
   const parts = [];
@@ -2647,6 +2764,7 @@ async function build() {
           routeShelf: routeCardsHTML(posts, code, t, { base, regionSlug: r.slug }),
           near: nearWidgetHTML(t, code, 'region-grid'),
           tabs: tabs,
+          areaMap: areaMapHTML(r.slug, inRegion, base, code, t),
           filterBar: filterBarHTML(areaLinksInner, regionGenreChips, code, t),
           schematicMap: regionMap,
           cards: inRegion.length

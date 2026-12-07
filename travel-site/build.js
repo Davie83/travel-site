@@ -914,7 +914,20 @@ function regionLeadPosts(posts, slug) {
   const byDate = (a, b) => String(b.meta.date).localeCompare(String(a.meta.date));
   const fam = inR.filter(p => String(p.meta.famous) === 'true' || String(p.meta.pick) === 'true').sort(byDate);
   const rest = inR.filter(p => fam.indexOf(p) === -1).sort(byDate);
-  return fam.concat(rest);
+  // 식사 사진 → 카페·디저트 → 여행지 순 (지역 대표 사진이 카페 실내나 건물이 되지 않게)
+  const isCafe = p => { const g = genreOf(p.meta); return !!g && g.slug === 'cafe-dessert'; };
+  const foodFirst = arr => arr.filter(p => p.meta.cat === 'food' && !isCafe(p)).concat(arr.filter(p => p.meta.cat === 'food' && isCafe(p)), arr.filter(p => p.meta.cat !== 'food'));
+  return foodFirst(fam).concat(foodFirst(rest));
+}
+/** 지역·동네 페이지 상단 사진 배경 — 그 곳의 대표 글(소문난 → 최신) 사진을 옅게 깔고 왼쪽을 어둡게 덮습니다. */
+function regionHeroParts(list, regionSlug, base, code, t, crumbLast) {
+  const d = localeDir(code);
+  const lead = regionLeadPosts(list, regionSlug)[0] || list.filter(p => p.meta.thumb)[0];
+  const img = lead ? lead.meta.thumb : '';
+  const heroImg = img ? '    <img class="region-head-img" src="' + base + img + imgVer(img) + '" alt="" decoding="async" fetchpriority="high">\n' : '';
+  const crumb = '<a href="' + base + d + '">' + escapeHtml(siteName(code)) + '</a> › ' +
+    (crumbLast.href ? '<a href="' + crumbLast.href + '">' + escapeHtml(crumbLast.parent) + '</a> › ' : '') + '<span aria-current="page">' + escapeHtml(crumbLast.name) + '</span>';
+  return { heroCls: img ? ' has-img' : '', heroImg, crumb, heroCount: escapeHtml(t.regionHeroCount(list.length)), heroHint: crumbLast.href ? '' : escapeHtml(t.regionHeroHint) };
 }
 /** 홈 "지역별로 둘러보기" 사진 타일 — 서울은 2x2, 나머지는 1칸. 지역색 없이 사진과 이름만. */
 function regionTilesHTML(posts, base, code, t, totals) {
@@ -2760,6 +2773,7 @@ async function build() {
           regionSlug: r.slug,
           regionName: escapeHtml(name),
           regionEn: escapeHtml(r.slug),
+          ...regionHeroParts(inRegion, r.slug, base, code, t, { name }),
           intro: pageIntroHTML((r.intro && r.intro[code]) || '', r.slug),
           routeShelf: routeCardsHTML(posts, code, t, { base, regionSlug: r.slug }),
           near: nearWidgetHTML(t, code, 'region-grid'),
@@ -2834,6 +2848,7 @@ async function build() {
             regionSlug: r.slug,
             regionName: escapeHtml(aName),
             regionEn: escapeHtml(a.slug),
+            ...regionHeroParts(inArea, r.slug, base, code, t, { name: aName, parent: rName, href: base + d + 'region/' + r.slug }),
             intro: pageIntroHTML(areaIntroTxt, r.slug),
             routeShelf: guideBanner,
             near: nearWidgetHTML(t, code, 'region-grid'),

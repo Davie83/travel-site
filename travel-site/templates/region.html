@@ -1,8 +1,10 @@
   <!-- 지역 페이지 — "부산 맛집" 같은 검색이 도착하는 곳 -->
-  <section class="region-head" style="--r:var(--region-{{regionSlug}})">
-    <div class="wrap">
-      <span class="r-en">{{regionEn}}</span>
-      <h1>{{regionName}}</h1>
+  <section class="region-head{{heroCls}}">
+{{heroImg}}    <div class="region-head-shade" aria-hidden="true"></div>
+    <div class="wrap region-head-inner">
+      <nav class="crumb" aria-label="breadcrumb">{{crumb}}</nav>
+      <h1>{{regionName}} <span class="rh-count">{{heroCount}}</span></h1>
+      <p class="rh-hint">{{heroHint}}</p>
     </div>
   </section>
 

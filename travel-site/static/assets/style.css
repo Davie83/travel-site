@@ -2537,3 +2537,25 @@ body:has(.hero-band) .langs{margin-left:auto;}
 }
 .areamap .section-head{flex-wrap:wrap;row-gap:4px;}
 .areamap .section-head .more{white-space:normal;}
+
+/* ==========================================================================
+   지역·동네 페이지 상단 (2026-12 개편 시안) — 대표 맛집 사진을 옅게 깔고 왼쪽을 어둡게 덮습니다
+   ========================================================================== */
+:root{--band-deep:#7e2d18;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--band-deep:#45200f;}}
+:root[data-theme="dark"]{--band-deep:#45200f;}
+.region-head{position:relative;overflow:hidden;background:var(--band-deep);color:#fff;padding:0;min-height:240px;display:flex;align-items:flex-end;}
+.region-head-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;}
+.region-head-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,20,10,.85),rgba(60,20,10,.15));}
+:root[data-theme="dark"] .region-head-shade{background:linear-gradient(90deg,rgba(20,8,4,.9),rgba(20,8,4,.25));}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .region-head-shade{background:linear-gradient(90deg,rgba(20,8,4,.9),rgba(20,8,4,.25));}}
+.region-head .region-head-inner{position:relative;z-index:1;width:100%;padding-top:36px;padding-bottom:30px;display:flex;flex-direction:column;gap:10px;}
+.region-head .crumb{font-size:13px;color:#f3cfc0;line-height:1.4;}
+.region-head .crumb a{color:#f3cfc0;}
+.region-head .crumb a:hover{color:#fff;text-decoration:underline;}
+.region-head h1{margin:0;font-size:clamp(30px,5.4vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.15;color:#fff;}
+.region-head .rh-count{font-size:clamp(16px,2.6vw,22px);font-weight:500;letter-spacing:-.01em;margin-left:6px;color:#fae3d8;}
+.region-head .rh-hint{margin:0;font-size:15px;line-height:1.5;color:#fae3d8;}
+.region-head:not(.has-img){background:var(--band);}
+@media (max-width:720px){.region-head{min-height:200px;}.region-head .region-head-inner{padding-top:28px;padding-bottom:22px;}}
+.region-head .rh-hint:empty{display:none;}

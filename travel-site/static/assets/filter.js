@@ -998,7 +998,7 @@
       href: a ? a.getAttribute('href') : '#',
       thumb: img ? img.getAttribute('src') : '',
       name: h3 ? h3.textContent.trim() : '',
-      meta: meta.join(' · ')
+      meta: meta.join(' / ')
     };
   }
 

@@ -3045,7 +3045,7 @@ ${tocList}
       const base = baseOf(out);
       const rName = g.meta.region ? regionName(g.meta.region, code) : '';
       const aName = (g.meta.region && g.meta.area) ? areaName(g.meta.region, g.meta.area, code) : '';
-      const label = [rName, aName].filter(Boolean).join(' · ');
+      const label = [rName, aName].filter(Boolean).join(' / ');
       const backHref = (g.meta.region && g.meta.area) ? `${base}${d}${g.meta.region}/${g.meta.area}` : '';
       const backLink = backHref
         ? `\n    <p class="guide-back"><a href="${backHref}">${escapeHtml(aName || rName)} ${escapeHtml(t.guideBackSuffix)} →</a></p>`

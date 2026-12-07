@@ -434,7 +434,7 @@
         + '<span class="route-name">'
         + (it.href ? ('<a href="' + esc(it.href) + '">' + esc(it.n) + '</a>') : esc(it.n))
         + '</span>'
-        + (sub.length ? '<span class="route-sub">' + sub.join(' · ') + '</span>' : '')
+        + (sub.length ? '<span class="route-sub">' + sub.join(' / ') + '</span>' : '')
         + ((it.closed && it.closed !== 'none' && it.closed !== 'unknown')
             ? '<span class="route-closed">' + esc(dayLabels(it.closed, box)) + '</span>' : '')
         + (it.warn ? ('<span class="route-warnrow">' + esc(tWarn)
@@ -660,7 +660,7 @@
       }
     }
     el.hidden = lines.length === 0;
-    el.textContent = lines.join('   ·   ');
+    el.textContent = lines.join('   /   ');
   }
 
   /* ---- 조작 ---- */

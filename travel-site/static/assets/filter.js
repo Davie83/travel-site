@@ -893,32 +893,20 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var tabs = document.querySelectorAll('.hero-map-tab');
-  if (!tabs.length) return;
-
-  // .nearmodal 은 position:fixed 전체화면 오버레이라 어디 있든 화면엔 똑같이 뜨지만,
-  // nearWidgetHTML() 이 .nearbar 바로 뒤에 형제로 내보내서 지금은 "내 주변" 탭 안에
-  // 같이 들어 있습니다. 그 탭에서 모달을 연 채로 "지역별" 탭으로 바꾸면, 탭이 꺼지며
-  // hidden 이 부모(.hero-map-pane)에 걸려 모달까지 함께 사라져 버립니다(그런데 내부
-  // 상태는 "열림"으로 남아 body 스크롤 잠금 등이 꼬입니다). 그래서 페이지가 뜨자마자
-  // body 로 한 번 옮겨 탭 전환과 완전히 분리해 둡니다.
-  var modal = document.querySelector('.hero-map-pane .nearmodal');
+  // 지도 옆 "내 주변" 카드의 모달(.nearmodal)은 전체화면 오버레이라 body 로 옮겨 둡니다.
+  var modal = document.querySelector('.home-map .nearmodal');
   if (modal) document.body.appendChild(modal);
-
-  tabs.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var card = btn.closest('.hero-map-card');
-      if (!card) return;
-      var pane = btn.getAttribute('data-pane');
-      card.querySelectorAll('.hero-map-tab').forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      card.querySelectorAll('.hero-map-pane').forEach(function (p) {
-        p.hidden = p.getAttribute('data-pane') !== pane;
-      });
-    });
+  // 섹션 제목 줄의 "내 주변 맛집 찾기" 버튼은 같은 카드 안의 진짜 버튼을 눌러 줍니다.
+  var open = document.querySelector('[data-near-open]');
+  var real = document.querySelector('.home-map .near-btn');
+  if (open && real) open.addEventListener('click', function () {
+    real.click();
+    // 위치 권한이 거절되면 안내 문구가 아래 카드에만 뜨므로, 모달이 안 열렸을 때 그 카드로 데려갑니다.
+    setTimeout(function () {
+      var m = document.querySelector('.nearmodal');
+      var card = real.closest('.near-card');
+      if ((!m || m.hidden) && card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 700);
   });
 })();
 

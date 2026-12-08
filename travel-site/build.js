@@ -671,7 +671,7 @@ const MAP_AREAS = {
   },
   jeju: {
     d: 'M19,354 C19,346 30,341 43,341 C57,341 67,346 67,354 C67,362 56,367 43,367 C29,367 19,362 19,354 Z',
-    label: [43, 354], name: [43, 379]
+    label: [43, 354], name: [43, 379], shift: [8, -34]
   },
   seoul: {
     d: 'M55,80 C55,73 60,70 67,70 C76,70 79,75 79,84 C79,93 74,98 67,98 C58,98 55,89 55,80 Z',
@@ -683,6 +683,7 @@ const MAP_AREAS = {
   }
 };
 
+const METRO = ['seoul', 'gyeonggi'];   // 한 핀으로 묶는 두 지역
 function koreaMapHTML(base, code, countsByRegion, t) {
   const d = localeDir(code);
 
@@ -701,6 +702,8 @@ function koreaMapHTML(base, code, countsByRegion, t) {
     const n = countsByRegion[r.slug] || 0;
     const name = regionName(r.slug, code);
     const cls = a.city ? ' is-city' : '';
+    const tf = a.shift ? ` transform="translate(${a.shift[0]},${a.shift[1]})"` : '';
+    const metro = METRO.includes(r.slug);
 
     // 조각 → 자기 경계선 → 섬 순서. 경계선은 배경색이라 바다 쪽에서는 안 보입니다.
     const body = `<path class="map-shape" d="${a.d}"/>`
@@ -710,15 +713,15 @@ function koreaMapHTML(base, code, countsByRegion, t) {
     // 글이 없는 지역도 자기 색을 옅게 유지합니다.
     // 전부 회색으로 칠하면 붙어 있는 빈 지역끼리 한 덩어리로 보입니다.
     if (!n) {
-      return `      <g class="map-area is-empty${cls}" style="--r:var(--region-${r.slug})" role="img" aria-label="${escapeHtml(name)} 0">
+      return `      <g class="map-area is-empty${cls}"${tf} style="--r:var(--region-${r.slug})" role="img" aria-label="${escapeHtml(name)} 0">
         ${body}
       </g>`;
     }
 
-    return `      <a class="map-area${cls}" href="${base}${d}region/${r.slug}" style="--r:var(--region-${r.slug})" aria-label="${escapeHtml(name)} ${n}">
+    return `      <a class="map-area${cls}"${tf} href="${base}${d}region/${r.slug}" style="--r:var(--region-${r.slug})" aria-label="${escapeHtml(name)} ${n}">
         ${body}
-        <circle class="map-pin" cx="${a.label[0]}" cy="${a.label[1]}" r="${a.r || 9.5}"/>
-        <text class="map-count" x="${a.label[0]}" y="${a.label[1]}" dy="0.35em">${n}</text>
+        ${metro ? '' : `<circle class="map-pin" cx="${a.label[0]}" cy="${a.label[1]}" r="${a.r || 9.5}"/>
+        <text class="map-count" x="${a.label[0]}" y="${a.label[1]}" dy="0.35em">${n}</text>`}
       </a>`;
   }).join('\n');
 
@@ -727,27 +730,108 @@ function koreaMapHTML(base, code, countsByRegion, t) {
      덮었습니다 ("경기·인천" 이 강원 경계에서 "경기·인" 으로 잘려 보였습니다).
      여기로 빼면 어느 지역 위로 넘어가도 글자가 온전히 남습니다.
      읽히게 하는 것은 CSS 의 paint-order:stroke — 글자 뒤에 배경색 테두리를 깝니다. */
-  const names = ordered.map(r => {
+  const names = ordered.filter(r => !METRO.includes(r.slug)).map(r => {
     const a = MAP_AREAS[r.slug];
     const dim = (countsByRegion[r.slug] || 0) ? '' : ' is-dim';
     return `        <text class="map-name${dim}" x="${a.name[0]}" y="${a.name[1]}">${escapeHtml(regionName(r.slug, code))}</text>`;
   }).join('\n');
 
   // 바다 쪽 옅은 외곽선 — 그라데이션 없이 지도처럼 보이게 하는 값싼 방법입니다
-  const halo = [KOREA_OUTLINE, MAP_AREAS.jeju.d]
-    .map(p => `      <path class="map-halo h1" d="${p}"/>\n      <path class="map-halo h2" d="${p}"/>`)
-    .join('\n');
+  const jt = ` transform="translate(${MAP_AREAS.jeju.shift[0]},${MAP_AREAS.jeju.shift[1]})"`;
+  const halo = [[KOREA_OUTLINE, ''], [MAP_AREAS.jeju.d, jt]]
+    .map(([p, tr]) => `      <path class="map-halo h1"${tr} d="${p}"/>${String.fromCharCode(10)}      <path class="map-halo h2"${tr} d="${p}"/>`)
+    .join(String.fromCharCode(10));
+  const metroN = METRO.reduce((n, k) => n + (countsByRegion[k] || 0), 0);
+  const hub = `      <g class="map-hub" aria-hidden="true">
+        <circle class="hub-ring" cx="70" cy="74" r="17"/>
+        <circle class="hub-ring r2" cx="70" cy="74" r="17"/>
+        <circle class="map-pin hub-pin" cx="70" cy="74" r="14"/>
+        <text class="map-count hub-count" x="70" y="74" dy="0.35em">${metroN}</text>
+        <text class="map-name hub-name" x="70" y="104">${escapeHtml(t.mapMetro)}</text>
+      </g>`;
 
   // 언어별 클래스 — 영어 지역명은 길어서(Gyeonggi & Incheon) CSS 로 조금 줄입니다
   return `<div class="hero-map">
-    <svg class="map-lang-${code}" viewBox="8 -8 208 398" role="img" aria-label="${escapeHtml(t.findByRegion)}" xmlns="http://www.w3.org/2000/svg">
+    <svg class="map-lang-${code}" viewBox="12 0 200 352" role="img" aria-label="${escapeHtml(t.findByRegion)}" xmlns="http://www.w3.org/2000/svg">
 ${halo}
 ${areas}
       <g class="map-names">
 ${names}
       </g>
+${hub}
     </svg>
   </div>`;
+}
+
+
+/** 홈: 수도권 확대 — 서울 동네별 핀 지도. 서울·경기를 한 핀으로 묶은 대신 이쪽에서 동네를 보여 줍니다. */
+function metroInsetHTML(posts, base, code, t) {
+  const M = seoulMapData();
+  const d = localeDir(code);
+  const e = escapeHtml;
+  const inSeoul = posts.filter(p => p.meta.region === 'seoul');
+  const by = {};
+  inSeoul.forEach(p => {
+    const k = p.meta.area; if (!k) return;
+    const g = by[k] || (by[k] = { slug: k, n: 0, la: 0, ln: 0, gn: 0 });
+    g.n++;
+    if (p.meta.lat && p.meta.lng) { g.la += Number(p.meta.lat); g.ln += Number(p.meta.lng); g.gn++; }
+  });
+  const pins = Object.values(by).filter(g => g.gn).map(g => ({
+    slug: g.slug, n: g.n, name: areaName('seoul', g.slug, code),
+    x: M.T.x0 + M.T.kx * (g.ln / g.gn), y: M.T.y0 - M.T.ky * (g.la / g.gn)
+  })).sort((a, b) => b.n - a.n);
+  const inRing = (pt, q) => {
+    let c = false;
+    for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+      if (((q[i][1] > pt[1]) !== (q[j][1] > pt[1])) && pt[0] < (q[j][0] - q[i][0]) * (pt[1] - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) c = !c;
+    }
+    return c;
+  };
+  const ringOf = ds => { const n = (ds.match(/-?[0-9.]+/g) || []).map(Number); const q = []; for (let i = 0; i + 1 < n.length; i += 2) q.push([n[i], n[i + 1]]); return q; };
+  const gus = M.gu.map(g => {
+    const q = ringOf(g.d);
+    const has = pins.some(p => inRing([p.x, p.y], q));
+    return '<path class="mg' + (has ? ' has' : '') + '" d="' + g.d + '"/>';
+  }).join('');
+  const pad = 50;
+  const vb = [M.bbox[0] - pad, M.bbox[1] - pad, M.bbox[2] - M.bbox[0] + 2 * pad, M.bbox[3] - M.bbox[1] + 2 * pad].map(n => Math.round(n)).join(' ');
+  const shown = [];
+  const pinSvg = pins.map(p => {
+    const near = shown.some(q => Math.hypot(q.x - p.x, q.y - p.y) < 190);
+    const label = !near && shown.length < 8;
+    if (label) shown.push(p);
+    const r = 26 + Math.min(p.n, 14) * 1.9;
+    const x = p.x.toFixed(1), y = p.y.toFixed(1);
+    return '<a class="mp" href="' + base + d + 'seoul/' + p.slug + '" aria-label="' + e(p.name + ' ' + p.n) + '">' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + r.toFixed(1) + '"/><text class="mpn" x="' + x + '" y="' + y + '" dy="0.35em">' + p.n + '</text>' +
+      (label ? '<text class="mpl" x="' + x + '" y="' + (p.y + r + 44).toFixed(1) + '">' + e(p.name) + '</text>' : '') + '</a>';
+  }).join('');
+  const svg = '<svg viewBox="' + vb + '" role="img" aria-label="' + e(t.homeMetroTitle) + '" xmlns="http://www.w3.org/2000/svg">' +
+    '<g class="mgs">' + gus + '</g><path class="mrv-w" d="' + M.river + '"/><path class="mrv" d="' + M.river + '"/>' + pinSvg + '</svg>';
+  return '      <div class="hm-card metro-card">\n' +
+    '        <div class="hm-head"><div><h3>' + e(t.homeMetroTitle) + ' <span class="hm-n">' + e(t.statPlaces(inSeoul.length)) + '</span></h3><p>' + e(t.homeMetroHint) + '</p></div>' +
+    '<a class="hm-more" href="' + base + d + 'region/seoul">' + e(t.viewAll) + ' →</a></div>\n' +
+    '        <div class="metro-box">' + svg + '</div>\n' +
+    '        <p class="metro-credit">' + e(t.areaMapCredit) + '</p>\n' +
+    '      </div>';
+}
+/** 홈: 지역별 글 수 목록 — 사진 + 막대 + 숫자 */
+function regionListHTML(posts, base, code, t, totals) {
+  const d = localeDir(code);
+  const regs = site.regions.slice().sort((a, b) => (totals[b.slug] || 0) - (totals[a.slug] || 0));
+  const max = Math.max(1, ...regs.map(r => totals[r.slug] || 0));
+  const rows = regs.map(r => {
+    const n = totals[r.slug] || 0;
+    const lead = regionLeadPosts(posts, r.slug)[0];
+    const img = lead ? (cardThumbPath(lead.meta.thumb) || lead.meta.thumb) : '';
+    const pic = img ? '<img src="' + base + img + imgVer(img) + '" alt="" loading="lazy" decoding="async" width="88" height="88">' : '';
+    const w = Math.max(6, Math.round(n / max * 100));
+    const inner = '<span class="rph">' + pic + '</span><span class="rtx"><b>' + escapeHtml(regionName(r.slug, code)) + '</b><i style="--w:' + w + '%"></i></span><span class="rn">' + n + '</span>';
+    return n ? '<a class="rrow" href="' + base + d + 'region/' + r.slug + '">' + inner + '</a>'
+             : '<span class="rrow is-empty">' + inner + '</span>';
+  }).join('');
+  return '      <div class="hm-card"><div class="hm-head"><h3>' + escapeHtml(t.regionListTitle) + '</h3></div><div class="rlist">' + rows + '</div></div>';
 }
 
 /** 글 카드 */
@@ -2704,6 +2788,9 @@ async function build() {
         description: escapeHtml(t.description),
         near: nearWidgetHTML(t, code, 'latest-grid'),
         map: koreaMapHTML(homeBase, code, totalByRegion, t),
+        metroInset: metroInsetHTML(posts, homeBase, code, t),
+        regionList: regionListHTML(posts, homeBase, code, t, totalByRegion),
+        nearCardTitle: escapeHtml(t.nearCardTitle),
         searchPlaceholder: escapeHtml(t.searchPlaceholder),
         searchGo: escapeHtml(t.searchGo),
         findByRegion: escapeHtml(t.findByRegion),

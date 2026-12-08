@@ -30,24 +30,19 @@
 {{regionRows}}
 
     <section class="section home-map">
-      <div class="section-head"><h2>{{homeMapTitle}}</h2><span class="more hero-map-count">{{regionCount}}</span></div>
-      <div class="hero-map-card">
-        <div class="hero-map-card-head">
-          <div class="hero-map-tabs" role="tablist">
-            <button type="button" class="hero-map-tab is-active" data-pane="region" role="tab" aria-selected="true">🗺️ {{mapTabRegion}}</button>
-            <button type="button" class="hero-map-tab" data-pane="nearby" role="tab" aria-selected="false">📍 {{mapTabNearby}}</button>
-          </div>
-        </div>
-        <div class="hero-map-pane is-active" data-pane="region">
-          <div class="hero-map-row">
+      <div class="section-head"><h2>{{homeMapTitle}}</h2><button type="button" class="near-open" data-near-open><span aria-hidden="true">📍</span> {{nearTitle}}</button></div>
+      <div class="hm-grid">
+        <div class="hm-map" aria-label="{{findByRegion}}">
 {{map}}
-            <div class="region-chips region-chips-col">
-{{regionChips}}
+        </div>
+        <div class="hm-right">
+{{metroInset}}
+          <div class="hm-two">
+{{regionList}}
+            <div class="hm-card near-card"><div class="hm-head"><h3>📍 {{nearCardTitle}}</h3></div>
+{{near}}
             </div>
           </div>
-        </div>
-        <div class="hero-map-pane" data-pane="nearby" hidden>
-{{near}}
         </div>
       </div>
     </section>

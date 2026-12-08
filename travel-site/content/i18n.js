@@ -56,6 +56,11 @@ module.exports = {
     homeRegionsTitle: '지역별로 둘러보기',
 
     homeMapTitle: '지도와 내 주변',
+    mapMetro: '수도권',
+    homeMetroTitle: '수도권 확대: 서울 동네별',
+    homeMetroHint: '서울과 경기/인천은 한 곳으로 묶고, 서울은 동네 지도로 따로 보여 드립니다.',
+    regionListTitle: '지역별 글 수',
+    nearCardTitle: '내 주변 맛집',
 
     viewAll: '전체 보기',
     mapTabRegion: '지역별',
@@ -321,6 +326,11 @@ module.exports = {
     homeRegionsTitle: 'Browse by region',
 
     homeMapTitle: 'Map and near me',
+    mapMetro: 'Seoul area',
+    homeMetroTitle: 'Zoom in: Seoul by neighbourhood',
+    homeMetroHint: 'Seoul and Gyeonggi/Incheon share one pin on the country map; Seoul gets its own neighbourhood map.',
+    regionListTitle: 'Posts by region',
+    nearCardTitle: 'Near you',
 
     viewAll: 'View all',
     mapTabRegion: 'By region',
@@ -585,6 +595,11 @@ module.exports = {
     homeRegionsTitle: '地域から探す',
 
     homeMapTitle: '地図と現在地',
+    mapMetro: '首都圏',
+    homeMetroTitle: '首都圏を拡大：ソウルのエリア別',
+    homeMetroHint: 'ソウルと京畿/仁川は1つにまとめ、ソウルはエリア別の地図で見られます。',
+    regionListTitle: '地域別の記事数',
+    nearCardTitle: '現在地の近く',
 
     viewAll: 'すべて見る',
     mapTabRegion: '地域別',
@@ -852,6 +867,11 @@ module.exports = {
     homeRegionsTitle: '依地區瀏覽',
 
     homeMapTitle: '地圖與附近',
+    mapMetro: '首都圈',
+    homeMetroTitle: '首都圈放大：首爾各區域',
+    homeMetroHint: '首爾與京畿/仁川合併為一個標記，首爾另以區域地圖顯示。',
+    regionListTitle: '各地區文章數',
+    nearCardTitle: '我附近',
 
     viewAll: '查看全部',
     mapTabRegion: '依地區',

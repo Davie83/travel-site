@@ -55,9 +55,7 @@ module.exports = {
 
     homeRegionsTitle: '지역별로 둘러보기',
 
-    homeMapTitle: '지도와 내 주변',
-    regionListTitle: '지역별 글 수',
-    nearCardTitle: '내 주변 맛집',
+    mapHint: '지도에서 지역을 눌러 보세요',
 
     viewAll: '전체 보기',
     mapTabRegion: '지역별',
@@ -322,9 +320,7 @@ module.exports = {
 
     homeRegionsTitle: 'Browse by region',
 
-    homeMapTitle: 'Map and near me',
-    regionListTitle: 'Posts by region',
-    nearCardTitle: 'Near you',
+    mapHint: 'Tap a region on the map',
 
     viewAll: 'View all',
     mapTabRegion: 'By region',
@@ -588,9 +584,7 @@ module.exports = {
 
     homeRegionsTitle: '地域から探す',
 
-    homeMapTitle: '地図と現在地',
-    regionListTitle: '地域別の記事数',
-    nearCardTitle: '現在地の近く',
+    mapHint: '地図で地域をタップ',
 
     viewAll: 'すべて見る',
     mapTabRegion: '地域別',
@@ -857,9 +851,7 @@ module.exports = {
 
     homeRegionsTitle: '依地區瀏覽',
 
-    homeMapTitle: '地圖與附近',
-    regionListTitle: '各地區文章數',
-    nearCardTitle: '我附近',
+    mapHint: '點選地圖上的地區',
 
     viewAll: '查看全部',
     mapTabRegion: '依地區',

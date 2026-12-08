@@ -752,24 +752,6 @@ ${names}
 }
 
 
-/** 홈: 지역별 글 수 목록 — 사진 + 막대 + 숫자 */
-function regionListHTML(posts, base, code, t, totals) {
-  const d = localeDir(code);
-  const regs = site.regions.slice().sort((a, b) => (totals[b.slug] || 0) - (totals[a.slug] || 0));
-  const max = Math.max(1, ...regs.map(r => totals[r.slug] || 0));
-  const rows = regs.map(r => {
-    const n = totals[r.slug] || 0;
-    const lead = regionLeadPosts(posts, r.slug)[0];
-    const img = lead ? (cardThumbPath(lead.meta.thumb) || lead.meta.thumb) : '';
-    const pic = img ? '<img src="' + base + img + imgVer(img) + '" alt="" loading="lazy" decoding="async" width="88" height="88">' : '';
-    const w = Math.max(6, Math.round(n / max * 100));
-    const inner = '<span class="rph">' + pic + '</span><span class="rtx"><b>' + escapeHtml(regionName(r.slug, code)) + '</b><i style="--w:' + w + '%"></i></span><span class="rn">' + n + '</span>';
-    return n ? '<a class="rrow" href="' + base + d + 'region/' + r.slug + '">' + inner + '</a>'
-             : '<span class="rrow is-empty">' + inner + '</span>';
-  }).join('');
-  return '      <div class="hm-card"><div class="hm-head"><h3>' + escapeHtml(t.regionListTitle) + '</h3></div><div class="rlist">' + rows + '</div></div>';
-}
-
 /** 글 카드 */
 /** 글쓴이 한 줄.
  *  site.config.js 의 author.mapsProfile 이 비어 있으면 아무것도 안 나옵니다.
@@ -896,7 +878,7 @@ function pickCardHTML(post, base, code, t) {
   const pPortrait = cardPortrait(m.thumb);
   const img = pPortrait ? pPortrait.path : (cardThumbPath(m.thumb) || m.thumb);
   const pDim = pPortrait ? ` width="${pPortrait.w}" height="${pPortrait.h}"` : ' width="400" height="267"';
-  const pBox = pPortrait ? ` is-portrait" style="--bg:url('${base}${img}${imgVer(img)}')` : '';
+  const pBox = pPortrait ? ` is-portrait" style="--bg:url('/${img}${imgVer(img)}')` : '';
   const thumb = m.thumb
     ? `<img src="${base}${img}${imgVer(img)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"${pDim}>`
     : `<span class="pick-card-emoji" aria-hidden="true">${m.emoji || '📍'}</span>`;
@@ -2193,7 +2175,7 @@ function cardHTML(post, base, code, t) {
   const portraitImg = cardPortrait(m.thumb);
   const cardImg = portraitImg ? portraitImg.path : (cardThumbPath(m.thumb) || m.thumb);
   const cardDim = portraitImg ? ` width="${portraitImg.w}" height="${portraitImg.h}"` : ' width="700" height="467"';
-  const thumbBox = portraitImg ? ` is-portrait" style="--bg:url('${base}${cardImg}${imgVer(cardImg)}')` : '';
+  const thumbBox = portraitImg ? ` is-portrait" style="--bg:url('/${cardImg}${imgVer(cardImg)}')` : '';
   const thumb = m.thumb
     ? `<img src="${base}${cardImg}${imgVer(cardImg)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"${cardDim}>`
     : `<span class="emoji">${m.emoji || '📍'}</span>`;
@@ -2404,7 +2386,7 @@ function postHeroHTML(m, base) {
   // 90도 돌리면 기울어 보여서, 사진마다 손으로 확인하지 않는 한 안전하지 않습니다.
   const portrait = sz && sz.w / sz.h < 1.7;   // 세로·정사각·4:3 사진: 넓은 띠로 자르면 위아래가 크게 잘리므로 통째로 보여 줍니다
   const cls = portrait ? ' is-framed' : '';
-  const bg = portrait ? ` style="--hero-bg:url('${base}${escapeHtml(m.thumb)}${imgVer(m.thumb)}')"` : '';
+  const bg = portrait ? ` style="--hero-bg:url('/${escapeHtml(m.thumb)}${imgVer(m.thumb)}')"` : '';
   return `    <figure class="post-hero${cls}"${bg}><img src="${base}${escapeHtml(m.thumb)}${imgVer(m.thumb)}"` +
     ` alt="${escapeHtml(m.title)}"${dim} fetchpriority="high" decoding="async"></figure>`;
 }
@@ -2743,8 +2725,7 @@ async function build() {
         description: escapeHtml(t.description),
         near: nearWidgetHTML(t, code, 'latest-grid'),
         map: koreaMapHTML(homeBase, code, totalByRegion, t),
-        regionList: regionListHTML(posts, homeBase, code, t, totalByRegion),
-        nearCardTitle: escapeHtml(t.nearCardTitle),
+        mapHint: escapeHtml(t.mapHint),
         searchPlaceholder: escapeHtml(t.searchPlaceholder),
         searchGo: escapeHtml(t.searchGo),
         findByRegion: escapeHtml(t.findByRegion),
@@ -2777,7 +2758,6 @@ async function build() {
         tipsTags:  escapeHtml(t.tipsTags),
         tipsCta:   escapeHtml(t.tipsCta),
         heroTitle: escapeHtml(t.heroTitle || t.tagline),
-        homeMapTitle: escapeHtml(t.homeMapTitle),
         flagChips: flagChipsHTML(t, 'latest-grid'),
         regionTiles: regionTilesHTML(posts, homeBase, code, t, totalByRegion),
         regionRows: regionRowsHTML(posts, homeBase, code, t, totalByRegion),

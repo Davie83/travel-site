@@ -893,21 +893,9 @@
    ========================================================================== */
 (function () {
   'use strict';
-  // 지도 옆 "내 주변" 카드의 모달(.nearmodal)은 전체화면 오버레이라 body 로 옮겨 둡니다.
+  // 히어로 지도 카드 안 "내 주변" 위젯의 모달(.nearmodal)은 전체화면 오버레이라 body 로 옮겨 둡니다.
   var modal = document.querySelector('.home-map .nearmodal');
   if (modal) document.body.appendChild(modal);
-  // 섹션 제목 줄의 "내 주변 맛집 찾기" 버튼은 같은 카드 안의 진짜 버튼을 눌러 줍니다.
-  var open = document.querySelector('[data-near-open]');
-  var real = document.querySelector('.home-map .near-btn');
-  if (open && real) open.addEventListener('click', function () {
-    real.click();
-    // 위치 권한이 거절되면 안내 문구가 아래 카드에만 뜨므로, 모달이 안 열렸을 때 그 카드로 데려갑니다.
-    setTimeout(function () {
-      var m = document.querySelector('.nearmodal');
-      var card = real.closest('.near-card');
-      if ((!m || m.hidden) && card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 700);
-  });
 })();
 
 

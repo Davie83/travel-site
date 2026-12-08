@@ -1,9 +1,11 @@
   <!-- 홈 (2026-12 개편) — 검색·랭킹형.
-       테라코타 히어로(질문 + 검색 + 상황 칩) → 지역 사진 타일 → Pick → 코스 → 지역별 가로 카드 줄
-       → 지도·내 주변 → 장르 → 여행 팁 배너 → 최근 글(= 검색·필터 결과가 나오는 목록).
+       테라코타 히어로(왼쪽: 질문 + 검색 + 상황 칩 / 오른쪽: 지도 + 내 주변) → 지역 사진 타일 → Pick → 코스 → 지역별 가로 카드 줄
+       → 장르 → 여행 팁 배너 → 최근 글(= 검색·필터 결과가 나오는 목록).
        검색창·상황 칩은 모두 #latest-grid 를 걸러냅니다(filter.js). -->
-  <section class="hero hero-band">
+  <section class="hero hero-band hero-split">
     <div class="wrap hero-band-inner">
+      <div class="hs-left">
+      <div class="hs-top">
       <h1>{{heroTitle}}</h1>
       <p class="hero-sub">{{description}}</p>
       <div class="search-box search-box-lg">
@@ -15,7 +17,22 @@
       <p class="search-note" data-target="latest-grid" data-tpl="{{searchCountTpl}}"
          data-jump="{{searchJump}}" data-none="{{noResult}}" aria-live="polite" hidden></p>
 {{flagChips}}
+      </div>
+      <div class="hs-meta">
 {{heroFiller}}
+      </div>
+      </div>
+      <div class="hs-map home-map">
+        <div class="mapcard">
+          <div class="mapsea" aria-label="{{findByRegion}}">
+{{map}}
+          </div>
+          <div class="mapcap">
+            <span class="mapcap-hint">{{mapHint}}</span>
+{{near}}
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -28,23 +45,6 @@
 {{routeShelf}}
 
 {{regionRows}}
-
-    <section class="section home-map">
-      <div class="section-head"><h2>{{homeMapTitle}}</h2><button type="button" class="near-open" data-near-open><span aria-hidden="true">📍</span> {{nearTitle}}</button></div>
-      <div class="hm-grid">
-        <div class="hm-map" aria-label="{{findByRegion}}">
-{{map}}
-        </div>
-        <div class="hm-right">
-          <div class="hm-stack">
-            <div class="hm-card near-card"><div class="hm-head"><h3>📍 {{nearCardTitle}}</h3></div>
-{{near}}
-            </div>
-{{regionList}}
-          </div>
-        </div>
-      </div>
-    </section>
 
 {{genreBlock}}
 

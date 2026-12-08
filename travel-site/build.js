@@ -671,7 +671,7 @@ const MAP_AREAS = {
   },
   jeju: {
     d: 'M19,354 C19,346 30,341 43,341 C57,341 67,346 67,354 C67,362 56,367 43,367 C29,367 19,362 19,354 Z',
-    label: [43, 354], name: [43, 379], shift: [8, -34]
+    label: [43, 354], name: [51, 348], shift: [8, -34]
   },
   seoul: {
     d: 'M55,80 C55,73 60,70 67,70 C76,70 79,75 79,84 C79,93 74,98 67,98 C58,98 55,89 55,80 Z',
@@ -741,7 +741,7 @@ function koreaMapHTML(base, code, countsByRegion, t) {
     .join(String.fromCharCode(10));
   // 언어별 클래스 — 영어 지역명은 길어서(Gyeonggi & Incheon) CSS 로 조금 줄입니다
   return `<div class="hero-map">
-    <svg class="map-lang-${code}" viewBox="12 0 200 352" role="img" aria-label="${escapeHtml(t.findByRegion)}" xmlns="http://www.w3.org/2000/svg">
+    <svg class="map-lang-${code}" viewBox="12 0 200 354" role="img" aria-label="${escapeHtml(t.findByRegion)}" xmlns="http://www.w3.org/2000/svg">
 ${halo}
 ${areas}
       <g class="map-names">

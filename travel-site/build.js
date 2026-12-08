@@ -893,16 +893,19 @@ ${cards.join('\n')}
 function pickCardHTML(post, base, code, t) {
   const m = post.meta;
   const d = localeDir(code);
-  const img = cardThumbPath(m.thumb) || m.thumb;
+  const pPortrait = cardPortrait(m.thumb);
+  const img = pPortrait ? pPortrait.path : (cardThumbPath(m.thumb) || m.thumb);
+  const pDim = pPortrait ? ` width="${pPortrait.w}" height="${pPortrait.h}"` : ' width="400" height="267"';
+  const pBox = pPortrait ? ` is-portrait" style="--bg:url('${base}${img}${imgVer(img)}')` : '';
   const thumb = m.thumb
-    ? `<img src="${base}${img}${imgVer(img)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async" width="400" height="267">`
+    ? `<img src="${base}${img}${imgVer(img)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"${pDim}>`
     : `<span class="pick-card-emoji" aria-hidden="true">${m.emoji || '📍'}</span>`;
   const g = m.cat === 'food' ? genreOf(m) : null;
   const kIcon = g ? (g.emoji || '') : (m.emoji || '📍');
   const kLabel = g ? genreName(g, code) : (t.category[m.cat] || m.cat);
   const tp = titleParts(m.title);
   return `        <a class="pick-card" href="${base}${d}posts/${post.slug}" style="--r:var(--region-${escapeHtml(m.region)})">
-          <span class="pick-card-thumb">${thumb}<span class="pick-card-badge">PICK</span></span>
+          <span class="pick-card-thumb${pBox}">${thumb}<span class="pick-card-badge">PICK</span></span>
           <span class="pick-card-body">
             <span class="pick-card-genre">${escapeHtml((kIcon + ' ' + kLabel).trim())}</span>
             <span class="pick-card-name">${escapeHtml(tp.name)}</span>` +
@@ -1464,6 +1467,18 @@ function cardThumbPath(thumb) {
     fs.accessSync(path.join(STATIC, small));
     return small;
   } catch (e) { return null; }
+}
+/** 세로 사진용 카드 이미지 (assets/img/smp/…, 높이 640px, tools/optimize-images.ps1 이 만듭니다).
+    sm 은 3:2 로 가운데를 잘라 두기 때문에 세로 사진은 절반이 사라집니다(음식이 잘림).
+    세로 사진은 잘라내지 않은 이 파일을 카드 안에 통째로 넣고 양옆은 흐린 같은 사진으로 채웁니다.
+    파일이 없거나 가로 사진이면 null — 그때는 기존 sm 을 그대로 씁니다. */
+function cardPortrait(thumb) {
+  if (!thumb) return null;
+  const m = String(thumb).match(/^(.*\/)([^\/]+)$/);
+  if (!m) return null;
+  const p = `${m[1]}smp/${m[2]}`;
+  const sz = jpegSize(p);
+  return sz && sz.h > sz.w ? { path: p, w: sz.w, h: sz.h } : null;
 }
 /** 글 하단 태그 칩.
     --------------------------------------------------------------------------
@@ -2175,9 +2190,12 @@ function cardHTML(post, base, code, t) {
   const d = localeDir(code);
   // 카드에는 작은 사진(sm)을 씁니다. 없으면 원본으로 물러납니다.
   // width/height 를 적어두면 사진이 오기 전에도 칸이 잡혀 화면이 덜 흔들립니다.
-  const cardImg = cardThumbPath(m.thumb) || m.thumb;
+  const portraitImg = cardPortrait(m.thumb);
+  const cardImg = portraitImg ? portraitImg.path : (cardThumbPath(m.thumb) || m.thumb);
+  const cardDim = portraitImg ? ` width="${portraitImg.w}" height="${portraitImg.h}"` : ' width="700" height="467"';
+  const thumbBox = portraitImg ? ` is-portrait" style="--bg:url('${base}${cardImg}${imgVer(cardImg)}')` : '';
   const thumb = m.thumb
-    ? `<img src="${base}${cardImg}${imgVer(cardImg)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async" width="700" height="467">`
+    ? `<img src="${base}${cardImg}${imgVer(cardImg)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"${cardDim}>`
     : `<span class="emoji">${m.emoji || '📍'}</span>`;
   const rname = regionName(m.region, code);
   const aname = areaName(m.region, m.area, code);
@@ -2218,7 +2236,7 @@ function cardHTML(post, base, code, t) {
   const flags = cardFlags(m).join(' ');
   return `        <article class="card" data-slug="${post.slug}" data-flags="${flags}" data-cat="${escapeHtml(m.cat)}" data-genre="${g ? escapeHtml(g.slug) : ''}" data-region="${escapeHtml(m.region)}" data-area="${escapeHtml(m.area || '')}" data-pick="${String(m.famous) === 'true' ? 'famous' : 'draw'}" data-lat="${escapeHtml(m.lat || '')}" data-lng="${escapeHtml(m.lng || '')}" data-addr="${escapeHtml(m.addr || '')}" data-closed="${escapeHtml(m.closed || '')}" data-s-name="${escapeHtml(sName)}" data-s-tag="${escapeHtml(sTag)}" data-s-place="${escapeHtml(sPlace)}" data-s-text="${escapeHtml(sText)}" style="--r:var(--region-${escapeHtml(m.region)})">
           <a href="${base}${d}posts/${post.slug}">
-            <div class="card-thumb${m.thumb ? ' has-photo' : ''}">${thumb}</div>
+            <div class="card-thumb${m.thumb ? ' has-photo' : ''}${thumbBox}">${thumb}</div>
             <div class="card-body">
               ${kicker}
               <h3>${titleHTML(m.title)}</h3>${fallbackSub}
@@ -2384,9 +2402,10 @@ function postHeroHTML(m, base) {
   // 잘라 먹습니다 — 5:4 로 덜 자릅니다(세로 사진 기준 보이는 비율 60→75%).
   // 가로 사진은 그대로 3:2. 회전은 안 합니다 — 각도 있게 찍은 사진(테이블이 비스듬히 보이는 구도)은
   // 90도 돌리면 기울어 보여서, 사진마다 손으로 확인하지 않는 한 안전하지 않습니다.
-  const portrait = sz && sz.h > sz.w;
-  const cls = portrait ? ' is-portrait' : '';
-  return `    <figure class="post-hero${cls}"><img src="${base}${escapeHtml(m.thumb)}${imgVer(m.thumb)}"` +
+  const portrait = sz && sz.w / sz.h < 1.7;   // 세로·정사각·4:3 사진: 넓은 띠로 자르면 위아래가 크게 잘리므로 통째로 보여 줍니다
+  const cls = portrait ? ' is-framed' : '';
+  const bg = portrait ? ` style="--hero-bg:url('${base}${escapeHtml(m.thumb)}${imgVer(m.thumb)}')"` : '';
+  return `    <figure class="post-hero${cls}"${bg}><img src="${base}${escapeHtml(m.thumb)}${imgVer(m.thumb)}"` +
     ` alt="${escapeHtml(m.title)}"${dim} fetchpriority="high" decoding="async"></figure>`;
 }
 

@@ -843,7 +843,13 @@ a.more{color:var(--ink);font-weight:600;}
   background:var(--surface-2);max-height:480px;
 }
 .post-hero img{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:480px;object-fit:cover;object-position:center 45%;}
-.post-hero.is-portrait img{aspect-ratio:2/1;}
+/* 세로 사진: 잘라내지 않고 통째로. 양옆은 같은 사진을 흐리게 깔아 채웁니다. */
+.post-hero.is-framed{position:relative;max-height:none;isolation:isolate;}
+.post-hero.is-framed::before{
+  content:"";position:absolute;inset:-24px;z-index:-1;
+  background:var(--hero-bg) center/cover no-repeat;filter:blur(26px) saturate(1.1);opacity:.6;
+}
+.post-hero.is-framed img{aspect-ratio:auto;width:auto;max-width:100%;height:auto;max-height:520px;margin:0 auto;object-fit:contain;}
 
 .post-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start;}
 .post-main{display:flex;flex-direction:column;gap:20px;min-width:0;}
@@ -951,7 +957,8 @@ a.more{color:var(--ink);font-weight:600;}
 @media (max-width:900px){
   .post-layout{grid-template-columns:minmax(0,1fr);}
   .post-side{position:static;}
-  .post-hero img,.post-hero.is-portrait img{aspect-ratio:16/10;}
+  .post-hero img{aspect-ratio:16/10;}
+  .post-hero.is-framed img{aspect-ratio:auto;max-height:520px;}
   .post-head,.glance,.post-article{padding:22px 18px;}
 }
 
@@ -2614,4 +2621,17 @@ a.rrow:hover{background:var(--surface);}
   .site-header .lang::after,.site-header .theme-btn::after,.site-header .saved-link::after,.site-header .nav-toggle::after{
     content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);
   }
+}
+
+/* ==========================================================================
+   세로 사진 카드 (2026-12 점검) — 3:2 칸에 잘라 넣으면 음식이 잘려서,
+   잘라내지 않은 사진을 칸 안에 통째로 넣고 양옆은 흐린 같은 사진으로 채웁니다.
+   ========================================================================== */
+.card-thumb.is-portrait,.pick-card-thumb.is-portrait{isolation:isolate;}
+.card-thumb.is-portrait::before,.pick-card-thumb.is-portrait::before{
+  content:"";position:absolute;inset:-12px;z-index:-1;
+  background:var(--bg) center/cover no-repeat;filter:blur(14px) saturate(1.1);opacity:.7;
+}
+.card-thumb.is-portrait img,.pick-card-thumb.is-portrait img{
+  left:50%;right:auto;width:auto;max-width:100%;transform:translateX(-50%);object-fit:contain;
 }

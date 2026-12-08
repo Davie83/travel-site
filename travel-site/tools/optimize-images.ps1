@@ -135,6 +135,20 @@ Get-ChildItem $dir -Filter *.jpg | Sort-Object Name | ForEach-Object {
     $sBytes = $sout.ToArray(); $sout.Dispose()
     [System.IO.File]::WriteAllBytes($smPath, $sBytes)
     $smNote = "$($sw)x$($sh) · $([math]::Round($sBytes.Length/1KB))KB"
+
+    # ---- 세로 사진은 잘라내지 않은 카드용 사진을 img\smp\ 에도 만듭니다 (높이 640px) ----
+    #  3:2 로 가운데만 남기면 세로 사진은 절반이 사라져 음식이 잘립니다(2026-12 점검).
+    #  build.js 의 cardPortrait() 가 이 파일이 있으면 카드·PICK 카드에 통째로 넣습니다.
+    if ($img2.Height -gt $img2.Width) {
+      $smpDir = Join-Path $dir "smp"
+      if (-not (Test-Path $smpDir)) { New-Item -ItemType Directory -Path $smpDir | Out-Null }
+      $ph = 640; $pw = [int][Math]::Round($img2.Width * $ph / $img2.Height)
+      $pbmp = New-Object System.Drawing.Bitmap($pw, $ph)
+      $pg = [System.Drawing.Graphics]::FromImage($pbmp)
+      $pg.InterpolationMode = 'HighQualityBicubic'; $pg.SmoothingMode = 'HighQuality'; $pg.PixelOffsetMode = 'HighQuality'
+      $pg.DrawImage($img2, 0, 0, $pw, $ph); $pg.Dispose()
+      $pbmp.Save((Join-Path $smpDir $_.Name), $codec, $epCard); $pbmp.Dispose()
+    }
     $img2.Dispose(); $ms2.Dispose()
   }
 

@@ -2316,6 +2316,15 @@ function pillsHTML(m, t) {
 
 /** 오른쪽 열 — 위치(주소·지도 버튼) + 이 주변 다른 곳(좌표가 있으면 가까운 순 3곳).
     좌표가 없는 글은 같은 동네·지역 글(nearbyPosts)에서 3곳. */
+/** 위·경도 거리순으로 가까운 다른 글 (오른쪽 열은 앞 3개, 아래 "이 근처" 목록은 그다음 순위를 씁니다 — 같은 글이 두 번 나오지 않게) */
+function nearestPosts(p, posts, m) {
+  const lat = Number(m.lat), lng = Number(m.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return [];
+  return posts
+    .filter(x => x.slug !== p.slug && Number.isFinite(Number(x.meta.lat)) && Number.isFinite(Number(x.meta.lng)))
+    .map(x => ({ x, dist: Math.hypot((Number(x.meta.lat) - lat) * 111, (Number(x.meta.lng) - lng) * 88) }))
+    .sort((a, b) => a.dist - b.dist).map(o => o.x);
+}
 function postSideHTML(p, posts, m, base, code, t) {
   const d = localeDir(code);
   const parts = [];
@@ -2324,16 +2333,9 @@ function postSideHTML(p, posts, m, base, code, t) {
     const btn = m.map
       ? `<a class="btn btn-primary btn-block" href="${escapeHtml(m.map)}" target="_blank" rel="noopener">${escapeHtml(t.openMap)}</a>`
       : '';
-    parts.push(`        <section class="side-card box">\n          <h2>${escapeHtml(t.mapLabel)}</h2>\n          ${addr}${btn}\n        </section>`);
+    parts.push(`        <section class="side-card box">\n          <p class="side-title">${escapeHtml(t.mapLabel)}</p>\n          ${addr}${btn}\n        </section>`);
   }
-  const lat = Number(m.lat), lng = Number(m.lng);
-  let near = [];
-  if (Number.isFinite(lat) && Number.isFinite(lng)) {
-    near = posts
-      .filter(x => x.slug !== p.slug && Number.isFinite(Number(x.meta.lat)) && Number.isFinite(Number(x.meta.lng)))
-      .map(x => ({ x, dist: Math.hypot((Number(x.meta.lat) - lat) * 111, (Number(x.meta.lng) - lng) * 88) }))
-      .sort((a, b) => a.dist - b.dist).slice(0, 3).map(o => o.x);
-  }
+  let near = nearestPosts(p, posts, m).slice(0, 3);
   if (near.length < 3) {
     for (const x of nearbyPosts(p, posts).list) { if (near.length >= 3) break; if (!near.includes(x)) near.push(x); }
   }
@@ -2348,7 +2350,7 @@ function postSideHTML(p, posts, m, base, code, t) {
       return `          <a class="side-item" href="${base}${d}posts/${escapeHtml(x.slug)}">${img ? `<span class="side-thumb">${img}</span>` : ''}` +
         `<span class="side-text"><b>${escapeHtml(nm)}</b>${sub ? `<span>${escapeHtml(sub)}</span>` : ''}</span></a>`;
     }).join('\n');
-    parts.push(`        <section class="side-card box">\n          <h2>${escapeHtml(t.nearby || '')}</h2>\n${rows}\n        </section>`);
+    parts.push(`        <section class="side-card box">\n          <p class="side-title">${escapeHtml(t.nearby || '')}</p>\n${rows}\n        </section>`);
   }
   return parts.join('\n');
 }
@@ -2966,7 +2968,14 @@ async function build() {
       const out = d + `posts/${p.slug}.html`;
       const base = baseOf(out);
       const rname = regionName(m.region, code);
-      const { list: rel, geo: relGeo } = nearbyPosts(p, posts);
+      const nb = nearbyPosts(p, posts);
+      const sideSlugs = new Set(nearestPosts(p, posts, m).slice(0, 3).map(x => x.slug));
+      let rel = nb.list.filter(x => !sideSlugs.has(x.slug));
+      if (rel.length < 3) {
+        for (const x of nearestPosts(p, posts, m).slice(3, 8)) { if (rel.length >= 4) break; if (!rel.includes(x)) rel.push(x); }
+      }
+      rel = rel.slice(0, 4);
+      const relGeo = nb.geo;
       const relHeading = relGeo ? t.nearby : t.related;
 
       const availability = availFor(`posts/${p.slug}.html`, c => hasPost(p.slug, c));

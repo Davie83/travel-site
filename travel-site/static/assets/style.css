@@ -2559,3 +2559,5 @@ body:has(.hero-band) .langs{margin-left:auto;}
 .region-head:not(.has-img){background:var(--band);}
 @media (max-width:720px){.region-head{min-height:200px;}.region-head .region-head-inner{padding-top:28px;padding-bottom:22px;}}
 .region-head .rh-hint:empty{display:none;}
+
+.side-title{margin:0;font-size:15px;font-weight:700;}

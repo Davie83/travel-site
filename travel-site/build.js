@@ -1336,9 +1336,9 @@ ${dots}
  *  키가 없거나 요청이 실패하면 그냥 건너뜁니다 — schematicMapHTML 은 CSS 격자로 대체됩니다. */
 async function prefetchMapImages(posts) {
   const images = {};
-  const key = site.geoapifyKey;
+  const key = process.env.GEOAPIFY_KEY || site.geoapifyKey;   // 키는 저장소가 아니라 Cloudflare 환경변수에 둡니다
   if (!key) {
-    warnings.push('site.config.js 에 geoapifyKey 가 없어 동네 지도 배경 이미지를 건너뜁니다 (격자 배경으로 대체)');
+    warnings.push('GEOAPIFY_KEY 환경변수(또는 site.config.js 의 geoapifyKey)가 없어 동네 지도 배경 이미지를 건너뜁니다 (격자 배경으로 대체)');
     return images;
   }
   const targets = [];
@@ -3389,8 +3389,8 @@ ${tocList}
     start_url:        '/',
     scope:           '/',
     display:         'standalone',
-    background_color: '#ffffff',
-    theme_color:     '#312a7e',
+    background_color: '#fbf6ee',
+    theme_color:     '#b5442a',
     lang:            'ko',
     icons: [
       { src: '/assets/icons/icon-192.png',          sizes: '192x192', type: 'image/png', purpose: 'any'      },

@@ -138,7 +138,7 @@ Get-ChildItem $dir -Filter *.jpg | Sort-Object Name | ForEach-Object {
 
     # ---- 세로 사진은 잘라내지 않은 카드용 사진을 img\smp\ 에도 만듭니다 (높이 640px) ----
     #  3:2 로 가운데만 남기면 세로 사진은 절반이 사라져 음식이 잘립니다(2026-12 점검).
-    #  build.js 의 cardPortrait() 가 이 파일이 있으면 카드·PICK 카드에 통째로 넣습니다.
+    #  build.js 의 cardPortrait() 가 이 파일이 있으면 카드·PICK 카드가 이것을 쓰고, 칸을 가득 채우되 어느 높이를 보여 줄지는 content\img-focus.json 의 값(없으면 가운데)을 따릅니다. 새 세로 사진이면 그 파일에 값을 추가하세요.
     if ($img2.Height -gt $img2.Width) {
       $smpDir = Join-Path $dir "smp"
       if (-not (Test-Path $smpDir)) { New-Item -ItemType Directory -Path $smpDir | Out-Null }

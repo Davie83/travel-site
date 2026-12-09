@@ -840,16 +840,13 @@ a.more{color:var(--ink);font-weight:600;}
 /* 대표 사진 — 글당 한 장. 나머지 사진은 본문 단락 사이에 있습니다. */
 .post-hero{
   margin:0 0 22px;border-radius:var(--radius);overflow:hidden;
-  background:var(--surface-2);max-height:480px;
+  background:var(--surface-2);
 }
-.post-hero img{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:480px;object-fit:cover;object-position:center 45%;}
-/* 세로 사진: 잘라내지 않고 통째로. 양옆은 같은 사진을 흐리게 깔아 채웁니다. */
-.post-hero.is-framed{position:relative;max-height:none;isolation:isolate;}
-.post-hero.is-framed::before{
-  content:"";position:absolute;inset:-24px;z-index:-1;
-  background:var(--hero-bg) center/cover no-repeat;filter:blur(26px) saturate(1.1);opacity:.6;
-}
-.post-hero.is-framed img{aspect-ratio:auto;width:auto;max-width:100%;height:auto;max-height:520px;margin:0 auto;object-fit:contain;}
+/* 칸은 사진으로 가득 채웁니다(양옆 빈 띠·흐린 배경 없음). 가로 사진은 16:10, 세로 사진(is-tall)은
+   3:2 로 더 높게 잡아 덜 자릅니다. 어느 높이를 보여 줄지는 사진마다 인라인 object-position
+   (content/img-focus.json)이 정합니다. */
+.post-hero img{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:min(72vh,640px);object-fit:cover;object-position:50% 50%;}
+.post-hero.is-tall img{aspect-ratio:3/2;max-height:min(80vh,720px);}
 
 .post-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start;}
 .post-main{display:flex;flex-direction:column;gap:20px;min-width:0;}
@@ -957,8 +954,8 @@ a.more{color:var(--ink);font-weight:600;}
 @media (max-width:900px){
   .post-layout{grid-template-columns:minmax(0,1fr);}
   .post-side{position:static;}
-  .post-hero img{aspect-ratio:16/10;}
-  .post-hero.is-framed img{aspect-ratio:auto;max-height:520px;}
+  .post-hero img{aspect-ratio:4/3;max-height:none;}
+  .post-hero.is-tall img{aspect-ratio:1/1;max-height:none;}
   .post-head,.glance,.post-article{padding:22px 18px;}
 }
 
@@ -2620,15 +2617,5 @@ body:has(.hero-band) .langs{margin-left:auto;}
   }
 }
 
-/* ==========================================================================
-   세로 사진 카드 (2026-12 점검) — 3:2 칸에 잘라 넣으면 음식이 잘려서,
-   잘라내지 않은 사진을 칸 안에 통째로 넣고 양옆은 흐린 같은 사진으로 채웁니다.
-   ========================================================================== */
-.card-thumb.is-portrait,.pick-card-thumb.is-portrait{isolation:isolate;}
-.card-thumb.is-portrait::before,.pick-card-thumb.is-portrait::before{
-  content:"";position:absolute;inset:-12px;z-index:-1;
-  background:var(--bg) center/cover no-repeat;filter:blur(14px) saturate(1.1);opacity:.7;
-}
-.card-thumb.is-portrait img,.pick-card-thumb.is-portrait img{
-  left:50%;right:auto;width:auto;max-width:100%;transform:translateX(-50%);object-fit:contain;
-}
+/* 세로 사진 카드 — 칸(3:2)을 사진으로 가득 채웁니다. 세로 사진은 잘라 두지 않은 smp 파일을 쓰고,
+   어느 높이를 보여 줄지는 사진마다 인라인 object-position(content/img-focus.json)이 정합니다. */

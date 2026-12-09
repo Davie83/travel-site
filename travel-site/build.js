@@ -878,9 +878,9 @@ function pickCardHTML(post, base, code, t) {
   const pPortrait = cardPortrait(m.thumb);
   const img = pPortrait ? pPortrait.path : (cardThumbPath(m.thumb) || m.thumb);
   const pDim = pPortrait ? ` width="${pPortrait.w}" height="${pPortrait.h}"` : ' width="400" height="267"';
-  const pBox = pPortrait ? ` is-portrait" style="--bg:url('/${img}${imgVer(img)}')` : '';
+  const pBox = '';
   const thumb = m.thumb
-    ? `<img src="${base}${img}${imgVer(img)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"${pDim}>`
+    ? `<img src="${base}${img}${imgVer(img)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"${pDim}${pPortrait ? focusStyle(m.thumb) : ''}>`
     : `<span class="pick-card-emoji" aria-hidden="true">${m.emoji || '📍'}</span>`;
   const g = m.cat === 'food' ? genreOf(m) : null;
   const kIcon = g ? (g.emoji || '') : (m.emoji || '📍');
@@ -1461,6 +1461,18 @@ function cardPortrait(thumb) {
   const p = `${m[1]}smp/${m[2]}`;
   const sz = jpegSize(p);
   return sz && sz.h > sz.w ? { path: p, w: sz.w, h: sz.h } : null;
+}
+/** 사진마다 "칸에 맞춰 잘릴 때 어느 높이를 보여 줄지" — content/img-focus.json (세로 위치 %).
+    적혀 있지 않으면 가운데. 카드·PICK 카드·글 맨 위 사진이 모두 이 값을 씁니다. */
+let _imgFocus = null;
+function focusStyle(thumb) {
+  if (!_imgFocus) {
+    try { _imgFocus = JSON.parse(fs.readFileSync(path.join(CONTENT, 'img-focus.json'), 'utf8')); }
+    catch (e) { _imgFocus = {}; }
+  }
+  const k = String(thumb || '').replace(/^.*\//, '').replace(/\.[^.]+$/, '');
+  const y = _imgFocus[k];
+  return typeof y === 'number' ? ` style="object-position:50% ${y}%"` : '';
 }
 /** 글 하단 태그 칩.
     --------------------------------------------------------------------------
@@ -2175,9 +2187,9 @@ function cardHTML(post, base, code, t) {
   const portraitImg = cardPortrait(m.thumb);
   const cardImg = portraitImg ? portraitImg.path : (cardThumbPath(m.thumb) || m.thumb);
   const cardDim = portraitImg ? ` width="${portraitImg.w}" height="${portraitImg.h}"` : ' width="700" height="467"';
-  const thumbBox = portraitImg ? ` is-portrait" style="--bg:url('/${cardImg}${imgVer(cardImg)}')` : '';
+  const thumbBox = '';
   const thumb = m.thumb
-    ? `<img src="${base}${cardImg}${imgVer(cardImg)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"${cardDim}>`
+    ? `<img src="${base}${cardImg}${imgVer(cardImg)}" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"${cardDim}${portraitImg ? focusStyle(m.thumb) : ''}>`
     : `<span class="emoji">${m.emoji || '📍'}</span>`;
   const rname = regionName(m.region, code);
   const aname = areaName(m.region, m.area, code);
@@ -2384,11 +2396,11 @@ function postHeroHTML(m, base) {
   // 잘라 먹습니다 — 5:4 로 덜 자릅니다(세로 사진 기준 보이는 비율 60→75%).
   // 가로 사진은 그대로 3:2. 회전은 안 합니다 — 각도 있게 찍은 사진(테이블이 비스듬히 보이는 구도)은
   // 90도 돌리면 기울어 보여서, 사진마다 손으로 확인하지 않는 한 안전하지 않습니다.
-  const portrait = sz && sz.w / sz.h < 1.7;   // 세로·정사각·4:3 사진: 넓은 띠로 자르면 위아래가 크게 잘리므로 통째로 보여 줍니다
-  const cls = portrait ? ' is-framed' : '';
-  const bg = portrait ? ` style="--hero-bg:url('/${escapeHtml(m.thumb)}${imgVer(m.thumb)}')"` : '';
-  return `    <figure class="post-hero${cls}"${bg}><img src="${base}${escapeHtml(m.thumb)}${imgVer(m.thumb)}"` +
-    ` alt="${escapeHtml(m.title)}"${dim} fetchpriority="high" decoding="async"></figure>`;
+  // 칸을 사진으로 가득 채웁니다(양옆 흐린 띠 없음). 세로 사진은 칸을 더 높게(is-tall) 잡아 덜 자르고,
+  // 어느 높이를 보여 줄지는 content/img-focus.json 이 정합니다.
+  const cls = sz && sz.w / sz.h < 1.0 ? ' is-tall' : '';
+  return `    <figure class="post-hero${cls}"><img src="${base}${escapeHtml(m.thumb)}${imgVer(m.thumb)}"` +
+    ` alt="${escapeHtml(m.title)}"${dim}${focusStyle(m.thumb)} fetchpriority="high" decoding="async"></figure>`;
 }
 
 /** 리액션 — 언어와 무관하게 글 슬러그 단위로 집계됩니다 */

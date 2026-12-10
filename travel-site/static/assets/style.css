@@ -846,7 +846,9 @@ a.more{color:var(--ink);font-weight:600;}
    3:2 로 더 높게 잡아 덜 자릅니다. 어느 높이를 보여 줄지는 사진마다 인라인 object-position
    (content/img-focus.json)이 정합니다. */
 .post-hero img{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:min(72vh,640px);object-fit:cover;object-position:50% 50%;}
-.post-hero.is-tall img{aspect-ratio:3/2;max-height:min(80vh,720px);}
+/* 세로 사진은 가로로 넓게 늘리면 음식이 과하게 확대되어 보이므로, 폭을 줄여 가운데 두고 4:5 로 거의 통째로 보여 줍니다. */
+.post-hero.is-tall{max-width:540px;margin-left:auto;margin-right:auto;}
+.post-hero.is-tall img{aspect-ratio:4/5;max-height:none;}
 
 .post-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start;}
 .post-main{display:flex;flex-direction:column;gap:20px;min-width:0;}
@@ -955,7 +957,8 @@ a.more{color:var(--ink);font-weight:600;}
   .post-layout{grid-template-columns:minmax(0,1fr);}
   .post-side{position:static;}
   .post-hero img{aspect-ratio:4/3;max-height:none;}
-  .post-hero.is-tall img{aspect-ratio:1/1;max-height:none;}
+  .post-hero.is-tall{max-width:none;}
+  .post-hero.is-tall img{aspect-ratio:4/5;max-height:none;}
   .post-head,.glance,.post-article{padding:22px 18px;}
 }
 

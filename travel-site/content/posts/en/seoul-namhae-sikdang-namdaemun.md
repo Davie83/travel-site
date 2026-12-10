@@ -43,7 +43,7 @@ The barley rice, the kalguksu and the naengmyeon were all above average. Still, 
 
 ![A plate of naengmyeon mixed with red sauce and sprinkled with sesame, topped with half a boiled egg, next to a plate of kimchi and a leafy green kimchi](/assets/img/seoul-namhae-sikdang-namdaemun-naengmyeon.jpg)
 
-This is the kind of naengmyeon you mix with the sauce, so a heap of sesame sits on top of the bright red sauce, with half a boiled egg alongside. Kimchi comes with it too.
+This is the kind of naengmyeon you mix with the sauce, so a heap of sesame sits on top of the bright red sauce, with half a boiled egg alongside. Kimchi comes with it too. Of the three dishes, only the naengmyeon is a little spicy.
 
 ## 👭 A restaurant run by three sisters
 

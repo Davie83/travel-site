@@ -5,7 +5,7 @@ region: seoul
 area: namdaemun
 date: 2026-12-10
 emoji: 🍜
-thumb: assets/img/seoul-namhae-sikdang-namdaemun-naengmyeon.jpg
+thumb: assets/img/seoul-namhae-sikdang-namdaemun.jpg
 excerpt: 這是位在南大門市場刀削麵巷的 남해식당，去吃了之後留下的紀錄。離會賢站 5 號出口很近，只點麥飯也會附刀削麵和冷麵，一萬韓元就能吃到三樣。三樣都在水準之上，其中我覺得冷麵最好吃。週日公休（截至2026年12月）。
 tags: [首爾, 中區, 南大門, 南大門市場, 刀削麵巷, 남해식당, 麥飯, 刀削麵, 冷麵, 拌冷麵, 市場, 高CP值, 南大門美食, 首爾美食]
 map: https://www.google.com/maps/search/?api=1&query=%EB%82%A8%ED%95%B4%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%204%EA%B8%B8%2042-1
@@ -37,7 +37,7 @@ info:
 
 麥飯、刀削麵、冷麵三樣都在水準之上。不過我覺得這三樣裡面，冷麵最好吃。
 
-![放了海苔碎、青蔥和紅色辣醬的湯，盛在不鏽鋼碗裡](/assets/img/seoul-namhae-sikdang-namdaemun.jpg)
+![淋上紅色辣醬拌開、撒了芝麻並放著半顆水煮蛋的冷麵盤，旁邊是裝著泡菜和青葉泡菜的小盤](/assets/img/seoul-namhae-sikdang-namdaemun-naengmyeon.jpg)
 
 這是拌著醬吃的冷麵，鮮紅的醬上面撒了滿滿的芝麻，旁邊附半顆水煮蛋。泡菜也會一起送上來。
 

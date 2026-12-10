@@ -5,7 +5,7 @@ region: seoul
 area: namdaemun
 date: 2026-12-10
 emoji: 🍜
-thumb: assets/img/seoul-namhae-sikdang-namdaemun-naengmyeon.jpg
+thumb: assets/img/seoul-namhae-sikdang-namdaemun.jpg
 excerpt: 南大門市場のカルグクス横丁にある남해식당（南海食堂）に行ってきた記録です。会賢駅5番出口から近く、麦ご飯だけ頼んでもカルグクスと冷麺までついてくるので、1万ウォンで三つとも食べられます。三つとも平均以上で、その中では冷麺がいちばんでした。日曜は休みです（2026年12月時点）。
 tags: [ソウル, 中区, 南大門, 南大門市場, カルグクス横丁, 남해식당, 麦ご飯, カルグクス, 冷麺, ビビン冷麺, 市場, コスパ, 南大門グルメ, ソウルグルメ]
 map: https://www.google.com/maps/search/?api=1&query=%EB%82%A8%ED%95%B4%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%204%EA%B8%B8%2042-1
@@ -37,7 +37,7 @@ info:
 
 麦ご飯、カルグクス、冷麺の三つとも平均以上でした。それでも筆者は、この中では冷麺がいちばんでした。
 
-![刻み海苔とネギ、赤い薬味だれがのったスープが入ったステンレスの器](/assets/img/seoul-namhae-sikdang-namdaemun.jpg)
+![赤い薬味だれで和えてゴマをふり、ゆで卵半分をのせた冷麺の皿と、その横のキムチと青菜のキムチの皿](/assets/img/seoul-namhae-sikdang-namdaemun-naengmyeon.jpg)
 
 たれで和えて食べる冷麺なので、真っ赤なたれの上にゴマがたっぷりのり、ゆで卵半分が添えられます。キムチも一緒に出てきます。
 

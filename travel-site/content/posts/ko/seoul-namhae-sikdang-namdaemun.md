@@ -5,7 +5,7 @@ region: seoul
 area: namdaemun
 date: 2026-12-10
 emoji: 🍜
-thumb: assets/img/seoul-namhae-sikdang-namdaemun-naengmyeon.jpg
+thumb: assets/img/seoul-namhae-sikdang-namdaemun.jpg
 excerpt: 남대문시장 칼국수 골목에 있는 남해식당에 다녀온 후기다. 회현역 5번 출구에서 가깝고, 보리밥만 시켜도 칼국수와 냉면까지 나와서 만 원이면 세 가지를 다 먹을 수 있다. 셋 다 평균 이상이었고, 그중에서는 냉면이 가장 나았다. 일요일은 쉰다(2026.12 기준).
 tags: [서울, 중구, 남대문, 남대문시장, 칼국수골목, 남해식당, 보리밥, 칼국수, 냉면, 비빔냉면, 시장, 가성비, 남대문맛집, 서울맛집]
 map: https://www.google.com/maps/search/?api=1&query=%EB%82%A8%ED%95%B4%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%204%EA%B8%B8%2042-1
@@ -44,7 +44,7 @@ info:
 
 보리밥, 칼국수, 냉면 셋 다 평균 이상이었다. 그래도 필자는 이 중에서 냉면이 가장 나았다.
 
-![김가루와 부추, 빨간 다대기가 올라간 국물이 담긴 스테인리스 그릇](/assets/img/seoul-namhae-sikdang-namdaemun.jpg)
+![빨간 양념에 비빈 냉면에 깨가 뿌려지고 삶은 달걀 반쪽이 올라간 접시, 그 옆에 김치와 푸른 잎 김치가 담긴 접시](/assets/img/seoul-namhae-sikdang-namdaemun-naengmyeon.jpg)
 
 양념을 비벼 먹는 냉면이라 새빨간 양념 위에 깨가 수북하고, 삶은 달걀 반쪽이 함께 나온다. 김치도 같이 나온다.
 

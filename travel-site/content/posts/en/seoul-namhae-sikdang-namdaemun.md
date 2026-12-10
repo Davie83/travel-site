@@ -1,5 +1,5 @@
 ---
-title: Namhae Sikdang — A 10,000-Won Kalguksu Set
+title: Namhae Sikdang (세자매) — A 10,000-Won Kalguksu Set
 cat: food
 region: seoul
 area: namdaemun
@@ -10,7 +10,7 @@ excerpt: My visit to Namhae Sikdang in Namdaemun Market's kalguksu alley, close 
 tags: [Seoul, Jung-gu, Namdaemun, Namdaemun Market, kalguksu alley, Namhae Sikdang, barley rice, kalguksu, naengmyeon, bibim naengmyeon, market food, good value, Namdaemun food, Seoul food]
 map: https://www.google.com/maps/search/?api=1&query=%EB%82%A8%ED%95%B4%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%204%EA%B8%B8%2042-1
 info:
-  - Restaurant|Namhae Sikdang (남해식당)
+  - Restaurant|Namhae Sikdang (남해식당(세자매), "Three Sisters")
   - Location|42-1 Namdaemun-sijang 4-gil, Jung-gu, Seoul · in the kalguksu alley of Namdaemun Market (서울 중구 남대문시장4길 42-1)
   - Phone|02-319-7245 (as of Dec 2026)
   - Hours|**Mon–Sat 6:00 AM ~ 9:00 PM / closed Sundays** (as of Dec 2026)
@@ -27,9 +27,9 @@ I come to Namdaemun Market now and then on errands, and today this place suddenl
 
 Come out of Exit 5 and follow the main road up, and the kalguksu alley is at the market entrance on your left (as of a 2023 article). There is no separate restaurant building. The alley itself is the restaurant, a narrow lane with a windbreak door and a roof, and tables laid out along both sides. It is easy to walk past the entrance the first time, so check the location on a map app before you go.
 
-## 🪧 A sign that says Tzuyang stopped by
+## 🪧 Tzuyang visited, and the sign says so
 
-The sign says that Tzuyang, a popular mukbang YouTuber these days, has visited.
+Tzuyang, a popular mukbang YouTuber these days, has visited this place for a YouTube video. The sign says so too.
 
 ## 💰 How can it be this good for the price?
 
@@ -47,7 +47,7 @@ This is the kind of naengmyeon you mix with the sauce, so a heap of sesame sits 
 
 ## 👭 A restaurant run by three sisters
 
-According to a 2017 article, Namhae Sikdang is a kalguksu shop that the eldest sister, whose hometown is Namhae in South Gyeongsang, started about 30 years ago with just four chairs. Her two younger sisters later joined, and the three of them ran it together. At that time the eldest handled the kalguksu and sujebi, the second sister the barley rice and sticky rice, and the youngest the naengmyeon and greeting customers. That is as of 2017, so I could not confirm whether the same people still work there in the same roles.
+According to a 2017 article, Namhae Sikdang is a kalguksu shop that the eldest sister, whose hometown is Namhae in South Gyeongsang, started about 30 years ago with just four chairs. Her two younger sisters later joined, and the three of them ran it together. The "세자매" (three sisters) next to the restaurant's name seems to refer to these three. At that time the eldest handled the kalguksu and sujebi, the second sister the barley rice and sticky rice, and the youngest the naengmyeon and greeting customers. That is as of 2017, so I could not confirm whether the same people still work there in the same roles.
 
 ## 📜 An old alley with an old way of doing things
 
@@ -62,7 +62,7 @@ It is open Monday to Saturday from 6 AM to 9 PM and closed on Sundays (as of Dec
 - Boribap is rice cooked with barley. Here, even if you order only the barley rice, kalguksu and naengmyeon come with it. To order, say "보리밥 주세요 (Boribap juseyo)"
 - Kalguksu is noodle soup made with knife-cut noodles, and naengmyeon is a cold noodle dish. The naengmyeon I had came without broth, mixed with the sauce
 - The nearest station is Hoehyeon Station on Line 4, and Exit 5 is closest. It is in the kalguksu alley inside Namdaemun Market
-- On map apps it shows up as "남해식당(세자매)", and the address is 42-1 Namdaemun-sijang 4-gil
+- The full name is "남해식당(세자매)" (세자매 means "three sisters"), and the address is 42-1 Namdaemun-sijang 4-gil
 ## 🚶 Namdaemun Market has quietly good food for the money
 
 Namdaemun Market really does have plenty of good-value food if you look around. If you want naengmyeon in the same market, there is also [Buwon Myeonok — Old-School Pyongyang Naengmyeon](/en/posts/seoul-buwon-myeonok) on the second floor.

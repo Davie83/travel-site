@@ -5,7 +5,7 @@ region: seoul
 area: namdaemun
 date: 2026-12-10
 emoji: 🍜
-thumb: assets/img/seoul-namhae-sikdang-namdaemun.jpg
+thumb: assets/img/seoul-namhae-sikdang-namdaemun-naengmyeon.jpg
 excerpt: My visit to Namhae Sikdang in Namdaemun Market's kalguksu alley, close to Exit 5 of Hoehyeon Station. Even if you only order the barley rice, kalguksu and naengmyeon come with it, so 10,000 won gets you all three. All three were above average, and the naengmyeon was the best of them. Closed Sundays (as of Dec 2026).
 tags: [Seoul, Jung-gu, Namdaemun, Namdaemun Market, kalguksu alley, Namhae Sikdang, barley rice, kalguksu, naengmyeon, bibim naengmyeon, market food, good value, Namdaemun food, Seoul food]
 map: https://www.google.com/maps/search/?api=1&query=%EB%82%A8%ED%95%B4%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%204%EA%B8%B8%2042-1
@@ -37,7 +37,7 @@ The sign says that Tzuyang, a popular mukbang YouTuber these days, has visited.
 
 The barley rice, the kalguksu and the naengmyeon were all above average. Still, my favorite of the three was the naengmyeon.
 
-![A plate of naengmyeon mixed with red sauce and sprinkled with sesame, topped with half a boiled egg, next to a plate of kimchi and a leafy green kimchi](/assets/img/seoul-namhae-sikdang-namdaemun-naengmyeon.jpg)
+![A steel bowl of broth topped with seaweed flakes, green onion and a dollop of red seasoning paste](/assets/img/seoul-namhae-sikdang-namdaemun.jpg)
 
 This is the kind of naengmyeon you mix with the sauce, so a heap of sesame sits on top of the bright red sauce, with half a boiled egg alongside. Kimchi comes with it too.
 

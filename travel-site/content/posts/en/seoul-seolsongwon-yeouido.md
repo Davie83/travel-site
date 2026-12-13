@@ -29,7 +29,7 @@ I had a gift to give in Yeouido, so I had a box of rice cakes put together, and 
 
 ## 🍓 Strawberry chapssaltteok at a mangaetteok shop
 
-**The signature here is mangaetteok, but I stopped by after hearing they had something new.** I was told it was along the lines of the trendy Hanjeongseon chapssaltteok.
+**The signature here is mangaetteok, but I stopped by after hearing they had something new.** Hanjeongseon's chapssaltteok is in fashion these days, and my guess is that this is a menu item riding that wave.
 
 Sure enough, there was strawberry chapssaltteok. A strawberry goes into the chewy rice cake, which is then cut in half, so the red cross-section shows. It was 4,000 won each (as of Dec 2026). I added a few other kinds of rice cake to make up a gift set.
 

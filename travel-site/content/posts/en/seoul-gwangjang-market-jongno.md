@@ -27,9 +27,9 @@ This is Gwangjang Market. I used to drop by all the time, and this was my first 
 
 ## 🗺️ Getting your bearings from the gate
 
-![Illustrated map of Gwangjang Market: North Gate 2 at the top, cod soup and yukhoe to the west, kalguksu street to the east, Cheonggyecheon to the south and the hotteok crossroads in the middle](/assets/img/seoul-gwangjang-market-jongno-map-en.jpg)
+![Direction guide to Gwangjang Market: North Gate 2 to the north, cod soup and yukhoe alley to the west, kalguksu street to the south, the East Gate side to the east, and the hotteok crossroads in the middle](/assets/img/seoul-gwangjang-market-jongno-map-en.jpg)
 
-Coming in through North Gate 2, you are walking south. A short way down you reach a crossroads, and the cod soup and yukhoe alley is on your right. Turn the other way, toward the East Gate, for the kalguksu street, or keep going straight for the gates on the Cheonggyecheon side. On a first visit, remembering this one crossroads keeps you from getting lost.
+Coming in through North Gate 2, you are walking south. A short way down you reach a crossroads, and the cod soup and yukhoe alley is on your right, to the west. Keep going straight south for the kalguksu street; to your left is the East Gate side. On a first visit, remembering this one crossroads keeps you from getting lost.
 
 ## 💳 A WOWPASS kiosk near the entrance
 
@@ -45,9 +45,9 @@ Right in the center of the crossroads is a seed hotteok stall. The line was alwa
 
 ![Hotteok cooking on a griddle at a stall under a sign reading seed honey hotteok, 2,000 won](/assets/img/seoul-gwangjang-market-jongno-hotteok.jpg)
 
-## 🍜 Kalguksu street, where you sit and eat
+## 🍜 Kalguksu stalls, where you sit and eat
 
-From the crossroads, the kalguksu street runs on under a rounded roof with stall after stall. Customers sit side by side on long benches around each stall while other visitors stroll past.
+Kalguksu here is eaten sitting at the stall. In a lane under a rounded roof there is a stall with a hand-cut noodle sign, where customers sit side by side on a long bench while other visitors stroll past.
 
 ![A Gwangjang Market lane where diners sit on a long bench in front of a hand-cut noodle stall](/assets/img/seoul-gwangjang-market-jongno-kalguksu.jpg)
 
@@ -72,4 +72,4 @@ Wandering around, I felt the market has been tidied up quite a bit. The streets,
 
 General shops close on Sundays, yet the food lanes were crowded on a Sunday. Hours differ from stall to stall, so check ahead if there is one you really want, and leave time for queuing. If you would rather start with a bowl of soup near Jongno 5-ga Station, there is [Ilopal Dak-guksu — chicken kalguksu and chicken gomtang by the station](/en/posts/seoul-ilopal-dak-guksu-jongno).
 
-> Written after my own visit. The hotteok and sikhye prices and the opening hours are **as of Dec 2026** and may change. The illustrated map is meant to give a feel for the market, so actual positions and distances may differ.
+> Written after my own visit. The hotteok and sikhye prices and the opening hours are **as of Dec 2026** and may change. The drawing only shows directions, so actual distances and positions may differ.

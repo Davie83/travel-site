@@ -27,7 +27,7 @@ This is Gwangjang Market. I used to drop by all the time, and this was my first 
 
 ## 🗺️ Getting your bearings from the gate
 
-![Map of Gwangjang Market: walk from North Gate 2 to the crossroads, with the cod soup and yukhoe alley to the west and the kalguksu street to the east](/assets/img/seoul-gwangjang-market-jongno-map-en.jpg)
+![Illustrated map of Gwangjang Market: North Gate 2 at the top, cod soup and yukhoe to the west, kalguksu street to the east, Cheonggyecheon to the south and the hotteok crossroads in the middle](/assets/img/seoul-gwangjang-market-jongno-map-en.jpg)
 
 Coming in through North Gate 2, you are walking south. A short way down you reach a crossroads, and the cod soup and yukhoe alley is on your right. Turn the other way, toward the East Gate, for the kalguksu street, or keep going straight for the gates on the Cheonggyecheon side. On a first visit, remembering this one crossroads keeps you from getting lost.
 
@@ -72,4 +72,4 @@ Wandering around, I felt the market has been tidied up quite a bit. The streets,
 
 General shops close on Sundays, yet the food lanes were crowded on a Sunday. Hours differ from stall to stall, so check ahead if there is one you really want, and leave time for queuing. If you would rather start with a bowl of soup near Jongno 5-ga Station, there is [Ilopal Dak-guksu — chicken kalguksu and chicken gomtang by the station](/en/posts/seoul-ilopal-dak-guksu-jongno).
 
-> Written after my own visit. The hotteok and sikhye prices and the opening hours are **as of Dec 2026** and may change. The map is a simplified sketch of the route I walked and is not to scale.
+> Written after my own visit. The hotteok and sikhye prices and the opening hours are **as of Dec 2026** and may change. The illustrated map is meant to give a feel for the market, so actual positions and distances may differ.

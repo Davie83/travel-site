@@ -62,6 +62,6 @@ On a rainy day that turned cold, like today, it warmed me up and felt restorativ
 
 ## 🚶 After eating, Gwangjang Market is right next door
 
-After eating something, walking around Gwangjang Market right next door helps the digestion, and you can feel the energy of the place, which I like. If you want another soup meal on the Jongno side, there is also [Sansu Gapsan — Old Euljiro Sundae-guk and Mixed Offal](/en/posts/seoul-sansu-gapsan) in Euljiro.
+After eating something, walking around Gwangjang Market right next door helps the digestion, and you can feel the energy of the place, which I like. If you want another soup meal on the Jongno side, there is also [Sansu Gapsan — Old Euljiro Sundae-guk and Mixed Offal](/en/posts/seoul-sansu-gapsan) in Euljiro. For the route inside the market, see [Gwangjang Market — Walking In from North Gate 2](/en/posts/seoul-gwangjang-market-jongno).
 
 > Written from a personal visit. Impressions of the taste are personal. Hours and prices are **(as of Dec 2026)**.

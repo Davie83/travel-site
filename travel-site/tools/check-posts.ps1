@@ -93,7 +93,7 @@ foreach($s in $slugs){
   foreach($code in $codes){
     $h2[$code] = ([regex]::Matches($docs[$code],'(?m)^## ')).Count
     $info[$code] = ([regex]::Matches($fm[$code],'(?m)^  - ')).Count
-    $imgs[$code] = (([regex]::Matches($docs[$code],'!\[[^\]]*\]\(([^)]+)\)') | ForEach-Object { $_.Groups[1].Value }) -join ',')
+    $imgs[$code] = (([regex]::Matches($docs[$code],'!\[[^\]]*\]\(([^)]+)\)') | ForEach-Object { $_.Groups[1].Value -replace '-map-(ko|en|ja|zh)\.jpg$','-map.jpg' }) -join ',')  # 글자가 들어간 약도는 언어별 파일을 같은 사진으로 본다
   }
   foreach($code in 'en','ja','zh'){
     if($h2[$code] -ne $h2['ko']){ Add-Issue 'ERROR' $s "소제목(##) 수 불일치: ko=$($h2['ko']) $code=$($h2[$code])" }

@@ -478,6 +478,7 @@ const STATION_NAMES = {
   '당산':       { en: 'Dangsan',           ja: '堂山',         zh: '堂山' },
   '신사':       { en: 'Sinsa',             ja: '新沙',         zh: '新沙' },
   '양재':       { en: 'Yangjae',           ja: '良才',         zh: '良才' },
+  '사당':       { en: 'Sadang',            ja: '舎堂',         zh: '舍堂' },
   '한강진':     { en: 'Hangangjin',        ja: '漢江鎮',       zh: '漢江鎮' },
   '이태원':     { en: 'Itaewon',           ja: '梨泰院',       zh: '梨泰院' },
   '왕십리':     { en: 'Wangsimni',         ja: '往十里',       zh: '往十里' },

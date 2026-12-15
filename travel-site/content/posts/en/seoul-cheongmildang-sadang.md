@@ -43,6 +43,8 @@ The screen at the entrance shows the regular price of Cheongmildang Hansang, 13,
 
 The price makes it feel like a proper meal out. When the table is set, softly golden bowls fill both trays. The dishes were neat and tidy, and there were especially many namul (seasoned vegetable dishes). The sundubu went down softly, which felt good. I like sundubu.
 
+Besides the hansang there are dishes you can order separately. A poster at the entrance advertises fire-grilled jukkumi (small octopus), and the prices are 18,000 won for the fire-grilled jukkumi (300 g), 15,000 won for the fire-grilled spicy pork stir-fry (300 g), 20,000 won for the spicy braised half-dried pollack (2 fish) and 20,000 won for the crispy bulgogi (300 g) (as of Dec 2026). I only had the hansang, so I cannot say how these taste.
+
 ## 🍶 The makgeolli at the self-bar is free
 
 The biggest draw here is that the makgeolli is free. Makgeolli is a traditional Korean rice wine, and here glutinous-rice raw makgeolli sits at the self-bar and you pour it yourself (as of Dec 2026). A sign on the self-bar wall reads "Makgeolli cups: one cup per person (please reuse it)". That means you take one cup and keep using it.

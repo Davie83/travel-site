@@ -6,14 +6,14 @@ area: sadang
 date: 2026-12-15
 emoji: 🍚
 thumb: assets/img/seoul-cheongmildang-sadang.jpg
-excerpt: My visit to Cheongmildang's Sadang Pastelcity branch, on the 5th floor of the building right in front of Exit 12 of Sadang Station in Seocho. The barley-rice set, Cheongmildang Hansang, is 12,000 won, and the makgeolli at the self-bar is free. There were lots of namul (seasoned vegetables), the sundubu was soft, and the self-bar was kept stocked (as of Dec 2026).
+excerpt: My visit to Cheongmildang's Sadang Pastelcity branch, on the 5th floor of the building right in front of Exit 12 of Sadang Station in Seocho. The barley-rice set, Cheongmildang Hansang, is 12,000 won per person (minimum two people), and the makgeolli at the self-bar is free. There were lots of namul (seasoned vegetables), the sundubu was soft, and the self-bar was kept stocked (as of Dec 2026).
 tags: [Seoul, Seocho, Sadang, Sadang Station, Pastelcity, Cheongmildang, barley rice, barley rice set, Korean food, set meal, sundubu, cheonggukjang, makgeolli, self-bar, good value, lunch, Sadang food, Seoul food]
 map: https://www.google.com/maps/search/?api=1&query=%EC%B2%AD%EB%B0%80%EB%8B%B9%20%EC%82%AC%EB%8B%B9%ED%8C%8C%EC%8A%A4%ED%85%94%EC%8B%9C%ED%8B%B0%EC%A0%90%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%A9%EB%B0%B0%EC%B2%9C%EB%A1%9C%2011
 info:
   - Restaurant|Cheongmildang Sadang Pastelcity branch (청밀당 사당파스텔시티점)
   - Location|11 Bangbaecheon-ro, Seocho-gu, Seoul, Pastelcity 5F, Unit 502 (right in front of Sadang Station Exit 12) (서울 서초구 방배천로 11 파스텔시티 5층 502호)
   - Hours|**11:00 AM ~ 9:00 PM (last order 8:00 PM)** (as of Dec 2026)
-  - Price|**Cheongmildang Hansang 12,000 won** (as of Dec 2026)
+  - Price|**Cheongmildang Hansang 12,000 won per person (minimum 2 people)** (as of Dec 2026)
   - Makgeolli|**Free at the self-bar** (as of Dec 2026)
   - What I ate|**Cheongmildang Hansang**
   - When I went|November 2026
@@ -37,7 +37,7 @@ I went on a Monday around 2:00 PM, and the kiosk showed 0 teams waiting, so I we
 
 ## 🍚 Cheongmildang Hansang, 12,000 won, and what comes with it
 
-The screen at the entrance shows the regular price of Cheongmildang Hansang, 13,900 won, struck through, and next to it the discounted per-person price, with "orders for 2 or more people" written below. The set comes with domestic-soybean sundubu (soft tofu), domestic-soybean cheonggukjang (fermented soybean stew), more than ten healthy side dishes and barley rice. I ordered only this Cheongmildang Hansang (as of Dec 2026).
+The screen at the entrance shows the regular price of Cheongmildang Hansang, 13,900 won, struck through, and next to it the discounted per-person price, with "orders for 2 or more people" written below. The hansang can only be ordered by two or more people, so you cannot have it alone. The set comes with domestic-soybean sundubu (soft tofu), domestic-soybean cheonggukjang (fermented soybean stew), more than ten healthy side dishes and barley rice. I ordered only this Cheongmildang Hansang (as of Dec 2026).
 
 ![Cheongmildang Hansang seen from above. Twelve small golden bowls are split across two trays, with two bowls of soup in the middle and barley rice and a spoon at the bottom](/assets/img/seoul-cheongmildang-sadang-hansang.jpg)
 
@@ -69,14 +69,14 @@ The row of rice cookers is the "help yourself to instant specialties" corner. Ea
 - You do not order makgeolli separately; you pour it yourself at the self-bar
 - The waiting-list kiosk instructions are in Korean and include a step for entering a phone number. If you do not have a Korean number, it is better to ask the staff
 - The nearest station is Sadang Station, on Lines 2 and 4, and the building is right in front of Exit 12
-- The entrance sign says "orders for 2 or more people". If you are alone, ask the staff before you go in
+- The hansang must be ordered by 2 or more people, so you cannot eat it alone. Bring at least one companion
 
 ## 👥 Who it suits, and going back
 
 ✅ People who want a Korean set meal with lots of namul at an easy price
 ✅ Foreign travelers who want to try makgeolli without any fuss
 ✅ People who like sundubu
-⚠️ If you are alone, the "orders for 2 or more people" wording means you should check first
+⚠️ It needs at least two people, so you cannot have it alone
 
 I used to come to Sadang a lot, but now my routes do not line up and I cannot come often. Still, next time I am nearby I want to stop in again and have this hansang once more.
 

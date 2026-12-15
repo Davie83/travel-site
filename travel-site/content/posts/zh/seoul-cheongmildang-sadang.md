@@ -2,7 +2,7 @@
 title: 청밀당 사당파스텔시티점 — 舍堂站前麥飯套餐 12,000 韓元，馬格利免費
 cat: food
 region: seoul
-area: gangnam
+area: sadang
 date: 2026-12-15
 emoji: 🍚
 thumb: assets/img/seoul-cheongmildang-sadang.jpg

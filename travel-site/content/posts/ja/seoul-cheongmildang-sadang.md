@@ -2,7 +2,7 @@
 title: 청밀당 사당파스텔시티점 — 舎堂駅前、麦ご飯の定食が12,000ウォンでマッコリは無料
 cat: food
 region: seoul
-area: gangnam
+area: sadang
 date: 2026-12-15
 emoji: 🍚
 thumb: assets/img/seoul-cheongmildang-sadang.jpg

@@ -2,7 +2,7 @@
 title: Cheongmildang (청밀당) Sadang — A 12,000-Won Barley-Rice Set, Free Makgeolli
 cat: food
 region: seoul
-area: gangnam
+area: sadang
 date: 2026-12-15
 emoji: 🍚
 thumb: assets/img/seoul-cheongmildang-sadang.jpg

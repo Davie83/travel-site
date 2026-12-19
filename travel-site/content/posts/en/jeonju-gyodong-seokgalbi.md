@@ -47,6 +47,16 @@ Once you finish and step out, you're in the hanok village, so wherever you walk 
 - It's **inside the hanok village**, so it's an easy, walkable stop for visitors.
 - Keep expectations moderate — the spread is more memorable than the flavor itself.
 
+## About Jeonju Hanok Village
+
+- Jeonju Hanok Village holds **around 700 hanok** (traditional Korean houses). The Korea Tourism Organization describes it as the country's largest traditional hanok village and the only one in the middle of a city. It began forming in the early 1900s around Gyeonggijeon Shrine, Omokdae and Jeonju Hyanggyo.
+- The village itself is **free and open all year** (per the Korea Tourism Organization, checked Dec 2026).
+- The main sights are **Gyeonggijeon Shrine**, which holds the portrait of King Taejo, founder of the Joseon Dynasty; **Jeondong Cathedral**, a Western-style brick church; **Omokdae**, the hill where Yi Seong-gye (later King Taejo) is said to have celebrated a victory over Japanese raiders; and **Jeonju Hyanggyo**, an old Confucian school with crape myrtles in summer and gold ginkgo trees in autumn. The bamboo grove at Gyeonggijeon is a popular photo spot.
+- Around the village you'll find **hanbok rental shops**, craft workshops and places to try traditional games, and at certain times of year **night programs** run at Gyeonggijeon and other sites.
+- Jeonju is recognized by UNESCO as a **City of Gastronomy**, and the village and its surroundings are full of restaurants serving bibimbap, hanjeongsik (set meals), kalguksu and dumplings, and street-snack stalls.
+
+Sources: [VISITKOREA – Jeonju Hanok Village](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110848), [Visit Jeonju – Jeonju Hanok Village](https://tour.jeonju.go.kr/eng/index.jeonju?menuCd=DOM_000000209002008000), [Visit Jeonju – Major Attractions](https://tour.jeonju.go.kr/eng/board/view.jeonju?boardId=BBS_0000016&menuCd=DOM_000000201005003000&paging=ok&startPage=1&dataSid=16140) (checked December 2026)
+
 ## Before you go
 
 - **Location** — 26 Taejo-ro, Wansan-gu, Jeonju, inside Jeonju Hanok Village.

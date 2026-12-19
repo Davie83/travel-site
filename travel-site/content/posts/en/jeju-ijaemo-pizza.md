@@ -47,4 +47,14 @@ It opens at 10 AM and last order is 8:30 PM (as of Oct 2026). A notice says it's
 
 It's for people who've heard of Busan's Lee Jaemo Pizza and want to try it in Jeju, people who like a classic pizza with rich-tasting cheese, and anyone looking for one large pizza to share between two or more.
 
+## 📌 About Lee Jaemo Pizza
+
+- Lee Jaemo Pizza opened in **1992 in Gwangbok-dong, Jung-gu, Busan**. It is reported to be named after the founder's mother.
+- For more than 30 years there was only the original shop. Then came **Seomyeon (June 2022), Busan Station (September 2023) and Jeju (April 2024)**. Every shop is company-run with no franchises, and Jeju is reported to be the only one outside Busan (per an April 2026 news report).
+- The same report says **the Jeju branch's operating profit is donated** to social welfare and support for the next generation.
+- The dough and pickles are reportedly made in-house, and besides pizza the baked pasta dishes are popular too. The menu can differ from shop to shop.
+- The original Busan shop is at 31 Gwangbokjungang-ro, Jung-gu (the Nampo-dong area) and is listed as closed on Sundays (per Visit Busan, checked Dec 2026). News reports say waits of an hour or more at lunch and dinner are common at the Busan shops, so leave some slack in your plans if you go there.
+
+Sources: [Visit Busan – Lee Jaemo Pizza Main Branch](https://www.visitbusan.net/index.do?menuCd=DOM_000000301002001000&uc_seq=124&lang_cd=en), [Wikitree, Jan 2026](https://www.wikitree.co.kr/articles/1110278), [Wikitree, Apr 2026](https://www.wikitree.co.kr/articles/1131509) (checked December 2026)
+
 > This is a record from a real visit, and opinions on taste are personal. Prices and hours are marked **(as of Oct 2026)**, so please check once more before you go.

@@ -275,6 +275,9 @@ img{max-width:100%;display:block;}
 .page-intro p:last-child{margin-bottom:0;}
 .page-intro strong{color:var(--ink);font-weight:700;}
 @media (max-width:600px){ .page-intro p{font-size:14.5px;} }
+/* 동네 페이지 안으로 옮긴 모음글 (Dec 2026) */
+.area-guide-title{margin:0 0 10px;font-size:18px;font-weight:700;letter-spacing:-.01em;color:var(--ink);}
+.area-guide .guide-list{max-width:58rem;margin:14px 0 4px;}
 
 /* 홈 히어로 — 왼쪽 글 / 오른쪽 지도
    지도는 세로가 가로의 1.8배라 폭에 맞추면 화면 밖으로 넘칩니다.
@@ -896,6 +899,7 @@ a.more{color:var(--ink);font-weight:600;}
 .glance .info-table th,.glance .info-table td{display:block;padding:0;border:0;text-align:left;line-height:1.6;}
 .glance .info-table th{font-size:13px;font-weight:500;color:var(--ink-mute);padding-top:2px;}
 .glance .info-table td{font-size:15px;color:var(--ink);overflow-wrap:anywhere;}
+.glance .subway-note{display:block;margin-top:4px;font-size:14px;color:var(--ink-mid,var(--ink));}
 .glance .glance-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-mute);}
 .glance .info-table td a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 @media (max-width:560px){
@@ -1129,12 +1133,12 @@ a.more{color:var(--ink);font-weight:600;}
   color:var(--ink-mute);margin:0 0 4px;
 }
 .guide-list{display:flex;flex-direction:column;gap:10px;margin:20px 0;}
-.doc .guide-pick{
+.doc .guide-pick,.area-guide .guide-pick{
   display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;
   background:var(--surface);text-decoration:none;color:inherit;
   border:1px solid transparent;transition:border-color .15s ease;
 }
-.doc .guide-pick:hover{border-color:var(--r,var(--line-hard));}
+.doc .guide-pick:hover,.area-guide .guide-pick:hover{border-color:var(--r,var(--line-hard));}
 .guide-pick-n{
   flex:none;width:22px;height:22px;border-radius:50%;background:var(--r);color:var(--on-region);
   font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;

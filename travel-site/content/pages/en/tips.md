@@ -16,7 +16,7 @@ Know what is on this page and your first day gets much easier.
 
 **What K-ETA is** — an online pre-travel authorization that citizens of visa-waiver countries must get before flying to Korea. It is a separate process from a visa.
 
-- **Currently waived through 31 December 2026** — citizens of 22 countries, including the US, Canada, Japan, Australia and Germany, can enter with just a passport, no K-ETA needed. Check whether your country is on the list at the [official K-ETA site](https://www.k-eta.go.kr) by selecting your nationality
+- **Currently waived through 31 December 2027** — Korea's Ministry of Justice extended the waiver by one year in November 2026 (checked December 2026). citizens of 22 countries, including the US, Canada, Japan, Australia and Germany, can enter with just a passport, no K-ETA needed. Check whether your country is on the list at the [official K-ETA site](https://www.k-eta.go.kr) by selecting your nationality
 - Even if you are exempt, **applying anyway skips the paper arrival card at immigration** — worth doing if you have the time
 - If your country is not exempt, **apply on the official site at least a few days before departure** — approval can take time
 

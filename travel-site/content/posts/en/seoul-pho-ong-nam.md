@@ -67,6 +67,16 @@ A little further toward Yeongdeungpo, [Dorimhang](/en/posts/seoul-dorimhang) ser
 
 They make **condensed-milk coffee**, *cà phê sữa đá* — dark coffee poured over condensed milk and ice. Very sweet, very strong. A good full stop after the noodles.
 
+## Where pho comes from, and the river by Dangsan
+
+- **Pho began in northern Vietnam.** According to Vietnam's national tourism authority, Nam Định province in the Red River Delta, southeast of Hanoi, is believed to be its birthplace. The usual account is that rising beef supply under French colonial rule, around the turn of the 20th century, left bones that vendors used for a richer broth. Hanoi refined the dish, and by the 1930s mobile pho vendors were a common sight in its Old Quarter. Its exact origins, and the source of the name, are still debated.
+- **North versus south** — Hanoi-style pho has a clearer, less sweet broth and simple garnishes. After the 1954 partition, many northerners moved south and took pho with them; the Saigon style grew sweeter, with bean sprouts, herbs such as Thai basil, and hoisin and chilli sauces on the side.
+- **Reading a Vietnamese menu** — *tái* is lightly cooked beef, *nạm* flank, *gân* tendon and *sách* tripe. Beef pho is *phở bò*; chicken pho is *phở gà*. In Hanoi, pho is a staple breakfast.
+- **Head for Exit 4** — Dangsan Station Exit 4 connects to a pedestrian overpass that leads straight into Yanghwa Hangang Park, and there is a bike rental point under the Dangsan railway bridge (per the Seoul Hangang Parks site, checked Dec 2026).
+- **Further on: Seonyudo Park** — a former water-purification plant turned into Korea's first recycled ecological park, within walking distance of Dangsan Station and linked to Yanghwa Hangang Park by the Seonyugyo footbridge.
+
+Sources: [Vietnam National Authority of Tourism – The story of Vietnamese pho](https://vietnam.travel/things-to-do/history-pho), [Wikipedia – Pho](https://en.wikipedia.org/wiki/Pho), [Seoul Hangang Parks – Yanghwa Hangang Park](https://hangang.seoul.go.kr/www/contents/678.do?mid=486), [Seoul Media Hub – Seonyudo and Yanghwa riverside walk](https://mediahub.seoul.go.kr/archives/2019846) (checked December 2026)
+
 ## Who this suits
 
 - ✅ You want pho closer to the Vietnamese version than the Korean one

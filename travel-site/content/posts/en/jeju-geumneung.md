@@ -51,4 +51,14 @@ You can only go in the water during the summer open season; the rest of the year
 
 It suits anyone after a **quiet, low-key beach** on a crowded Jeju, anyone who wants to **rest slowly** rather than do things, anyone with plans on Jeju's **west coast** (Hallim, Hyeopjae), and anyone needing somewhere shallow for children to play. If you're here to swim outside summer, or expecting a wide, bustling beach, this isn't the place. If your day takes you into central Jeju City, [Mipung Haejangguk](/en/posts/jeju-mipung-haejangguk) is worth setting aside a bowl for.
 
+## 🧭 Good to know before you go
+
+- On Visit Jeju, the island's official tourism portal, it's listed as **Geumneung Eutteumwon Beach**, at **119-10 Geumneung-gil, Hallim-eup, Jeju City**. The beach is open all year; the 2026 swimming season ran **June 24 – September 6**, with swimming allowed **10:00–19:00** and no night swimming (per Visit Jeju, checked Dec 2026).
+- At **low tide** a wide stretch of sand and shallow pools appear, which the official guides say suits small children. Check the tide times before you go.
+- Near the entrance, small broken shells are mixed into the sand, so **water shoes** are recommended.
+- The car park sits right next to the sand, which makes carrying things easy, and there are **warm-water showers**, changing rooms, a drinking fountain and a campground (per the Korea Tourism Organization).
+- **Biyangdo**, the island offshore, is described as the youngest of Jeju's volcanic landforms. At about 0.5 km² it can be walked around in two to three hours, and it's **about 15 minutes by boat from Hallim Port**, with around four sailings a day that can change with the weather (per the Korea Tourism Organization, checked Dec 2026). Sunsets over Biyangdo are one of the beach's draws.
+
+Sources: [Visit Jeju – Geumneung Eutteumwon Beach](https://www.visitjeju.net/en/detail/view?contentsid=CONT_000000000500079&menuId=DOM_000002016002000000), [VISITKOREA – Geumneung Beach](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=113131), [VISITKOREA – Biyangdo Island](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=91144) (checked December 2026)
+
 > Written up after walking the beach myself. The swimming season and nearby facilities can change, so it's worth checking again before you go. Fees and hours are **(as of Sep 2026)**.

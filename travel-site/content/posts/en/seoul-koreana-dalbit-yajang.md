@@ -53,6 +53,15 @@ And after drinking beer with real effort, you somehow walk out feeling you got y
 - ✅ You drink a lot of beer and want to get your money's worth
 - ⚠️ I have not found the opening hours or the closing day (as of Oct 2026)
 
+## Good to know: Koreana Hotel and the Gwanghwamun area
+
+- **Koreana Hotel** opened in 1972 in the Gwanghwamun area. According to the hotel's official site, musicians play live at 135 Kitchen & Bar on the 1st floor and on the 25th-floor rooftop (per the Koreana Hotel official site, checked Dec 2026).
+- **Gwanghwamun Square** stretches out in front of Gwanghwamun, the main gate of Gyeongbokgung Palace. The statue of Admiral Yi Sun-sin (1968) stands at its south end, with the statue of King Sejong the Great (2009) behind it. After a redesign that began in late 2020, the enlarged square reopened in August 2022.
+- The square is open 24 hours, so an after-dinner night walk is easy. Kyobo Book Centre is on its east side and the Sejong Center for the Performing Arts on its west side.
+- To reach the square by subway, use Exit 7 of Gwanghwamun Station (Line 5) or Exit 6 of Gyeongbokgung Station (Line 3) (per the Seoul Gwanghwamun Square official site, checked Dec 2026).
+
+Sources: [Koreana Hotel official site](https://koreanahotel.com/en/overview/info.htm), [Seoul Gwanghwamun Square official site](https://gwanghwamun.seoul.go.kr/ghm-eng/contents/91.do?mid=1032), [Wikipedia, Gwanghwamun Plaza](https://en.wikipedia.org/wiki/Gwanghwamun_Plaza) (checked December 2026)
+
 ## Before you go
 
 - **Nearby** — if you are looking for a lunch in the Gwanghwamun and Seodaemun area, the lunch set at [Maksseorihoe Seodaemun](/en/posts/seoul-maksseorihoe-seodaemun) is in the same area.

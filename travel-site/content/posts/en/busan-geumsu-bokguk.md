@@ -44,6 +44,17 @@ Bite-sized pufferfish, dressed in seasoning, comes in a brass bowl, topped with 
 
 On safety: Korean law requires a **separate national licence to prepare pufferfish.** It is not a fish any kitchen is allowed to serve. A restaurant operating openly under a *bokguk* sign is a licensed one.
 
+## 🐡 Good to know about Busan bokguk
+
+- **Where this place comes from** — According to the Michelin Guide, Geumsu Bokguk opened in 1970 as "Geumsu Sikjang" and has been run by the same family for more than 50 years. The main branch is in Haeundae; Dongnae is one of its branches.
+- **Why Busan has so many bokguk houses** — Korea's government news portal (korea.kr), in its "K-Local Gourmet Trip" series, notes that pufferfish dishes were once sold mainly around Nampo-dong and Jagalchi Market and are now found all over the city. Pufferfish caught off Busan and the southern coast is landed here, so fresh fish is easy to come by.
+- **Best season** — Pufferfish is caught all year, but its peak season is winter, November to March. Minari, the herb that goes into the soup, is in season at the same time.
+- **How to order** — The clear version (*malgeun-tang*) is the standard; if you want heat, ask for the spicy version, *maeun-tang*. The broth is usually made with kelp, with bean sprouts and minari added. A tip from the same source: three or four drops of vinegar cut any fishy note and balance the flavor.
+- **Kinds of pufferfish** — *Chambok*, *jajubok* and *hwangbok* are considered premium species, while *milbok* (*gungmaeribok*) and *jolbok* are everyday fish in Busan and South Gyeongsang. If the menu lists species separately, that is the difference.
+- **Where the toxin is** — The innards, liver, roe and blood contain tetrodotoxin, a powerful poison, which is why only licensed cooks may prepare the fish.
+
+Sources: [Michelin Guide — Kumsu Bokguk](https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/kumsu-bokguk), [Korea.kr policy briefing — K-Local Gourmet Trip: Busan pufferfish](https://m.korea.kr/news/weekendView.do?newsId=148958745) (checked December 2026)
+
 ## Practical notes
 
 - **Come in the morning.** Opens at 8:00 AM. That is when this dish makes the most sense.

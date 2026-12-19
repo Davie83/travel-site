@@ -52,6 +52,15 @@ This one comes generous with mussels, clams, shrimp and squid. The broth is sour
 - **A little spicy, a lot sour.** It isn't fiercely hot, but the sourness can surprise you if you're not used to it.
 - It's in the **Yeouido IFC Mall** food court, linked to Yeouido Station (subway lines 5 and 9) by an underground moving walkway from Exit 3.
 
+## A little more about tom yum
+
+- **What the name means** — in Thai, *tom* refers to boiling and *yam* means "mixed." The usual base is lemongrass, kaffir lime leaves, galangal (a ginger-like root) and chilli, with fish sauce and lime juice added at the end.
+- **On UNESCO's list** — the prawn version, *tom yum kung*, was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2024. UNESCO traces it to Buddhist riverside communities in Thailand's Central Plains, who cooked it with freshwater prawns.
+- **Clear or creamy** — *nam sai* is the clear-broth style; *nam khon* has evaporated milk or creamer stirred in at the end, a newer style dating from the 1980s. A mixed-seafood version (prawns, squid, clams, fish and so on) is called *tom yum thale* or *tom yum po taek*.
+- **Leave the aromatics** — pieces of lemongrass, galangal and lime leaf are there to flavour the broth and are usually not eaten. Push them to the side of the bowl.
+
+Sources: [UNESCO Intangible Cultural Heritage – Tomyum Kung](https://ich.unesco.org/en/RL/tom-yum-kung-01879), [Wikipedia – Tom yum](https://en.wikipedia.org/wiki/Tom_yum) (checked December 2026)
+
 ## Before you go, and who it's for
 
 - **Ordering** — if you want a sour broth, the seafood tom yum noodle soup. You can ask for no cilantro.

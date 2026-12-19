@@ -68,6 +68,16 @@ The sundubu arrives still boiling in its earthenware pot, so let it cool a littl
 - ✅ You like soft, wobbly sundubu
 - ⚠️ If you expect a lot of heat, it may feel mild
 
+## Good to know: sundubu, and the area around Chojidaegyo Bridge
+
+- **Sundubu comes from a middle step of tofu-making.** Soaked soybeans are ground finely and boiled, the mash is strained through a cloth bag to get soy milk, and adding a coagulant (ganssu, traditionally brine) makes soft curds form. Pressed in a mould, the curds become block tofu; eaten unpressed, they are sundubu.
+- **Traditional sundubu-jjigae** is made by heating sundubu in an earthenware pot, adding clams dressed with a seasoning sauce, and seasoning with salted shrimp or with soy sauce and salt.
+- **Daemyeong Port** — a fishing port in the same Daegot-myeon, facing the Ganghwa Strait, with raw-fish restaurants run by local fishermen at its entrance.
+- **Deokpojin** — also in Daegot-myeon, a late-Joseon naval post and designated Historic Site. In 1871 (the Sinmiyangyo, or US expedition to Korea) its guns, together with Gwangseongbo and Deokjinjin across the water on Ganghwa, fired on the American fleet sailing up the strait.
+- **Chojijin Fortress** — on the Ganghwa shore, believed to date from 1655. It is open 9:00 AM to 6:00 PM every day of the year, and adult admission is 700 won (per the Korea Tourism Organization, checked Dec 2026).
+
+Sources: [Encyclopedia of Korean Culture, "Sundubu-jjigae"](https://encykorea.aks.ac.kr/Article/E0031881), [Encyclopedia of Korean Culture, "Gimpo Deokpojin"](https://encykorea.aks.ac.kr/Article/E0015445), [VISITKOREA, Gimpo Daemyeong Port](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=112769), [VISITKOREA, Ganghwa Chojijin Fortress](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=84087) (checked December 2026)
+
 ## Before you go
 
 - **Nearby** — once you cross Chojidaegyo Bridge to the start of Ganghwa Island, you can carry on with a grilled-fish set at [Ganghwa Charcoal Grilled Fish](/en/posts/incheon-ganghwa-saengseongui) for lunch.

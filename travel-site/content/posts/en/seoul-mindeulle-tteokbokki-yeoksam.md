@@ -54,4 +54,13 @@ Looking around, many tables finished with egg fried rice. I did not think my sto
 
 "Will I think of it again next time I am in the area?" I wondered, after another good lunch. If you want a cook-at-the-table tteokbokki place that you finish with fried rice, there is also [Sunny Tteokbokki — Fried Rice Fills the Gap](/en/posts/seoul-sunny-jeuktteokbokki-yeouido) in Yeouido.
 
+## 🥘 Where cook-at-the-table tteokbokki comes from
+
+- Tteokbokki started out as a refined dish seasoned with soy sauce. The red, gochujang-based version spread as cheap street food after the Korean War.
+- Sindang-dong in Jung-gu, Seoul, is usually named as the birthplace of the cook-at-the-table style (jeukseok tteokbokki). Mabongnim Halmeoni-jip, which opened there in 1953, used a sauce of gochujang mixed with chunjang (black bean paste) and had customers cook the pot themselves at the table.
+- More tteokbokki shops opened nearby in the late 1970s, forming Sindang-dong Tteokbokki Alley. In the 1980s it was known for the DJ booths in each shop that played music for diners, and today the alley is a designated Seoul Future Heritage site.
+- Besides rice cakes, common add-ins (sari) are eggs, glass noodles, fish cake, jjolmyeon (chewy noodles) and ramen, and some places now add squid, shrimp or cheese. Frying rice in the pot at the end is a familiar finish; a Seoul city article even called it the "K-dessert".
+
+Sources: [Rural Development Administration webzine](https://rda.go.kr/webzine/2023/06/sub2-3.html), [VISIT SEOUL, Mabongnim Halmeoni-jip](https://korean.visitseoul.net/restaurants/MabongnimHalmeonijip/KOP8wjib6), [Korea Tourism Organization VISITKOREA, Sindang-dong Tteokbokki Alley](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=79297), [Seoul Metropolitan Government Mediahub](https://mediahub.seoul.go.kr/archives/2013732) (checked December 2026)
+
 > Written from a personal visit. Impressions of the taste are personal. Hours and closing days are **(as of Nov 2026)**.

@@ -49,6 +49,16 @@ Red embers glow beneath the wire grill, and the ribs are cooking above them. The
 
 I don't usually order side dishes myself, but the people I went with often ordered the **flying fish roe rice ball and the iced mook (acorn jelly) soup.** Worth adding if the ribs alone don't feel like enough.
 
+## How Koreans eat pork ribs, and what's nearby
+
+- In Korea, plain "galbi" usually means beef short ribs; made with pork, the dish is called **dwaeji-galbi**. Pork galbi is usually marinated, and the marinade is broadly either **soy-sauce based** or **gochujang (chili paste) based**.
+- At a typical Korean galbi restaurant, diners grill the meat themselves on a tabletop grill, and once it's cooked it's **cut into pieces with kitchen scissors**. A common way to eat it is as **ssam**: a lettuce or perilla leaf wrapped around a piece of meat with ssamjang and garlic.
+- On Line 6, which runs through Hapjeong, **Mangwon Station Exit 2** is near **Mangwon Market**, a traditional market more than 40 years old. It's known for cheap eats and snacks like dakgangjeong (sweet fried chicken) and croquettes, and it's open daily 10:00–21:00, though hours vary by stall (per VISIT SEOUL, checked Dec 2026).
+- A walk of about 2 km is suggested from the cafe street **Mangnidan-gil**, through the market, to **Mangwon Hangang Park**. The riverside park is popular for picnics, cycling and chicken with beer (chimaek), and one tip is to bring insect repellent on summer evenings.
+- Rokgalbi Hapjeong opens at 4 PM, so it fits well as dinner after an afternoon around Mangwon.
+
+Sources: [Wikipedia – Galbi](https://en.wikipedia.org/wiki/Galbi), [VISIT SEOUL – Mangwon Market](https://english.visitseoul.net/shopping/Mangwon-Market/ENP037950), [VISITKOREA – Mangwon Hangang Park](https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=217013) (checked December 2026)
+
 ## Before you go
 
 - **The ribs arrive pre-grilled** — this isn't a raw-meat-from-scratch place, so turnover is fast

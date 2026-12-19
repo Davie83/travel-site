@@ -1,5 +1,6 @@
 ---
 title: 강남 — 당산역 앞 중식당, 해물 가득한 삼선짬뽕과 옛날식 탕수육
+seoTitle: 중식당 강남 당산역 맛집 — 해물 가득한 삼선짬뽕과 옛날식 탕수육
 cat: food
 region: seoul
 area: yeongdeungpo

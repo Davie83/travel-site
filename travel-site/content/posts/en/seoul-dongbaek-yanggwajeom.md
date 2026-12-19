@@ -49,4 +49,14 @@ It is a converted hanok and the feel of the Ikseon-dong alley is fully alive, so
 
 The portion is one you can eat alone, and with two people it is more or less a shared dessert. It suits people going to enjoy the space in the hanok alley, people going to take photos, and people with time to wait, and it may disappoint anyone who puts taste and value first. Approach it as a restaurant and you'll be let down; approach it as a hanok cafe and it is fine. If you want to carry on into the evening, there is a walkable route that ends with LA galbi at [Sigoljip](/en/posts/seoul-sigoljip) in Euljiro's rib alley.
 
+## 🏘️ Getting to know Ikseon-dong
+
+- **Where the name and the alleys come from** — Ikseon-dong is a hanok neighborhood tucked between Jongmyo Shrine and Unhyeongung Palace. According to Seoul's official hanok portal, the name was created in 1914, when districts were reorganized, by taking one syllable each from Ik-dong and Jeongseonbang. The street layout you see today goes back to developer Jeong Se-kwon, who bought large plots, divided them up and built small hanok houses on them.
+- **Small, tightly packed hanok** — 118 hanok built before the 1930s still stand, and most are under 30 pyeong (about 100 m²), which makes the area far more compact than Bukchon. It was marked for redevelopment in 2004, the plan was dropped in 2014, and in 2018 Seoul designated it a hanok concentration area. Renovated hanok cafes, restaurants and small shops have since given it its current look.
+- **Getting there** — The Korea Tourism Organization says the hanok street starts from Exit 6 of Jongno 3-ga Station (Lines 1, 3 and 5), and notes there is no parking, so public transport is the easy option.
+- **Finding your way** — The same KTO page describes the area as a spider web of narrow alleys that is easy to get lost in. Saving the cafe's location in a map app before you head in helps.
+- **Pair it with** — Jongmyo Shrine and Unhyeongung are right next door, so a Joseon royal site fits neatly before or after the wait.
+
+Sources: [Seoul Hanok Portal — Ikseon-dong](https://hanok.seoul.go.kr/front/eng/town/town09.do), [Korea Tourism Organization VISITKOREA — Ikseon-dong Hanok Street](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=184434) (checked December 2026)
+
 > Written up from a visit of my own. Prices and hours shift often, so anything uncertain is marked **(as of Aug 2026)**.

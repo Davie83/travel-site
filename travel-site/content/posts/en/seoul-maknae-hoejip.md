@@ -55,6 +55,16 @@ The restaurant is on the **2nd floor of Namdaemun Market**, about a 3-minute wal
 - ⚠️ You're going after 2 PM on a weekday, or on a weekend — the sashimi set won't be available
 - ⚠️ You're dining solo — the set requires at least 2 people
 
+## 🏮 Getting around Namdaemun Market
+
+- **What kind of market it is** — The Korea Tourism Organization calls Namdaemun the largest traditional market in Korea. Many shops sell goods they make themselves, both wholesale and retail, so prices tend to be low, and the range is huge: clothing, glasses, kitchenware, toys, outdoor and fishing gear, stationery, accessories, ginseng and imported goods. Seoul named it one of its Seoul Future Heritage sites in March 2021.
+- **Closing day** — Both the KTO and Seoul's own listings give **Sunday** as the market's regular closing day, and note that hours vary by shop and product. Some shops, Maknae Hoejip included, open on Sundays, but if you want to browse the market as well, a weekday is the better bet (per the KTO listing, checked Dec 2026).
+- **Special corners** — Seoul's Media Hub singles out Dokkaebi Market for imported goods, the watch alley, and the folk-craft shops on the 2nd floor of Daedo Arcade, Building D, as popular with foreign visitors. Beyond the hairtail-stew alley there are shops selling grilled yellow croaker, saury and flounder, and *hotteok* (sweet filled pancakes) is the famous street snack.
+- **Walking on from here** — The market sits right behind Sungnyemun Gate, so Namsan, Deoksugung Palace, Myeongdong Cathedral and the Bank of Korea are all within walking distance.
+- **Help in English** — The 1330 Travel Hotline (+82-2-1330) answers in Korean, English, Japanese and Chinese, and the KTO notes that cards are accepted at the market.
+
+Sources: [Korea Tourism Organization VISITKOREA — Namdaemun Market](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=106358), [Seoul Media Hub — Namdaemun Market, Seoul Future Heritage](https://mediahub.seoul.go.kr/archives/2000838), [Seoul Media Hub — The history of Namdaemun Market](https://mediahub.seoul.go.kr/archives/2000817) (checked December 2026)
+
 ## Worth knowing
 
 - On the **2nd floor of Namdaemun Market**, the core draw here is the **sashimi set**, served only at weekday lunch.

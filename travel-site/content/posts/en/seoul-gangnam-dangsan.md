@@ -1,5 +1,6 @@
 ---
 title: Gangnam — Seafood Jjamppong, Classic Tangsuyuk
+seoTitle: Gangnam Chinese Restaurant, Dangsan, Seoul — Seafood Jjamppong, Classic Tangsuyuk
 cat: food
 region: seoul
 area: yeongdeungpo

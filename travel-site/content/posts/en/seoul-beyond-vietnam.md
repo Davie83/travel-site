@@ -44,6 +44,16 @@ A white bowl is filled with a clear, light broth, with several slices of thin-cu
 - **Phở** is the Vietnamese noodle dish of rice noodles and meat in beef-bone broth. In Korea it is called **ssal-guksu** (rice noodles)
 - **Rice noodles** are made from rice flour, so they are lighter and softer than wheat noodles
 
+## Around the National Assembly, before or after lunch
+
+- **The National Assembly is open to visitors.** Inside the grounds, the **National Assembly Museum** covers the history of Korea's government and legislature across four permanent galleries, free to wander. Weekdays 10 AM–6 PM, Saturdays 10 AM–1 PM, closed Sundays (per the Seoul city media hub, checked Dec 2026).
+- **Guided visits need booking.** Guided tours of the museum are booked online from 90 days ahead up to the day before — no same-day booking. Visits to the main plenary chamber are also by reservation only.
+- **Gangbyeon Seojae (riverside reading room)** — a book café on the second floor of the building next to Sarangjae, the Assembly's traditional hanok, with books picked by National Assembly Library staff and big windows and a rooftop looking over the Han River. You order a drink to use it; books stay inside. Weekdays 8:30 AM–7 PM, Saturdays 11 AM–7 PM, closed Sundays (per the Seoul city media hub, checked Dec 2026).
+- **Getting around** — the grounds are large and an internal loop shuttle runs. Exits 1 and 6 of National Assembly Station (Line 9) are the ones for the Assembly.
+- Add the museum or the reading room after lunch and West Yeouido becomes a half-day outing. On Saturdays the museum closes at 1 PM, so go there first.
+
+Sources: [Seoul Media Hub – Gangbyeon Seojae and the National Assembly Museum](https://mediahub.seoul.go.kr/archives/2019972), [Seoul Media Hub – A visit to the National Assembly](https://mediahub.seoul.go.kr/archives/2004904) (checked December 2026)
+
 ## First time here? A few pointers
 
 - **Pho (phở) is a clear broth of long-simmered beef** over rice noodles. It is not spicy. Pickled chilli comes on the side here, so you **add heat yourself** to taste.

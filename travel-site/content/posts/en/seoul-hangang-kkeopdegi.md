@@ -59,4 +59,13 @@ Two large sheets of kkeopdegi lie flat on the open grill, browning. The seasonin
 - ⚠️ Going in the evening? **Expect a possible wait**
 - ⚠️ No parking, so public transport is the way to go
 
+## 🐷 Good to know: pork skin, and the Mangwon area
+
+- **Why pork skin is so chewy** — According to The Korea Times, pork skin is high in collagen, which makes it much chewier than other cuts. Not all of that collagen is absorbed by the body, though, so take the popular "good for your skin" claim lightly.
+- **How it's eaten** — Kkeopdegi is a favorite at old-fashioned Korean barbecue places. It is usually grilled, cut into smaller pieces, dipped in sauce and wrapped in lettuce, and it is often paired with rice or beer.
+- **Mangwon Market** — The Korea Tourism Organization describes Mangwon Market as one of Seoul's traditional markets known for its food. Everyday produce, seafood and groceries sit alongside newer cafes and dessert shops, and hours and closing days vary by shop. It makes an easy stop before an evening of grilling.
+- **Mangwon Hangang Park** — After dinner you can head to the Han River for the night view. According to a Seoul Metropolitan Government Media Hub article (August 2026), you take village bus Mapo 09 or Mapo 16 from Exit 1 of Mangwon Station and get off at Mangwon Nadeulmok, the underpass to the park. The park also has Mangwon Pier, a stop for the Hangang Bus river service.
+
+Sources: [The Korea Times — Chicken, pork skin enjoy heyday](https://www.koreatimes.co.kr/southkorea/politics/20190815/chicken-pork-skin-enjoy-heyday), [Korea Tourism Organization VISITKOREA — Mangwon Market](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=62735), [Seoul Media Hub — Mangwon Hangang Park course](https://mediahub.seoul.go.kr/archives/2018984) (checked December 2026)
+
 > This is a first-hand account, and taste is subjective. Prices and hours are **(as of Sep 2026)** — worth checking again before you go.

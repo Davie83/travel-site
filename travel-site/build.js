@@ -68,7 +68,7 @@ const GENRE_PAGE_MIN = Number.isInteger(site.genrePageMin) ? site.genrePageMin :
    - 한식 계열 장르는 "한식 / korean food" 로도 찾히게 합니다.
    - 아래 맵은 장르 이름과 실제로 다르게 검색하는 말만 (예: 라멘 ↔ 라면). */
 const KR_CUISINE_GENRES = ['korean-bbq', 'korean-soup', 'korean-noodles', 'korean-seafood', 'bibimbap', 'korean-dumplings', 'bars-makgeolli',
-  'korean-hangover-soup', 'korean-sashimi', 'gomtang-seolleongtang', 'korean-set-meals'];
+  'korean-set-meals'];
 const GENRE_SEARCH_SYN = {
   'japanese-in-korea': '라면 ramen',
   'chinese-korean':    '중국집 짜장면 짜장 짬뽕',
@@ -764,6 +764,10 @@ ${names}
     기준은 "나오는 그대로" 입니다 — 따로 나오는 다대기·청양고추는 세지 않습니다. */
 function spicyHTML(m, t) {
   if (m.cat !== 'food') return '';
+  // 카페·디저트·빵집 글에는 매운맛 칸을 그리지 않습니다 (2026-12, 애드센스 점검 1단계).
+  // spicy 값은 그대로 두므로 '안 매운 집' 필터(mild)는 예전처럼 동작합니다.
+  const g = genreOf(m);
+  if (g && g.slug === 'cafe-dessert') return '';
   const n = Number(m.spicy);
   if (!Number.isInteger(n) || n < 0 || n > 5) return '';
   const name = (t.spicyNames || [])[n] || '';
@@ -775,6 +779,117 @@ function spicyHTML(m, t) {
     `<span class="spicy-peppers" aria-hidden="true">${peppers}</span>` +
     `<span class="spicy-name">${escapeHtml(name)}</span></p>`;
 }
+/* ==========================================================================
+   글 틀 정리 (2026-12, 애드센스 점검 1단계)
+   .md 원본은 그대로 두고, 화면에 그릴 때만 반복되는 틀을 걷어냅니다.
+   ① 사진이 없는 '사진으로 보면' 섹션은 그리지 않습니다.
+   ② '가기 전에' 목록의 영업시간·가격·휴무 줄은 '한눈에 보기' 표와 겹치므로 뺍니다.
+      그 줄에 시간·가격이 아닌 문장(대기, 추천 등)이 있으면 그 문장만 남깁니다.
+   ③ 맺음말 상자의 "가격·영업시간은 ○○ 기준" 안내 문장을 빼고,
+      같은 안내는 '한눈에 보기' 표 아래 한 줄로 한 번만 보여줍니다.
+   ②③은 표에 영업시간 줄이 있는 글에만 적용합니다 (정보가 사라지지 않게).
+   ========================================================================== */
+const TIDY = {
+  photoHead: /^##\s+(?:\S+\s+)?(?:사진으로 보면|What it looks like|写真で見ると|看照片)/,
+  beforeHead: {
+    ko: /^##\s+(?:\S+\s+)?(?:가기 전|방문 전)/,
+    en: /^##\s+(?:\S+\s+)?(?:Before you go|Practical notes|Good to know|Worth knowing)/i
+  },
+  hoursLabel: {
+    ko: /^(?:영업\s?시간|가격|휴무일?|쉬는 날)(?:\s*(?:[·・,/]|과|와)\s*(?:영업\s?시간|가격|휴무일?|쉬는 날|시간))*$/,
+    en: /^(?:(?:opening )?hours|prices?|clos(?:ed|ing)(?: days?)?)(?:\s*(?:[·&,/]|and)\s*(?:(?:opening )?hours|prices?|clos(?:ed|ing)(?: days?)?))*$/i
+  },
+  // 시간·가격·휴무·"다시 확인하세요" 문장 (이런 문장만 빼고 나머지는 남깁니다)
+  hoursSentence: {
+    ko: /\d{1,2}\s*[:시]|\d[\d,]*\s*원|만\s?원|휴무|쉬는|쉰다|브레이크|라스트\s?오더|연중무휴|24시간|영업|확인/,
+    en: /\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2}|₩|\bwon\b|KRW|closed|closing|break ?time|last order|open (?:daily|every|24)|24 hours|\bhours\b|check|confirm|verify/i
+  },
+  closingNote: {
+    ko: /(?:가격|영업\s?시간).*(?:기준|확인|바뀌|변동)/,
+    en: /(?:prices?|hours).*(?:as of|check|change)/i
+  },
+  infoHours: /영업|시간|hours|open/i
+};
+
+function splitSentences(s) {
+  return String(s).split(/(?<=[.!?。])\s+/).map(x => x.trim()).filter(Boolean);
+}
+
+/** 본문 마크다운(리드 문단을 뺀 나머지)을 화면용으로 정리합니다. 원본 파일은 바꾸지 않습니다. */
+function tidyPostBody(md, m, code) {
+  const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+  const hasHoursRow = Array.isArray(m.info) &&
+    m.info.some(r => TIDY.infoHours.test(String(r).split('|')[0] || ''));
+  const L = code === 'ko' || code === 'en' ? code : null;
+  const infoText = Array.isArray(m.info) ? m.info.join(' ') : '';
+
+  // 1) ## 단위로 섹션을 나눕니다 (첫 덩어리는 제목 없는 앞부분)
+  const secs = [];
+  let cur = [];
+  for (const line of lines) {
+    if (/^##\s/.test(line) && cur.length) { secs.push(cur); cur = []; }
+    cur.push(line);
+  }
+  if (cur.length) secs.push(cur);
+
+  const kept = [];
+  for (const sec of secs) {
+    const head = sec[0] || '';
+    // ① 사진 없는 '사진으로 보면' 섹션 숨기기
+    if (TIDY.photoHead.test(head) && !sec.some(l => /!\[/.test(l))) continue;
+
+    // ② '가기 전에' 목록의 영업시간·가격·휴무 줄
+    if (L && hasHoursRow && TIDY.beforeHead[L].test(head)) {
+      const out = [];
+      for (const line of sec) {
+        const b = line.match(/^(\s*[-*]\s+)\*\*([^*]+)\*\*\s*(?:[—–:-]\s*)?(.*)$/);
+        // 표에 없는 숫자(예: 이날 낸 합계)가 들어 있으면 그 줄은 손대지 않습니다.
+        const nums = b ? (b[3].match(/\d{1,2}:\d{2}|\d{1,3}(?:,\d{3})+/g) || []) : [];
+        const uniqueNum = nums.some(n => !infoText.includes(n));
+        if (b && !uniqueNum && TIDY.hoursLabel[L].test(b[2].trim().replace(/[:：]$/, ''))) {
+          // "(2026.10 기준)"이 붙은 문장은 표의 시간·가격에 기대는 말이라 같이 뺍니다.
+          const rest = splitSentences(b[3]).filter(x =>
+            !TIDY.hoursSentence[L].test(x) && !/기준\)|\(as of /i.test(x));
+          if (rest.length) out.push(b[1] + rest.join(' '));
+          continue;
+        }
+        out.push(line);
+      }
+      // 목록이 다 빠져 제목만 남으면 섹션째 뺍니다
+      if (!out.slice(1).some(l => l.trim())) continue;
+      kept.push(out);
+      continue;
+    }
+    kept.push(sec);
+  }
+
+  let text = kept.map(s => s.join('\n')).join('\n');
+
+  // ③ 맨 마지막 인용 상자(맺음말)의 "가격·영업시간은 ○○ 기준" 문장
+  if (L && hasHoursRow) {
+    const ls = text.split('\n');
+    let end = ls.length - 1;
+    while (end >= 0 && !ls[end].trim()) end--;
+    if (end >= 0 && /^\s*>/.test(ls[end])) {
+      let start = end;
+      while (start > 0 && /^\s*>/.test(ls[start - 1])) start--;
+      const quote = ls.slice(start, end + 1).map(l => l.replace(/^\s*>\s?/, '')).join(' ');
+      const keep = splitSentences(quote).filter(x => !TIDY.closingNote[L].test(x));
+      const repl = keep.length ? ['> ' + keep.join(' ')] : [];
+      ls.splice(start, end - start + 1, ...repl);
+      text = ls.join('\n');
+    }
+  }
+  return text;
+}
+
+/** '한눈에 보기' 표 아래 안내 한 줄 — 영업시간 줄이 있는 글에만. */
+function glanceNoteHTML(m, t) {
+  if (!t.glanceNote || !Array.isArray(m.info)) return '';
+  if (!m.info.some(r => TIDY.infoHours.test(String(r).split('|')[0] || ''))) return '';
+  return `          <p class="glance-note">${escapeHtml(t.glanceNote)}</p>`;
+}
+
 /** 주문 카드 — 가게에서 직원에게 그대로 보여주는 한 문장.
     읽는 언어가 무엇이든 한글이 주인공입니다. 로마자는 발음 보조입니다.
     (영어 글의 메뉴 표기가 로마자뿐이라 정작 주문을 못 하는 문제를 메웁니다) */
@@ -1001,6 +1116,15 @@ ${list.map(p => pickCardHTML(p, base, code, t)).join('\n')}
     순서대로 엮어 보여줍니다. picks 는 [{slug, note}] — note 는 사람이 쓴
     한 줄 코멘트고, 사진·제목·링크는 그 slug 의 실제 글에서 그대로 가져옵니다
     (원본 글이 나중에 바뀌어도 모음글이 자동으로 최신 상태를 따라갑니다). */
+/** 모음글 프론트매터 picks: ["slug|메모", ...] → [{slug, note}] */
+function guidePicks(g) {
+  return (g.meta.picks || []).map(row => {
+    const s = String(row);
+    const i = s.indexOf('|');
+    return i < 0 ? null : { slug: s.slice(0, i).trim(), note: s.slice(i + 1).trim() };
+  }).filter(Boolean);
+}
+
 function guideListHTML(picks, postsBySlug, base, code, t) {
   const d = localeDir(code);
   const rows = picks.map((pick, i) => {
@@ -1859,6 +1983,9 @@ const SEO_INTENT_WORD = { ko: '맛집', ja: 'グルメ', zh: '美食' };
  *  적용됩니다. <title> 에만 쓰고 카드·본문 제목은 그대로입니다. 영어는 서울·부산·제주만 지역명을 더
  *  붙이고(나머지는 동네만), 한·중·일은 동네만 붙입니다. */
 function seoPostTitle(m, code) {
+  // 자동 조합이 어색한 글은 프론트매터 seoTitle: 로 <title> 을 직접 정합니다 (Dec 2026).
+  // 예: 가게 이름이 '강남'인데 동네는 영등포라 "강남 영등포 맛집"이 되던 글.
+  if (m.seoTitle) return String(m.seoTitle);
   const title = String(m.title || '');
   if (m.cat !== 'food') return title;
   const { name, sub } = titleParts(title);
@@ -2105,7 +2232,8 @@ function homeGenresHTML(base, code, countsByGenre, t) {
   // 홈에서는 글이 2개 이상인 장르만 (한 곳짜리는 빈약해 보입니다). 글 많은 순.
   // 전체 목록은 /food 상단의 장르 칩 줄에 있습니다.
   const live = GENRES
-    .filter(g => (countsByGenre[g.slug] || 0) >= 2)
+    // Dec 2026: 색인되는 장르(GENRE_PAGE_MIN 이상)만 — 글 2개짜리 noindex 장르로 홈에서 링크하지 않습니다.
+    .filter(g => (countsByGenre[g.slug] || 0) >= Math.max(2, GENRE_PAGE_MIN))
     .sort((a, b) => (countsByGenre[b.slug] || 0) - (countsByGenre[a.slug] || 0));
   if (live.length < 3) return '';
   const chips = live.map(g => {
@@ -2249,7 +2377,7 @@ function cardHTML(post, base, code, t) {
 /** "가까운 역" 셀 — 노선 번호를 공식 색 동그라미로, 이름 노선(신분당 등)은 알약으로.
     raw: "2,6 합정 5" → ②⑥ 합정역 · 도보 5분.  값이 비었거나 형식이 아니면 '' 입니다.
     다국어(en/ja/zh) 페이지에선 역명을 "현지어 (한글역명)" 으로 보여줍니다 (구글맵 검색용 + 택시용). */
-function subwayCellHTML(raw, t, code) {
+function subwayCellHTML(raw, t, code, noWalk) {
   const s = String(raw || '').trim();
   if (!s) return '';
   const seg = s.split(/\s+/);
@@ -2276,13 +2404,19 @@ function subwayCellHTML(raw, t, code) {
   } else {
     stnHTML = escapeHtml(krStn);
   }
-  const walkTxt = walk && /^\d+$/.test(walk)
+  const walkTxt = !noWalk && walk && /^\d+$/.test(walk)
     ? `<span class="subway-walk">${escapeHtml(t.subwayWalk(walk))}</span>` : '';
   return `<span class="subway">${badges}<span class="subway-station">${stnHTML}</span>${walkTxt}</span>`;
 }
 
-function infoTableHTML(info, mapUrl, t, bare, subwayCell) {
+function infoTableHTML(info, mapUrl, t, bare, subwayCell, subwayCellNoWalk) {
   const rows = [];
+  /* Dec 2026 (애드센스 점검 3단계): info 에 '가까운 역' 줄이 따로 있으면 표에 가까운 역이 두 번
+     나오고 도보 시간이 서로 달라 보였습니다. 한 줄로 합칩니다 — 노선 배지 + 글쓴이가 적은 설명
+     (출구·다른 역 등)을 쓰고, 자동 도보 시간은 뺍니다(설명 쪽 숫자가 직접 적은 값이라서). */
+  const subLabel = String(t.subwayLabel || '').trim().toLowerCase();
+  const dupIdx = (subwayCell && Array.isArray(info))
+    ? info.findIndex(r => String(r).split('|')[0].trim().toLowerCase() === subLabel) : -1;
 
   // "(확인 필요)" 표시를 눈에 띄는 칩으로 바꿉니다.
   // 확실하지 않은 값은 아는 것처럼 적지 않는다는 원칙을 화면에서도 보이게 합니다.
@@ -2293,12 +2427,17 @@ function infoTableHTML(info, mapUrl, t, bare, subwayCell) {
   };
 
   // 가까운 역 — 방문 동선의 첫 정보라 맨 위에 둡니다.
-  if (subwayCell) rows.push(`<tr><th>${escapeHtml(t.subwayLabel)}</th><td>${subwayCell}</td></tr>`);
+  if (subwayCell && dupIdx >= 0) {
+    const r0 = String(info[dupIdx]);
+    const note = inline(escapeHtml(r0.slice(r0.indexOf('|') + 1).trim()));
+    rows.push(`<tr><th>${escapeHtml(t.subwayLabel)}</th><td>${subwayCellNoWalk || subwayCell}<span class="subway-note">${note}</span></td></tr>`);
+  } else if (subwayCell) rows.push(`<tr><th>${escapeHtml(t.subwayLabel)}</th><td>${subwayCell}</td></tr>`);
 
   // bare(헤더 카드) 모드에선 매운맛 위젯이 따로 붙으므로 info 의 '매운맛' 줄은 건너뜁니다 (중복 방지).
   const spiceLabel = String(t.spicyLabel || '').trim().toLowerCase();
   if (Array.isArray(info)) {
-    for (const row of info) {
+    for (const [ri, row] of info.entries()) {
+      if (ri === dupIdx) continue;
       const i = String(row).indexOf('|');
       if (i < 0) continue;
       const rawTh = row.slice(0, i).trim();
@@ -2797,7 +2936,8 @@ async function build() {
         .concat(site.categories.map(c => ({
           slug: c.slug, label: t.category[c.slug], n: inRegion.filter(p => p.meta.cat === c.slug).length
         })))
-        .map((x, i) => `<button class="rtab${i === 0 ? ' on' : ''}" type="button" data-cat="${x.slug}">${escapeHtml(x.label)}<span class="n">${x.n}</span></button>`)
+        .filter(x => x.slug === 'all' || x.n > 0)   // '여행지 0' 같은 빈 탭은 그리지 않습니다 (Dec 2026)
+          .map((x, i) => `<button class="rtab${i === 0 ? ' on' : ''}" type="button" data-cat="${x.slug}">${escapeHtml(x.label)}<span class="n">${x.n}</span></button>`)
         .join('\n        ');
 
       /* 동네 줄 — 글이 있는 동네가 2곳 이상일 때만. 필터가 아니라 각 동네
@@ -2845,6 +2985,9 @@ async function build() {
       if (inRegion.length) urls.push({ loc: d + `region/${r.slug}.html`, pri: '0.9', freq: 'weekly' });
     }
 
+    const postsBySlugAll = {};
+    posts.forEach(p => { postsBySlugAll[p.slug] = p; });
+
     /* ---- 동네 페이지 (/en/seoul/myeongdong 등) ----
        지역 안의 동네마다. 글이 AREA_PAGE_MIN 개 이상이면 색인, 그 미만은 noindex.
        region.html 을 재사용합니다 — 색 헤더 + 카테고리 탭이 그대로 붙습니다. */
@@ -2866,23 +3009,32 @@ async function build() {
         const indexed = inArea.length >= AREA_PAGE_MIN;
         const areaUrl = `${SITE_URL}/${cleanUrl(out)}`;
 
-        // 이 동네를 다룬 모음글(가이드)이 있으면 상단에 짧게 링크합니다
+        /* 이 동네를 다룬 모음글(가이드)이 있으면 그 글을 동네 페이지 안에 그대로 넣습니다.
+           Dec 2026 (애드센스 점검 2단계): 예전에는 /guides/ 에 따로 페이지가 있었는데, 동네 페이지와
+           같은 가게를 다시 나열하는 비슷한 페이지가 둘씩 생겨서 하나로 합쳤습니다.
+           옛 /guides/ 주소는 static/_redirects 에서 이 동네 페이지로 301 합니다. */
         const areaGuide = (byLocale[code].guides || []).find(g => g.meta.region === r.slug && g.meta.area === a.slug);
-        const guideBanner = areaGuide
-          ? `  <a class="guide-banner" href="${base}${d}guides/${areaGuide.slug}">${escapeHtml(t.guideBannerLabel)} →</a>`
+        const guideBanner = '';
+        const guideIntro = areaGuide
+          ? `  <div class="wrap page-intro area-guide" style="--r:var(--region-${r.slug})">\n` +
+            `    <h2 class="area-guide-title">${escapeHtml(areaGuide.meta.title)}</h2>\n` +
+            markdown(areaGuide.body) + '\n' +
+            guideListHTML(guidePicks(areaGuide), postsBySlugAll, base, code, t) +
+            `\n  </div>\n`
           : '';
 
         const tabs = [{ slug: 'all', label: t.all, n: inArea.length }]
           .concat(site.categories.map(c => ({
             slug: c.slug, label: t.category[c.slug], n: inArea.filter(p => p.meta.cat === c.slug).length
           })))
+          .filter(x => x.slug === 'all' || x.n > 0)   // '여행지 0' 같은 빈 탭은 그리지 않습니다 (Dec 2026)
           .map((x, i) => `<button class="rtab${i === 0 ? ' on' : ''}" type="button" data-cat="${x.slug}">${escapeHtml(x.label)}<span class="n">${x.n}</span></button>`)
           .join('\n        ');
 
         writeFile(out, renderPage({
           out, code, current: 'home', noindex: !indexed,
           title: `${title} — ${siteName(code)}`,
-          description: firstSentence(areaIntroTxt) || desc,
+          description: (areaGuide && areaGuide.meta.excerpt) || firstSentence(areaIntroTxt) || desc,
           availability: availFor(`${r.slug}/${a.slug}.html`,
             c => byLocale[c].posts.some(p => p.meta.region === r.slug && p.meta.area === a.slug)),
           headExtra: `<script type="application/ld+json">${JSON.stringify({
@@ -2903,7 +3055,7 @@ async function build() {
             regionName: escapeHtml(aName),
             regionEn: escapeHtml(a.slug),
             ...regionHeroParts(inArea, r.slug, base, code, t, { name: aName, parent: rName, href: base + d + 'region/' + r.slug }),
-            intro: pageIntroHTML(areaIntroTxt, r.slug),
+            intro: guideIntro || pageIntroHTML(areaIntroTxt, r.slug),
             routeShelf: guideBanner,
             near: nearWidgetHTML(t, code, 'region-grid'),
             tabs: tabs,
@@ -3037,17 +3189,20 @@ async function build() {
       // 리드 문장 = 본문 첫 문단(작성자가 쓴 도입부). 본문에서는 빼서 중복을 없앱니다.
       // 도입부가 없으면(바로 ## 로 시작) 리드 없이 본문 전체를 그대로 씁니다.
       const bodyMd = String(p.body).replace(/^\s+/, '');
-      const cut = bodyMd.search(/\n\s*\n|\n#{1,6}\s/);
+      // 본문이 바로 소제목(##)으로 시작하면 도입부가 없는 글입니다 — '## 제목'을 리드로 쓰지 않습니다
+      // (Dec 2026, 제목 아래에 '##' 기호가 그대로 보이던 문제).
+      const cut = /^#{1,6}\s/.test(bodyMd) ? -1 : bodyMd.search(/\n\s*\n|\n#{1,6}\s/);
       const leadMd = cut > 0 ? bodyMd.slice(0, cut).trim() : '';
       const restMd = cut > 0 ? bodyMd.slice(cut).replace(/^\s+/, '') : bodyMd;
       const leadHTML = leadMd
         ? `    <p class="post-lead">${inline(escapeHtml(leadMd))}</p>`
-        : (m.excerpt ? `    <p class="post-lead">${escapeHtml(m.excerpt)}</p>` : '');
+        : (m.excerpt && !/^#{1,6}\s/.test(bodyMd) ? `    <p class="post-lead">${escapeHtml(m.excerpt)}</p>` : '');
 
       // "한눈에 보기" 카드(정보표 + 제철) 아래에 주문 문장·매운맛 카드를 나란히 둡니다.
       // 비면 카드를 만들지 않습니다 (제목만 있는 빈 상자 방지).
       const glanceParts = [
-        infoTableHTML(m.info, m.map, t, true, subwayCellHTML(m.subway, t, code)),
+        infoTableHTML(m.info, m.map, t, true, subwayCellHTML(m.subway, t, code), subwayCellHTML(m.subway, t, code, true)),
+        glanceNoteHTML(m, t),
         seasonHTML(m, t)
       ].filter(Boolean);
       const glanceCards = [orderHTML(m, t), spicyHTML(m, t)].filter(Boolean);
@@ -3068,6 +3223,8 @@ async function build() {
 
       writeFile(out, renderPage({
         out, code, current: m.cat, ogType: 'article',
+        // 보강하기 전까지 잠시 검색에서 빼 둘 글은 프론트매터에 noindex: true (Dec 2026, 애드센스 점검 4단계)
+        noindex: String(m.noindex) === 'true',
         title: titleWithSiteName(seoPostTitle(m, code), code), description: m.excerpt,
         ogImage: m.thumb || null,   // 글 사진이 있으면 그걸 미리보기로
         availability,
@@ -3091,7 +3248,7 @@ async function build() {
           mapBtn: mapBtnHTML,
           side: sideHTML,
           sideLabel: escapeHtml(t.nearby || ''),
-          content: markdown(restMd),
+          content: markdown(tidyPostBody(restMd, m, code)),
           adTop: adSlotHTML('post-top'), adBottom: adSlotHTML('post-bottom'),
           reactions: reactionsHTML(p.slug, t),
           related: rel.length ? `<section class="related">
@@ -3100,7 +3257,7 @@ async function build() {
   </section>` : ''
         })
       }));
-      urls.push({ loc: out, pri: '0.8', lastmod: m.updated || m.date, alt: availability });
+      if (String(m.noindex) !== 'true') urls.push({ loc: out, pri: '0.8', lastmod: m.updated || m.date, alt: availability });
     }
 
     /* ---- 소개 / 문의 / 개인정보처리방침 / 여행 팁 ---- */
@@ -3215,7 +3372,11 @@ ${tocList}
           crumbs: '',
           title: escapeHtml(pg.meta.title || pg.slug),
           updated: pg.meta.updated ? escapeHtml(pg.meta.updated) : '',
-          content: markdown(bodyMd)
+          // Cloudflare 의 이메일 보호 기능이 주소를 '[email protected]'로 가려 자바스크립트 없이 읽으면
+          // 연락처가 안 보였습니다. 문의·개인정보 페이지는 email_off 로 감싸 주소를 글자 그대로 둡니다 (Dec 2026).
+          content: (pg.slug === 'contact' || pg.slug === 'privacy')
+            ? '<!--email_off-->' + markdown(bodyMd) + '<!--/email_off-->'
+            : markdown(bodyMd)
         })
       }));
       urls.push({ loc: out, pri: '0.3' });
@@ -3228,7 +3389,10 @@ ${tocList}
     posts.forEach(p => { postsBySlug[p.slug] = p; });
     const hasGuide = (slug, c) => (byLocale[c].guides || []).some(x => x.slug === slug);
 
-    for (const g of (byLocale[code].guides || [])) {
+    /* Dec 2026: 모음글은 동네 페이지 안으로 옮겼습니다(위 '동네 페이지' 참고). 따로 만들지 않습니다.
+       되살리려면 GUIDE_PAGES 를 true 로 바꾸고 static/_redirects 의 /guides/ 줄을 지우세요. */
+    const GUIDE_PAGES = false;
+    for (const g of (GUIDE_PAGES ? (byLocale[code].guides || []) : [])) {
       const picks = (g.meta.picks || []).map(row => {
         const s = String(row);
         const i = s.indexOf('|');

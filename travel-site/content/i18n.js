@@ -82,7 +82,8 @@ module.exports = {
       'korean-sashimi': '회/횟집 맛집 — 직접 가본 곳만',
       'gomtang-seolleongtang': '곰탕/설렁탕 맛집 — 직접 가본 곳만',
       'korean-set-meals': '백반/정식/쌈밥 맛집 — 직접 가본 곳만',
-      'japanese-in-korea': '서울 돈코츠 라멘 맛집 — 직접 가본 곳만'
+      'japanese-in-korea': '돈코츠 라멘·일식 맛집 — 서울·제주, 직접 가본 곳만',
+      'bars-makgeolli':    '전골·노포·막걸리 한식 맛집 — 직접 가본 곳만'
     },
     genreIntros: {
       'bibimbap': '비빔밥으로 이름난 두 곳입니다. 강남 센터필드의 한국집은 1952년부터 이어온 전주비빔밥을, 명동의 목멱산방 본점은 나물 위주의 담백한 비빔밥을 냅니다.\n**고르는 법** — 한국집은 나물과 비법 고추장이 어우러지는 전주 스타일이고, 고추장 자체는 별로 맵지 않습니다. 목멱산방은 자극적이지 않고 담백해서 한국 비빔밥을 처음 제대로 먹어 보려는 분께 맞습니다.\n**알아 두면 좋은 점** — 목멱산방 본점은 남산 안이 아니라 남산 아래 퇴계로 쪽 길가에 있습니다.',
@@ -206,6 +207,7 @@ module.exports = {
     subwayLabel: '가까운 역',
     subwayWalk:  n => `도보 ${n}분`,
     infoLabel:  '한눈에 보기',
+    glanceNote: '표의 가격과 영업시간은 글을 쓸 때 기준이며 바뀔 수 있습니다. 방문 전에 한 번 더 확인하세요.',
     storyLabel: '방문기',
 
     published:  '발행',
@@ -343,7 +345,7 @@ module.exports = {
       'korean-sashimi': 'Sashimi and Raw Fish Restaurants in Korea',
       'gomtang-seolleongtang': 'Gomtang and Seolleongtang in Korea',
       'korean-set-meals': 'Korean Set Meals: Baekban, Jeongsik and Ssambap',
-      'japanese-in-korea': 'Tonkotsu Ramen in Seoul, Tried in Person',
+      'japanese-in-korea': 'Tonkotsu Ramen & Japanese Food in Korea, Tried in Person',
       'bars-makgeolli':    'Korean Hot Pot, Market Food & Makgeolli',
       'western':           'Western Restaurants in Korea',
       'chinese-korean':    'Korean-Chinese Food in Korea'
@@ -470,6 +472,7 @@ module.exports = {
     subwayLabel: 'Nearest station',
     subwayWalk:  n => `${n}-min walk`,
     infoLabel:  'At a glance',
+    glanceNote: 'Prices and hours in this table were correct when this post was written and may change. Please check again before you go.',
     storyLabel: 'The visit',
 
     published:  'Published',
@@ -607,7 +610,7 @@ module.exports = {
       'korean-sashimi': '韓国の刺身/活魚の店、実際に行った店',
       'gomtang-seolleongtang': 'コムタン/ソルロンタンの店、実際に食べた店',
       'korean-set-meals': '韓国の定食（ペクパン/サムパプ）、実際に行った店',
-      'japanese-in-korea': 'ソウルの豚骨ラーメン店 — 実際に行った店だけ',
+      'japanese-in-korea': '韓国の豚骨ラーメン・和食 — 実際に行った店だけ',
       'bars-makgeolli':    '韓国の鍋料理/市場グルメ/マッコリ',
       'chinese-korean':    '韓国式中華のおすすめ',
       'korean-bbq':        '韓国式BBQ(焼肉)のおすすめ',
@@ -737,6 +740,7 @@ module.exports = {
     subwayLabel: '最寄り駅',
     subwayWalk:  n => `徒歩${n}分`,
     infoLabel:  'ひと目で',
+    glanceNote: '表の価格と営業時間は記事を書いた時点のもので、変わることがあります。お出かけ前にもう一度ご確認ください。',
     storyLabel: '訪問記',
 
     published:  '公開',
@@ -874,7 +878,7 @@ module.exports = {
       'korean-sashimi': '韓國生魚片與生魚蓋飯餐廳，親自去過的店',
       'gomtang-seolleongtang': '牛骨湯（곰탕/설렁탕）名店，親自吃過的店',
       'korean-set-meals': '韓式定食（백반/정식/쌈밥），親自去過的店',
-      'japanese-in-korea': '首爾豚骨拉麵店 — 只收實際去過的店',
+      'japanese-in-korea': '韓國的豚骨拉麵與日式料理 — 只收實際去過的店',
       'bars-makgeolli':    '韓式火鍋、市場小吃與馬格利',
       'chinese-korean':    '韓式中餐推薦',
       'korean-bbq':        '韓國烤肉推薦',
@@ -1004,6 +1008,7 @@ module.exports = {
     subwayLabel: '最近車站',
     subwayWalk:  n => `步行${n}分鐘`,
     infoLabel:  '重點資訊',
+    glanceNote: '表中價格與營業時間為撰文當時的資訊，可能會變動，出發前請再確認一次。',
     storyLabel: '走訪記',
 
     published:  '發布',

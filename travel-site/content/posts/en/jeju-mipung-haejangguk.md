@@ -39,6 +39,15 @@ Honestly, I'm not sure. It's a fiery, aggressive broth, and if you can't take he
 
 Still, a **Jeju-style hangover soup is worth trying once**. It's a different animal from the haejang-guk you get in Seoul, and it's a meal that makes it feel like you've actually arrived on Jeju.
 
+## 📜 About haejang-guk, and Dongmun Market
+
+- **Haejang-guk** is any soup eaten to settle the stomach after drinking, and it's also called **sulguk** ("drinking soup"). Its forerunner is thought to be *seongjutang*, a "sobering-up soup" that appears in the *Nogeoldae*, a Chinese-language textbook from the late Goryeo period, and the late-Joseon painter Shin Yun-bok's tavern scene *Jumakdo* shows soup being served at a roadside inn.
+- It varies a lot by region. The Seoul style is an ox-bone broth with soybean paste, bean sprouts, radish, cabbage and coagulated ox blood, while Jeonju is known for its bean-sprout rice soup, *kongnamul-gukbap*. That's why "hangover soup" tastes different from town to town.
+- If you start the day early with a bowl here, **Dongmun Traditional Market** in central Jeju City is an easy add. Opened in 1945, it's Jeju's largest and oldest market, full of local foods like *omegi-tteok* (millet rice cake), *bing-tteok* (buckwheat crêpe roll), Hallabong tangerines and black-pork snacks.
+- The market opens every day, roughly 7 AM to 9 PM (varies by stall), and the **Dongmun Night Market** runs 6 PM to midnight from November to April and 7 PM to midnight from May to October, closing early if stalls sell out (per Visit Jeju, checked Dec 2026).
+
+Sources: [Encyclopedia of Korean Culture – Haejangguk](https://encykorea.aks.ac.kr/Article/E0062730), [Wikipedia: Haejang-guk](https://en.wikipedia.org/wiki/Haejang-guk), [Visit Jeju – Dongmun Traditional Market](https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500745) (checked December 2026)
+
 ## ⏰ Several branches, so check for the main one
 
 It's open from 5 AM to 3 PM (as of Aug 2026). Mipung has several branches, so check that you're heading to the main one.

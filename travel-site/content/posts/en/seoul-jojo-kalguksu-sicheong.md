@@ -1,5 +1,6 @@
 ---
 title: Jojo Kalguksu City Hall — Dongjuk Clam Kalguksu
+seoTitle: Jojo Kalguksu City Hall, Seoul — Dongjuk Clam Kalguksu
 cat: food
 region: seoul
 area: namdaemun

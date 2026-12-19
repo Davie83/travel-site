@@ -62,6 +62,16 @@ The shop opened only a few months ago, so there isn't a real track record yet. T
 
 Prices start at **₩5,000**, rising with the bean and the cup you choose.
 
+## Around Donuimun: before or after your coffee
+
+- **Donuimun is a gate that no longer exists.** It was the west gate of Seoul's old city wall — hence its other name, Seodaemun ("West Gate") — first built in 1396. It was torn down in 1915, under Japanese rule, on the grounds of road widening, and has not been rebuilt.
+- **Donuimun Museum Village** — a city-regeneration project by the Seoul Metropolitan Government that kept the alleys and buildings of the old Saemunan neighbourhood. Exhibition rooms and craft workshops (leather, pottery, hanji paper and more) line the lanes.
+- **Donuimun History Museum** — an annex of the Seoul Museum of History inside the village, covering the area from the Joseon era to recent decades. You can walk over excavated remains of the Gyeonghuigung Palace wall on a viewing deck. Tue–Sun 9 AM–6 PM, closed Mondays and 1 January, free (per the Seoul Museum of History, checked Dec 2026).
+- **Gyeonghuigung Palace** — built under King Gwanghaegun and used as a secondary palace by a long line of Joseon kings. It sits right next to the Seoul Museum of History. Free entry, Tue–Sun 9 AM–6 PM (last entry 5:30 PM), closed on Mondays that aren't public holidays and on 1 January; about a 6-minute walk from Seodaemun Station Exit 4 (per the Seoul city media hub, checked Dec 2026).
+- **Avoid Mondays** if you want to pair the coffee with this walk — both the history museum and the palace are closed then.
+
+Sources: [Encyclopedia of Korean Culture – Donuimun](https://encykorea.aks.ac.kr/Article/E0016076), [Seoul Media Hub – Donuimun Museum Village](https://mediahub.seoul.go.kr/archives/2003915), [Seoul Museum of History – Donuimun History Museum](https://museum.seoul.go.kr/eng/about/annex/donuimunMuseum.jsp), [Seoul Media Hub – Gyeonghuigung](https://mediahub.seoul.go.kr/archives/2016296) (checked December 2026)
+
 ## Practical notes
 
 - **Payment** — card is standard everywhere in Seoul, including small cafes

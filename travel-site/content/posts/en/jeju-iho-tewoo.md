@@ -40,6 +40,17 @@ If canola is the point, go from **late March to April**. Bloom timing shifts a l
 
 The airport is 10–15 minutes away by car, so it's good for filling time around a flight, and it slots naturally into a rental-car itinerary. There are cafés around the beach, so you can see the canola and then get a coffee.
 
+## 🛶 The name, and a lap of the beach
+
+- **A *teu* (테우) is a traditional Jeju fishing raft.** The beach takes its name from the neighbouring village of Iho and from this raft, and the annual Iho Tewoo Festival has included events where visitors could try riding one.
+- The two horse lighthouses stand on the **breakwaters of Iho port**. According to Visit Jeju, the red one is on the inner breakwater and the white one on the outer, and both are modelled on the Jeju pony.
+- The beach has **"Iho Mosalwon," a restored *wondam*** — a traditional Jeju stone fish trap that uses the rise and fall of the tide to hold fish. It only shows at low tide, so time your visit with the water out if you want to see it.
+- Behind the sand there's **a pine grove with a campsite**, plus changing rooms, showers and a viewpoint rest area. The official swimming season and hours are set each year by a Jeju Province notice.
+- Dogs are allowed, on a lead no longer than 2 m and with waste bags, but they can't go into the designated swimming area during the swimming season (per Visit Jeju, checked Dec 2026).
+- If you like walking, **Jeju Olle Trail Route 17** passes along this beach and continues past Dodubong and Yongduam Rock into Jeju City's old town. The full route is 17.9 km (6–7 hours), so walking just one stretch works fine.
+
+Sources: [Visit Jeju – Iho Tewoo Beach](https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000007344), [Visit Jeju – Iho Tewoo red horse lighthouse](https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000019997), [Visit Jeju – Jeju Olle Route 17](https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000019521), [Wikipedia: Iho Tewoo Beach](https://en.wikipedia.org/wiki/Iho_Tewoo_Beach) (checked December 2026)
+
 ## 🌐 For foreign visitors
 
 - **No admission.** It's a public beach, open all hours

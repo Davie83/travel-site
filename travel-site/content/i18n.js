@@ -206,6 +206,7 @@ module.exports = {
     subwayLabel: '가까운 역',
     subwayWalk:  n => `도보 ${n}분`,
     infoLabel:  '한눈에 보기',
+    glanceNote: '표의 가격과 영업시간은 글을 쓸 때 기준이며 바뀔 수 있습니다. 방문 전에 한 번 더 확인하세요.',
     storyLabel: '방문기',
 
     published:  '발행',
@@ -470,6 +471,7 @@ module.exports = {
     subwayLabel: 'Nearest station',
     subwayWalk:  n => `${n}-min walk`,
     infoLabel:  'At a glance',
+    glanceNote: 'Prices and hours in this table were correct when this post was written and may change. Please check again before you go.',
     storyLabel: 'The visit',
 
     published:  'Published',
@@ -737,6 +739,7 @@ module.exports = {
     subwayLabel: '最寄り駅',
     subwayWalk:  n => `徒歩${n}分`,
     infoLabel:  'ひと目で',
+    glanceNote: '表の価格と営業時間は記事を書いた時点のもので、変わることがあります。お出かけ前にもう一度ご確認ください。',
     storyLabel: '訪問記',
 
     published:  '公開',
@@ -1004,6 +1007,7 @@ module.exports = {
     subwayLabel: '最近車站',
     subwayWalk:  n => `步行${n}分鐘`,
     infoLabel:  '重點資訊',
+    glanceNote: '表中價格與營業時間為撰文當時的資訊，可能會變動，出發前請再確認一次。',
     storyLabel: '走訪記',
 
     published:  '發布',

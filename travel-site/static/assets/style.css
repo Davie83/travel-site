@@ -896,6 +896,7 @@ a.more{color:var(--ink);font-weight:600;}
 .glance .info-table th,.glance .info-table td{display:block;padding:0;border:0;text-align:left;line-height:1.6;}
 .glance .info-table th{font-size:13px;font-weight:500;color:var(--ink-mute);padding-top:2px;}
 .glance .info-table td{font-size:15px;color:var(--ink);overflow-wrap:anywhere;}
+.glance .glance-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-mute);}
 .glance .info-table td a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 @media (max-width:560px){
   .glance .info-table tr{grid-template-columns:1fr;gap:2px;}

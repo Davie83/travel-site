@@ -764,6 +764,10 @@ ${names}
     기준은 "나오는 그대로" 입니다 — 따로 나오는 다대기·청양고추는 세지 않습니다. */
 function spicyHTML(m, t) {
   if (m.cat !== 'food') return '';
+  // 카페·디저트·빵집 글에는 매운맛 칸을 그리지 않습니다 (2026-12, 애드센스 점검 1단계).
+  // spicy 값은 그대로 두므로 '안 매운 집' 필터(mild)는 예전처럼 동작합니다.
+  const g = genreOf(m);
+  if (g && g.slug === 'cafe-dessert') return '';
   const n = Number(m.spicy);
   if (!Number.isInteger(n) || n < 0 || n > 5) return '';
   const name = (t.spicyNames || [])[n] || '';
@@ -775,6 +779,117 @@ function spicyHTML(m, t) {
     `<span class="spicy-peppers" aria-hidden="true">${peppers}</span>` +
     `<span class="spicy-name">${escapeHtml(name)}</span></p>`;
 }
+/* ==========================================================================
+   글 틀 정리 (2026-12, 애드센스 점검 1단계)
+   .md 원본은 그대로 두고, 화면에 그릴 때만 반복되는 틀을 걷어냅니다.
+   ① 사진이 없는 '사진으로 보면' 섹션은 그리지 않습니다.
+   ② '가기 전에' 목록의 영업시간·가격·휴무 줄은 '한눈에 보기' 표와 겹치므로 뺍니다.
+      그 줄에 시간·가격이 아닌 문장(대기, 추천 등)이 있으면 그 문장만 남깁니다.
+   ③ 맺음말 상자의 "가격·영업시간은 ○○ 기준" 안내 문장을 빼고,
+      같은 안내는 '한눈에 보기' 표 아래 한 줄로 한 번만 보여줍니다.
+   ②③은 표에 영업시간 줄이 있는 글에만 적용합니다 (정보가 사라지지 않게).
+   ========================================================================== */
+const TIDY = {
+  photoHead: /^##\s+(?:\S+\s+)?(?:사진으로 보면|What it looks like|写真で見ると|看照片)/,
+  beforeHead: {
+    ko: /^##\s+(?:\S+\s+)?(?:가기 전|방문 전)/,
+    en: /^##\s+(?:\S+\s+)?(?:Before you go|Practical notes|Good to know|Worth knowing)/i
+  },
+  hoursLabel: {
+    ko: /^(?:영업\s?시간|가격|휴무일?|쉬는 날)(?:\s*(?:[·・,/]|과|와)\s*(?:영업\s?시간|가격|휴무일?|쉬는 날|시간))*$/,
+    en: /^(?:(?:opening )?hours|prices?|clos(?:ed|ing)(?: days?)?)(?:\s*(?:[·&,/]|and)\s*(?:(?:opening )?hours|prices?|clos(?:ed|ing)(?: days?)?))*$/i
+  },
+  // 시간·가격·휴무·"다시 확인하세요" 문장 (이런 문장만 빼고 나머지는 남깁니다)
+  hoursSentence: {
+    ko: /\d{1,2}\s*[:시]|\d[\d,]*\s*원|만\s?원|휴무|쉬는|쉰다|브레이크|라스트\s?오더|연중무휴|24시간|영업|확인/,
+    en: /\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2}|₩|\bwon\b|KRW|closed|closing|break ?time|last order|open (?:daily|every|24)|24 hours|\bhours\b|check|confirm|verify/i
+  },
+  closingNote: {
+    ko: /(?:가격|영업\s?시간).*(?:기준|확인|바뀌|변동)/,
+    en: /(?:prices?|hours).*(?:as of|check|change)/i
+  },
+  infoHours: /영업|시간|hours|open/i
+};
+
+function splitSentences(s) {
+  return String(s).split(/(?<=[.!?。])\s+/).map(x => x.trim()).filter(Boolean);
+}
+
+/** 본문 마크다운(리드 문단을 뺀 나머지)을 화면용으로 정리합니다. 원본 파일은 바꾸지 않습니다. */
+function tidyPostBody(md, m, code) {
+  const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+  const hasHoursRow = Array.isArray(m.info) &&
+    m.info.some(r => TIDY.infoHours.test(String(r).split('|')[0] || ''));
+  const L = code === 'ko' || code === 'en' ? code : null;
+  const infoText = Array.isArray(m.info) ? m.info.join(' ') : '';
+
+  // 1) ## 단위로 섹션을 나눕니다 (첫 덩어리는 제목 없는 앞부분)
+  const secs = [];
+  let cur = [];
+  for (const line of lines) {
+    if (/^##\s/.test(line) && cur.length) { secs.push(cur); cur = []; }
+    cur.push(line);
+  }
+  if (cur.length) secs.push(cur);
+
+  const kept = [];
+  for (const sec of secs) {
+    const head = sec[0] || '';
+    // ① 사진 없는 '사진으로 보면' 섹션 숨기기
+    if (TIDY.photoHead.test(head) && !sec.some(l => /!\[/.test(l))) continue;
+
+    // ② '가기 전에' 목록의 영업시간·가격·휴무 줄
+    if (L && hasHoursRow && TIDY.beforeHead[L].test(head)) {
+      const out = [];
+      for (const line of sec) {
+        const b = line.match(/^(\s*[-*]\s+)\*\*([^*]+)\*\*\s*(?:[—–:-]\s*)?(.*)$/);
+        // 표에 없는 숫자(예: 이날 낸 합계)가 들어 있으면 그 줄은 손대지 않습니다.
+        const nums = b ? (b[3].match(/\d{1,2}:\d{2}|\d{1,3}(?:,\d{3})+/g) || []) : [];
+        const uniqueNum = nums.some(n => !infoText.includes(n));
+        if (b && !uniqueNum && TIDY.hoursLabel[L].test(b[2].trim().replace(/[:：]$/, ''))) {
+          // "(2026.10 기준)"이 붙은 문장은 표의 시간·가격에 기대는 말이라 같이 뺍니다.
+          const rest = splitSentences(b[3]).filter(x =>
+            !TIDY.hoursSentence[L].test(x) && !/기준\)|\(as of /i.test(x));
+          if (rest.length) out.push(b[1] + rest.join(' '));
+          continue;
+        }
+        out.push(line);
+      }
+      // 목록이 다 빠져 제목만 남으면 섹션째 뺍니다
+      if (!out.slice(1).some(l => l.trim())) continue;
+      kept.push(out);
+      continue;
+    }
+    kept.push(sec);
+  }
+
+  let text = kept.map(s => s.join('\n')).join('\n');
+
+  // ③ 맨 마지막 인용 상자(맺음말)의 "가격·영업시간은 ○○ 기준" 문장
+  if (L && hasHoursRow) {
+    const ls = text.split('\n');
+    let end = ls.length - 1;
+    while (end >= 0 && !ls[end].trim()) end--;
+    if (end >= 0 && /^\s*>/.test(ls[end])) {
+      let start = end;
+      while (start > 0 && /^\s*>/.test(ls[start - 1])) start--;
+      const quote = ls.slice(start, end + 1).map(l => l.replace(/^\s*>\s?/, '')).join(' ');
+      const keep = splitSentences(quote).filter(x => !TIDY.closingNote[L].test(x));
+      const repl = keep.length ? ['> ' + keep.join(' ')] : [];
+      ls.splice(start, end - start + 1, ...repl);
+      text = ls.join('\n');
+    }
+  }
+  return text;
+}
+
+/** '한눈에 보기' 표 아래 안내 한 줄 — 영업시간 줄이 있는 글에만. */
+function glanceNoteHTML(m, t) {
+  if (!t.glanceNote || !Array.isArray(m.info)) return '';
+  if (!m.info.some(r => TIDY.infoHours.test(String(r).split('|')[0] || ''))) return '';
+  return `          <p class="glance-note">${escapeHtml(t.glanceNote)}</p>`;
+}
+
 /** 주문 카드 — 가게에서 직원에게 그대로 보여주는 한 문장.
     읽는 언어가 무엇이든 한글이 주인공입니다. 로마자는 발음 보조입니다.
     (영어 글의 메뉴 표기가 로마자뿐이라 정작 주문을 못 하는 문제를 메웁니다) */
@@ -3048,6 +3163,7 @@ async function build() {
       // 비면 카드를 만들지 않습니다 (제목만 있는 빈 상자 방지).
       const glanceParts = [
         infoTableHTML(m.info, m.map, t, true, subwayCellHTML(m.subway, t, code)),
+        glanceNoteHTML(m, t),
         seasonHTML(m, t)
       ].filter(Boolean);
       const glanceCards = [orderHTML(m, t), spicyHTML(m, t)].filter(Boolean);
@@ -3091,7 +3207,7 @@ async function build() {
           mapBtn: mapBtnHTML,
           side: sideHTML,
           sideLabel: escapeHtml(t.nearby || ''),
-          content: markdown(restMd),
+          content: markdown(tidyPostBody(restMd, m, code)),
           adTop: adSlotHTML('post-top'), adBottom: adSlotHTML('post-bottom'),
           reactions: reactionsHTML(p.slug, t),
           related: rel.length ? `<section class="related">

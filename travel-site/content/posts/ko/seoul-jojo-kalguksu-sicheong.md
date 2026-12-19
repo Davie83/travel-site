@@ -1,5 +1,6 @@
 ---
 title: 조조칼국수 시청점 — 바지락도 들깨도 아닌 동죽 칼국수, 시원칼칼한 국물
+seoTitle: 조조칼국수 시청점 시청역 맛집 — 바지락도 들깨도 아닌 동죽 칼국수, 시원칼칼한 국물
 cat: food
 region: seoul
 area: namdaemun

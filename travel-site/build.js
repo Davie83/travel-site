@@ -1983,6 +1983,9 @@ const SEO_INTENT_WORD = { ko: '맛집', ja: 'グルメ', zh: '美食' };
  *  적용됩니다. <title> 에만 쓰고 카드·본문 제목은 그대로입니다. 영어는 서울·부산·제주만 지역명을 더
  *  붙이고(나머지는 동네만), 한·중·일은 동네만 붙입니다. */
 function seoPostTitle(m, code) {
+  // 자동 조합이 어색한 글은 프론트매터 seoTitle: 로 <title> 을 직접 정합니다 (Dec 2026).
+  // 예: 가게 이름이 '강남'인데 동네는 영등포라 "강남 영등포 맛집"이 되던 글.
+  if (m.seoTitle) return String(m.seoTitle);
   const title = String(m.title || '');
   if (m.cat !== 'food') return title;
   const { name, sub } = titleParts(title);
@@ -2374,7 +2377,7 @@ function cardHTML(post, base, code, t) {
 /** "가까운 역" 셀 — 노선 번호를 공식 색 동그라미로, 이름 노선(신분당 등)은 알약으로.
     raw: "2,6 합정 5" → ②⑥ 합정역 · 도보 5분.  값이 비었거나 형식이 아니면 '' 입니다.
     다국어(en/ja/zh) 페이지에선 역명을 "현지어 (한글역명)" 으로 보여줍니다 (구글맵 검색용 + 택시용). */
-function subwayCellHTML(raw, t, code) {
+function subwayCellHTML(raw, t, code, noWalk) {
   const s = String(raw || '').trim();
   if (!s) return '';
   const seg = s.split(/\s+/);
@@ -2401,13 +2404,19 @@ function subwayCellHTML(raw, t, code) {
   } else {
     stnHTML = escapeHtml(krStn);
   }
-  const walkTxt = walk && /^\d+$/.test(walk)
+  const walkTxt = !noWalk && walk && /^\d+$/.test(walk)
     ? `<span class="subway-walk">${escapeHtml(t.subwayWalk(walk))}</span>` : '';
   return `<span class="subway">${badges}<span class="subway-station">${stnHTML}</span>${walkTxt}</span>`;
 }
 
-function infoTableHTML(info, mapUrl, t, bare, subwayCell) {
+function infoTableHTML(info, mapUrl, t, bare, subwayCell, subwayCellNoWalk) {
   const rows = [];
+  /* Dec 2026 (애드센스 점검 3단계): info 에 '가까운 역' 줄이 따로 있으면 표에 가까운 역이 두 번
+     나오고 도보 시간이 서로 달라 보였습니다. 한 줄로 합칩니다 — 노선 배지 + 글쓴이가 적은 설명
+     (출구·다른 역 등)을 쓰고, 자동 도보 시간은 뺍니다(설명 쪽 숫자가 직접 적은 값이라서). */
+  const subLabel = String(t.subwayLabel || '').trim().toLowerCase();
+  const dupIdx = (subwayCell && Array.isArray(info))
+    ? info.findIndex(r => String(r).split('|')[0].trim().toLowerCase() === subLabel) : -1;
 
   // "(확인 필요)" 표시를 눈에 띄는 칩으로 바꿉니다.
   // 확실하지 않은 값은 아는 것처럼 적지 않는다는 원칙을 화면에서도 보이게 합니다.
@@ -2418,12 +2427,17 @@ function infoTableHTML(info, mapUrl, t, bare, subwayCell) {
   };
 
   // 가까운 역 — 방문 동선의 첫 정보라 맨 위에 둡니다.
-  if (subwayCell) rows.push(`<tr><th>${escapeHtml(t.subwayLabel)}</th><td>${subwayCell}</td></tr>`);
+  if (subwayCell && dupIdx >= 0) {
+    const r0 = String(info[dupIdx]);
+    const note = inline(escapeHtml(r0.slice(r0.indexOf('|') + 1).trim()));
+    rows.push(`<tr><th>${escapeHtml(t.subwayLabel)}</th><td>${subwayCellNoWalk || subwayCell}<span class="subway-note">${note}</span></td></tr>`);
+  } else if (subwayCell) rows.push(`<tr><th>${escapeHtml(t.subwayLabel)}</th><td>${subwayCell}</td></tr>`);
 
   // bare(헤더 카드) 모드에선 매운맛 위젯이 따로 붙으므로 info 의 '매운맛' 줄은 건너뜁니다 (중복 방지).
   const spiceLabel = String(t.spicyLabel || '').trim().toLowerCase();
   if (Array.isArray(info)) {
-    for (const row of info) {
+    for (const [ri, row] of info.entries()) {
+      if (ri === dupIdx) continue;
       const i = String(row).indexOf('|');
       if (i < 0) continue;
       const rawTh = row.slice(0, i).trim();
@@ -3175,17 +3189,19 @@ async function build() {
       // 리드 문장 = 본문 첫 문단(작성자가 쓴 도입부). 본문에서는 빼서 중복을 없앱니다.
       // 도입부가 없으면(바로 ## 로 시작) 리드 없이 본문 전체를 그대로 씁니다.
       const bodyMd = String(p.body).replace(/^\s+/, '');
-      const cut = bodyMd.search(/\n\s*\n|\n#{1,6}\s/);
+      // 본문이 바로 소제목(##)으로 시작하면 도입부가 없는 글입니다 — '## 제목'을 리드로 쓰지 않습니다
+      // (Dec 2026, 제목 아래에 '##' 기호가 그대로 보이던 문제).
+      const cut = /^#{1,6}\s/.test(bodyMd) ? -1 : bodyMd.search(/\n\s*\n|\n#{1,6}\s/);
       const leadMd = cut > 0 ? bodyMd.slice(0, cut).trim() : '';
       const restMd = cut > 0 ? bodyMd.slice(cut).replace(/^\s+/, '') : bodyMd;
       const leadHTML = leadMd
         ? `    <p class="post-lead">${inline(escapeHtml(leadMd))}</p>`
-        : (m.excerpt ? `    <p class="post-lead">${escapeHtml(m.excerpt)}</p>` : '');
+        : (m.excerpt && !/^#{1,6}\s/.test(bodyMd) ? `    <p class="post-lead">${escapeHtml(m.excerpt)}</p>` : '');
 
       // "한눈에 보기" 카드(정보표 + 제철) 아래에 주문 문장·매운맛 카드를 나란히 둡니다.
       // 비면 카드를 만들지 않습니다 (제목만 있는 빈 상자 방지).
       const glanceParts = [
-        infoTableHTML(m.info, m.map, t, true, subwayCellHTML(m.subway, t, code)),
+        infoTableHTML(m.info, m.map, t, true, subwayCellHTML(m.subway, t, code), subwayCellHTML(m.subway, t, code, true)),
         glanceNoteHTML(m, t),
         seasonHTML(m, t)
       ].filter(Boolean);
@@ -3354,7 +3370,11 @@ ${tocList}
           crumbs: '',
           title: escapeHtml(pg.meta.title || pg.slug),
           updated: pg.meta.updated ? escapeHtml(pg.meta.updated) : '',
-          content: markdown(bodyMd)
+          // Cloudflare 의 이메일 보호 기능이 주소를 '[email protected]'로 가려 자바스크립트 없이 읽으면
+          // 연락처가 안 보였습니다. 문의·개인정보 페이지는 email_off 로 감싸 주소를 글자 그대로 둡니다 (Dec 2026).
+          content: (pg.slug === 'contact' || pg.slug === 'privacy')
+            ? '<!--email_off-->' + markdown(bodyMd) + '<!--/email_off-->'
+            : markdown(bodyMd)
         })
       }));
       urls.push({ loc: out, pri: '0.3' });

@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: What this site stores, how emoji reactions work, and how advertising cookies are handled.
-updated: Effective 17 August 2026
+updated: Effective 17 August 2026 · Revised 19 December 2026
 ---
 
 **{{siteName}}** ("the site") takes your privacy seriously. This page explains what is collected and why.
@@ -53,7 +53,7 @@ You can block or delete cookies and site data in your browser settings. Reading 
 
 ## 5. Advertising — Google AdSense
 
-The site displays advertising through **Google AdSense**.
+The site may display advertising through **Google AdSense**. No ads are shown at the moment while the site awaits approval, and the points below apply once ads appear.
 
 - Google and other third-party vendors use cookies to serve ads based on your prior visits to this and other websites.
 - You can opt out of personalised advertising at [Google Ads Settings](https://www.google.com/settings/ads).

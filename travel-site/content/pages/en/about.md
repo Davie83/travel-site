@@ -1,7 +1,7 @@
 ---
 title: About
 description: A personally run site of Korean food and places I visited myself. It explains how the guides are written, the information standards, the ad and affiliate disclosure, and how to ask for a correction.
-updated: Last updated 28 October 2026
+updated: Last updated 6 December 2026
 ---
 
 **{{siteName}}** is a small, independently run site. Every guide here comes from an actual visit — no aggregated listings, no reposted content. The Korean text is the original, and the same guides are also available in English, Japanese and Traditional Chinese.

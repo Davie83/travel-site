@@ -69,6 +69,15 @@ Cruises leave **Dojangpo harbour for Oedo and Haegeumgang** — those are the wh
 
 Boat and walk are different experiences. **With one full day, take the boat in the morning and walk in the afternoon.**
 
+## Good to know around Windy Hill
+
+- **Windy Hill** sits just north of Dojangpo village, down a side road off the route to Haegeumgang. Its original name was *Ttibatneul*, and it has been called "Windy Hill" since 2002. The windmill that now defines it went up in November 2009.
+- The rocky islet off Windy Hill is **Haegeumgang**. Its name compares its crowded rock formations to the sea cliffs of Mount Geumgang ("Haegeumgang" means "sea Geumgang"), and it's also called Galdo or Yakchoseom ("herb island"). It lies within Hallyeohaesang National Park and was designated a national Scenic Site in 1971.
+- The best of Haegeumgang is seen from the water. Boats pass **Sipja Cave (the "cross cave"), Lion Rock, Mireuk Rock and Candlestick Rock**, among others, and the area is known for sunrise and sunset views. Boat routes around here also link to Hakdong, Gujora, Oedo and Maemuldo.
+- **Oedo-Botania** is split into Seodo, laid out as gardens, and Dongdo, left in its natural state. It's known for the Venus Garden and as a filming location for the drama *Winter Sonata*. Opening hours are 8:30 AM–5 PM in winter and 8 AM–7 PM in summer (per the Korea Tourism Organization, checked Dec 2026), so check the seasonal closing time if you're planning the morning boat.
+
+Sources: [VisitKorea (Korean) – Windy Hill](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=90c5cf0c-ff79-4b64-a3b9-afa02a465e46), [Encyclopedia of Korean Culture – Geoje Haegeumgang](https://encykorea.aks.ac.kr/Article/E0001885), [VISITKOREA – Geojedo Haegeumgang Islets](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110618), [VISITKOREA – Oedo-Botania](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110753) (checked December 2026)
+
 ## Before you go
 
 - **A car makes this much easier.** Getting around the island on public transport alone eats a lot of the day

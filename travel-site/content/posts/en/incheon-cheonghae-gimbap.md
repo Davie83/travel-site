@@ -44,6 +44,15 @@ In a stainless-steel bowl, thin wheat noodles sit in a clear broth, topped with 
 - ✅ Good if you have business in Incheon and want a light meal nearby, want to fill up on something not spicy, or are curious about egg-wrapped gimbap
 - ⚠️ Less good if you're expecting a "local famous restaurant" and would go out of your way for it — it isn't quite that
 
+## Good to know: the shop, gimbap and bunsik
+
+- **Incheon's official tourism site** describes Cheonghae Gimbap as a local favourite that has held the same spot for more than 30 years and a go-to for late-night meals. It says the signature egg-wrapped gimbap uses **rice from Ganghwa Island**, rolled with yellow pickled radish, crab stick and spinach, then wrapped in a thin egg sheet, with fishcake soup on the side. The phone number listed is +82-32-429-7212 (per Incheon i-tour, checked Dec 2026).
+- **Gimbap** (김밥) combines *gim* (seaweed) and *bap* (cooked rice): rice and fillings rolled in seaweed and sliced into bite-size pieces. Unlike Japanese maki, which seasons the rice with vinegar, gimbap is usually flavoured with **sesame oil**. It's eaten with pickled radish or kimchi, and it's a classic picnic, lunchbox and takeaway food.
+- **Bunsik** (분식) literally means "food made from flour." It spread when the government promoted flour-based food during the rice shortages of the 1960s and 70s, and today's bunsik shops sell cheap, fast dishes such as gimbap, tteokbokki and ramyeon side by side.
+- **Janchi-guksu** takes its name from *janchi*, "feast": it's the noodle soup traditionally served to guests at weddings, birthdays and 60th-birthday celebrations, with the long noodles standing for a long life.
+
+Sources: [Incheon i-tour (Incheon official tourism site) – gimbap feature](https://eng-itour.incheon.go.kr/cmn/board/BBSMSTR_000000000080/5701bbsDetail.do), [Wikipedia: Gimbap](https://en.wikipedia.org/wiki/Gimbap), [Wikipedia: Bunsik](https://en.wikipedia.org/wiki/Bunsik), [Wikipedia: Janchi-guksu](https://en.wikipedia.org/wiki/Janchi-guksu) (checked December 2026)
+
 ## Before you go
 
 - **Getting there** — 414 Gyeongin-ro, Michuhol-gu, Incheon. Check it on the map before you go.

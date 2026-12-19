@@ -72,6 +72,15 @@ Add **a bottle of makgeolli** (cloudy unfiltered rice wine, lightly sweet and fi
 
 For a bigger group there is **eobok-jeongban**, a Pyongyang-style platter of sliced beef and vegetables in broth. Be warned that it sits in a different price bracket. It's not a casual add-on to a bowl of soup.
 
+## Good to know: mandu-guk, eobok-jeongban and finding the main branch
+
+- **Mandu-guk** is simply dumplings simmered in a seasoned broth. It's a winter dish, and in **the northern regions centred on Pyeongan Province** it was one of the foods families always made for Lunar New Year. At the royal court, half-moon dumplings cooked in broth were called *byeongsi*.
+- **Eobok-jeongban** grew up among Pyongyang's merchants. Sliced boiled beef is spread on a large brass platter, three or four people sit around it dipping the meat in vinegared soy sauce and spooning up the hot broth, and buckwheat noodles go in at the end. Everyone eats from the one platter rather than individual bowls, which is why it's a group order.
+- VISIT SEOUL (the Seoul Tourism Organization's site) lists the main branch at **3F Oryun Building, 34 Gukjegeumyung-ro 8-gil**, open **11:00 AM–3:00 PM and 5:00–9:00 PM, Monday to Friday**. That leaves a gap between 3 and 5 PM, so don't aim for a late lunch (per VISIT SEOUL, checked Dec 2026).
+- The same listing puts it **about 300 m from Exit 5 of Yeouido Station** (Line 5) and **about 350 m from Exit 1 of Saetgang Station** (Line 9), and notes that at lunchtime the queue reaches the end of the corridor.
+
+Sources: [Encyclopedia of Korean Culture – Manduguk](https://encykorea.aks.ac.kr/Article/E0017572), [Encyclopedia of Korean Culture – Eobokjaengban](https://encykorea.aks.ac.kr/Article/E0035978), [VISIT SEOUL – Jinjin Mandu](https://korean.visitseoul.net/restaurants/%EC%A7%84%EC%A7%84%EB%A7%8C%EB%91%90-KR/KOP003016) (checked December 2026)
+
 ## Check which branch — this matters
 
 **There are two in Yeouido, and they close on different days.**

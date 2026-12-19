@@ -46,6 +46,15 @@ Seomun Night Market has as much to look at as to eat. Every cart has its own sig
 - Kyabetsu-yaki is Osaka-style okonomiyaki packed with cabbage and cooked on a griddle. At the cart, say "캬베츠야끼 하나 주세요 (Kyabetsu-yaki hana juseyo)"
 - Payment differs by cart. Some have a card reader, others only show a bank-transfer sign, so bringing a little cash makes things easier
 
+## 🧵 Good to know about Seomun Market
+
+- **It was one of the three great markets of late Joseon.** The name means "West Gate Market", because it was held outside the west gate of the old Daegu fortress. It moved to its present site in Daesin-dong, built on filled-in marshland, in the early 1920s.
+- **At heart it is a textile market.** After the Korean War, backed by Daegu's textile industry, it grew into the country's biggest wholesale and retail cloth market. Fabric and silk still dominate, alongside dried seafood, tableware and clothing, in more than 4,000 shops.
+- **The daytime market keeps different hours.** It opens 9:00 AM to 6:00 PM and closes on the first and third Sundays of each month, with hours and closing days varying by shop (per the Korea Tourism Organization, checked Dec 2026). On a Friday or Saturday you can browse the fabric and dried-goods alleys in the daytime and stay on for the night market.
+- **Line 2 works too.** Besides Seomun Market Station on Line 3, Cheongnaeondeok Station on Line 2 is also close to the market.
+
+Sources: [Encyclopedia of Korean Culture, "Seomun Market"](https://encykorea.aks.ac.kr/Article/E0014104), [Korea Tourism Organization VISITKOREA](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=87243), [Wikipedia, Seomun Market](https://en.wikipedia.org/wiki/Seomun_Market) (checked December 2026)
+
 ## 🗓️ When to go
 
 The night market only opens on Friday, Saturday and Sunday evenings. In 2026 it reopened in March after the winter break and runs until December. If you are in Daegu on a weekday or in winter, keep in mind that you will only see the daytime market. If you enjoy markets, I also recommend [Ganghwa Pungmul Market — Turnip Kimchi and Bandaengi Meals](/en/posts/incheon-ganghwa-pungmul-market) on Ganghwa Island.

@@ -44,4 +44,15 @@ When I visited recently, there was a deal of 500 cc of draft beer for 3,000 won 
 
 It is not "insanely delicious", but it is a place I strangely think of from time to time. It suits anyone who wants to order one per person and finish with fried rice, and anyone who wants cheap draft beer and tteokbokki in Yeouido. For another pot dish in Yeouido, there is [Jungang Haejang Yeouido — Premium Beef Tripe Hot Pot](/en/posts/seoul-jungang-haejang-yeouido).
 
+## 🏛️ Around the restaurant: what else to see in Yeouido
+
+- **National Assembly** — by Exit 6 of National Assembly Station (Line 9). Tours of the plenary hall need a reservation, but the National Assembly Memorial Hall is open without one.
+- **KBS On** — KBS's broadcasting exhibition hall, about a 10-minute walk from Exit 4 of National Assembly Station. You can try things like a news-anchor segment or a virtual studio for free; it is closed on weekends and some public holidays.
+- **Yeouido Park** — a city park with woodland, lawns and an ecological pond, about a 10-minute walk from Exit 3 of National Assembly Station or Exit 3 of Yeouido Station (Lines 5 and 9).
+- **Yeouido Hangang Park** — right outside Exits 2 and 3 of Yeouinaru Station (Line 5), known for riverside cycling and "chimaek" (fried chicken with beer).
+
+The restaurant is closed on Sundays and KBS On on weekends, so a weekday lunch here pairs well with the Memorial Hall or KBS On (per the Yeongdeungpo-gu Office, checked Dec 2026).
+
+Sources: [Yeongdeungpo-gu Office, Tourist Attractions in Yeouido](https://www.ydp.go.kr/smartmedical-eng/contents.do?key=4643) (checked December 2026)
+
 > Written from a personal visit. Impressions of the taste are personal. Hours and the beer deal are **(as of Nov 2026)**; how long the deal lasts is unknown, so please check once more before you go.

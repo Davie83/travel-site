@@ -50,6 +50,16 @@ Around **1,000 stalls** — the largest market of its kind in Korea. "We'll do a
 
 Fruit, dried seafood, vegetables, clothes, household goods, tools. What stands out is how **busy** it is. This is not a market arranged for visitors; it is where people on the island actually shop, and the energy is completely different because of it.
 
+## 📜 Good to know before you go
+
+- **It has a long history.** According to the National Archives of Korea, the market began as a trading spot for travelling peddlers in the late Joseon period, formally opened in 1905, moved to Ido-dong as the "Nammun five-day market" in 1954, and settled at its current site in Dodu 1-dong in 1998. VisitJeju describes it as the Jeju five-day market with the longest tradition.
+- **Look for the "halmang jangteo" (grandmothers' market).** This is a corner where people aged 65 and over sell what they have gathered or made themselves — vegetables, medicinal herbs, home-made meju (fermented soybean blocks). It is often named as the feature that sets this market apart.
+- **Flowers, pottery and even livestock.** Besides produce and seafood, VisitJeju lists flowers and plants, onggi (traditional earthenware), clothing and sundries, and livestock among what is traded. It is worth walking past the food area.
+- **Market-day hours** — **8:00 AM to 6:00 PM**. There is public parking and separate men's and women's restrooms (per VisitJeju, checked Dec 2026).
+- **Location** — close to Jeju International Airport and Dodu Port, right by the island's coastal ring road (Route 1132), which makes it easy to fit in on an arrival or departure day.
+
+Sources: [VisitJeju – Jeju City Traditional 5-Day Market](https://www.visitjeju.net/en/detail/view?contentsid=CONT_000000000500748), [VisitJeju (Korean page)](https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500748), [National Archives of Korea – Traditional markets](https://theme.archives.go.kr/next/koreaOfRecord/traditionalMarket.do) (checked December 2026)
+
 ## 🧭 What to bring and plan for
 
 - **Closes at 6:00 PM.** Arrive by 4:00 PM at the latest unless you specifically want to watch stalls packing up.

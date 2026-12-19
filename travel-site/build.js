@@ -3223,6 +3223,8 @@ async function build() {
 
       writeFile(out, renderPage({
         out, code, current: m.cat, ogType: 'article',
+        // 보강하기 전까지 잠시 검색에서 빼 둘 글은 프론트매터에 noindex: true (Dec 2026, 애드센스 점검 4단계)
+        noindex: String(m.noindex) === 'true',
         title: titleWithSiteName(seoPostTitle(m, code), code), description: m.excerpt,
         ogImage: m.thumb || null,   // 글 사진이 있으면 그걸 미리보기로
         availability,
@@ -3255,7 +3257,7 @@ async function build() {
   </section>` : ''
         })
       }));
-      urls.push({ loc: out, pri: '0.8', lastmod: m.updated || m.date, alt: availability });
+      if (String(m.noindex) !== 'true') urls.push({ loc: out, pri: '0.8', lastmod: m.updated || m.date, alt: availability });
     }
 
     /* ---- 소개 / 문의 / 개인정보처리방침 / 여행 팁 ---- */

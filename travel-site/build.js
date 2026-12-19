@@ -68,7 +68,7 @@ const GENRE_PAGE_MIN = Number.isInteger(site.genrePageMin) ? site.genrePageMin :
    - 한식 계열 장르는 "한식 / korean food" 로도 찾히게 합니다.
    - 아래 맵은 장르 이름과 실제로 다르게 검색하는 말만 (예: 라멘 ↔ 라면). */
 const KR_CUISINE_GENRES = ['korean-bbq', 'korean-soup', 'korean-noodles', 'korean-seafood', 'bibimbap', 'korean-dumplings', 'bars-makgeolli',
-  'korean-hangover-soup', 'korean-sashimi', 'gomtang-seolleongtang', 'korean-set-meals'];
+  'korean-set-meals'];
 const GENRE_SEARCH_SYN = {
   'japanese-in-korea': '라면 ramen',
   'chinese-korean':    '중국집 짜장면 짜장 짬뽕',
@@ -1116,6 +1116,15 @@ ${list.map(p => pickCardHTML(p, base, code, t)).join('\n')}
     순서대로 엮어 보여줍니다. picks 는 [{slug, note}] — note 는 사람이 쓴
     한 줄 코멘트고, 사진·제목·링크는 그 slug 의 실제 글에서 그대로 가져옵니다
     (원본 글이 나중에 바뀌어도 모음글이 자동으로 최신 상태를 따라갑니다). */
+/** 모음글 프론트매터 picks: ["slug|메모", ...] → [{slug, note}] */
+function guidePicks(g) {
+  return (g.meta.picks || []).map(row => {
+    const s = String(row);
+    const i = s.indexOf('|');
+    return i < 0 ? null : { slug: s.slice(0, i).trim(), note: s.slice(i + 1).trim() };
+  }).filter(Boolean);
+}
+
 function guideListHTML(picks, postsBySlug, base, code, t) {
   const d = localeDir(code);
   const rows = picks.map((pick, i) => {
@@ -2220,7 +2229,8 @@ function homeGenresHTML(base, code, countsByGenre, t) {
   // 홈에서는 글이 2개 이상인 장르만 (한 곳짜리는 빈약해 보입니다). 글 많은 순.
   // 전체 목록은 /food 상단의 장르 칩 줄에 있습니다.
   const live = GENRES
-    .filter(g => (countsByGenre[g.slug] || 0) >= 2)
+    // Dec 2026: 색인되는 장르(GENRE_PAGE_MIN 이상)만 — 글 2개짜리 noindex 장르로 홈에서 링크하지 않습니다.
+    .filter(g => (countsByGenre[g.slug] || 0) >= Math.max(2, GENRE_PAGE_MIN))
     .sort((a, b) => (countsByGenre[b.slug] || 0) - (countsByGenre[a.slug] || 0));
   if (live.length < 3) return '';
   const chips = live.map(g => {
@@ -2912,7 +2922,8 @@ async function build() {
         .concat(site.categories.map(c => ({
           slug: c.slug, label: t.category[c.slug], n: inRegion.filter(p => p.meta.cat === c.slug).length
         })))
-        .map((x, i) => `<button class="rtab${i === 0 ? ' on' : ''}" type="button" data-cat="${x.slug}">${escapeHtml(x.label)}<span class="n">${x.n}</span></button>`)
+        .filter(x => x.slug === 'all' || x.n > 0)   // '여행지 0' 같은 빈 탭은 그리지 않습니다 (Dec 2026)
+          .map((x, i) => `<button class="rtab${i === 0 ? ' on' : ''}" type="button" data-cat="${x.slug}">${escapeHtml(x.label)}<span class="n">${x.n}</span></button>`)
         .join('\n        ');
 
       /* 동네 줄 — 글이 있는 동네가 2곳 이상일 때만. 필터가 아니라 각 동네
@@ -2960,6 +2971,9 @@ async function build() {
       if (inRegion.length) urls.push({ loc: d + `region/${r.slug}.html`, pri: '0.9', freq: 'weekly' });
     }
 
+    const postsBySlugAll = {};
+    posts.forEach(p => { postsBySlugAll[p.slug] = p; });
+
     /* ---- 동네 페이지 (/en/seoul/myeongdong 등) ----
        지역 안의 동네마다. 글이 AREA_PAGE_MIN 개 이상이면 색인, 그 미만은 noindex.
        region.html 을 재사용합니다 — 색 헤더 + 카테고리 탭이 그대로 붙습니다. */
@@ -2981,23 +2995,32 @@ async function build() {
         const indexed = inArea.length >= AREA_PAGE_MIN;
         const areaUrl = `${SITE_URL}/${cleanUrl(out)}`;
 
-        // 이 동네를 다룬 모음글(가이드)이 있으면 상단에 짧게 링크합니다
+        /* 이 동네를 다룬 모음글(가이드)이 있으면 그 글을 동네 페이지 안에 그대로 넣습니다.
+           Dec 2026 (애드센스 점검 2단계): 예전에는 /guides/ 에 따로 페이지가 있었는데, 동네 페이지와
+           같은 가게를 다시 나열하는 비슷한 페이지가 둘씩 생겨서 하나로 합쳤습니다.
+           옛 /guides/ 주소는 static/_redirects 에서 이 동네 페이지로 301 합니다. */
         const areaGuide = (byLocale[code].guides || []).find(g => g.meta.region === r.slug && g.meta.area === a.slug);
-        const guideBanner = areaGuide
-          ? `  <a class="guide-banner" href="${base}${d}guides/${areaGuide.slug}">${escapeHtml(t.guideBannerLabel)} →</a>`
+        const guideBanner = '';
+        const guideIntro = areaGuide
+          ? `  <div class="wrap page-intro area-guide" style="--r:var(--region-${r.slug})">\n` +
+            `    <h2 class="area-guide-title">${escapeHtml(areaGuide.meta.title)}</h2>\n` +
+            markdown(areaGuide.body) + '\n' +
+            guideListHTML(guidePicks(areaGuide), postsBySlugAll, base, code, t) +
+            `\n  </div>\n`
           : '';
 
         const tabs = [{ slug: 'all', label: t.all, n: inArea.length }]
           .concat(site.categories.map(c => ({
             slug: c.slug, label: t.category[c.slug], n: inArea.filter(p => p.meta.cat === c.slug).length
           })))
+          .filter(x => x.slug === 'all' || x.n > 0)   // '여행지 0' 같은 빈 탭은 그리지 않습니다 (Dec 2026)
           .map((x, i) => `<button class="rtab${i === 0 ? ' on' : ''}" type="button" data-cat="${x.slug}">${escapeHtml(x.label)}<span class="n">${x.n}</span></button>`)
           .join('\n        ');
 
         writeFile(out, renderPage({
           out, code, current: 'home', noindex: !indexed,
           title: `${title} — ${siteName(code)}`,
-          description: firstSentence(areaIntroTxt) || desc,
+          description: (areaGuide && areaGuide.meta.excerpt) || firstSentence(areaIntroTxt) || desc,
           availability: availFor(`${r.slug}/${a.slug}.html`,
             c => byLocale[c].posts.some(p => p.meta.region === r.slug && p.meta.area === a.slug)),
           headExtra: `<script type="application/ld+json">${JSON.stringify({
@@ -3018,7 +3041,7 @@ async function build() {
             regionName: escapeHtml(aName),
             regionEn: escapeHtml(a.slug),
             ...regionHeroParts(inArea, r.slug, base, code, t, { name: aName, parent: rName, href: base + d + 'region/' + r.slug }),
-            intro: pageIntroHTML(areaIntroTxt, r.slug),
+            intro: guideIntro || pageIntroHTML(areaIntroTxt, r.slug),
             routeShelf: guideBanner,
             near: nearWidgetHTML(t, code, 'region-grid'),
             tabs: tabs,
@@ -3344,7 +3367,10 @@ ${tocList}
     posts.forEach(p => { postsBySlug[p.slug] = p; });
     const hasGuide = (slug, c) => (byLocale[c].guides || []).some(x => x.slug === slug);
 
-    for (const g of (byLocale[code].guides || [])) {
+    /* Dec 2026: 모음글은 동네 페이지 안으로 옮겼습니다(위 '동네 페이지' 참고). 따로 만들지 않습니다.
+       되살리려면 GUIDE_PAGES 를 true 로 바꾸고 static/_redirects 의 /guides/ 줄을 지우세요. */
+    const GUIDE_PAGES = false;
+    for (const g of (GUIDE_PAGES ? (byLocale[code].guides || []) : [])) {
       const picks = (g.meta.picks || []).map(row => {
         const s = String(row);
         const i = s.indexOf('|');

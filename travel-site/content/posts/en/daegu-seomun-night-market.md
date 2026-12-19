@@ -15,7 +15,7 @@ info:
   - Performances|Fri–Sun 7:30 PM ~ 9:30 PM (as of Dec 2026)
   - Food|Hotteok · charcoal-grilled skewers · kyabetsu-yaki (from 8,000 won) and more
   - Getting there|Seomun Market Station, Daegu Metro Line 3
-  - Contact|053-256-6341 (Seomun Market)
+  - Contact|053-710-6353 (Seomun Market, per Korea Tourism Organization)
 ---
 
 I think I really like markets. Whenever I go to a famous market, I feel a little thrill even if I do nothing in particular. I love that feeling. Even people who are not from Daegu have probably at least heard the name Seomun Market.

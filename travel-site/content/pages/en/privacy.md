@@ -69,6 +69,8 @@ The site also uses Microsoft Clarity to understand how visitors use the pages an
 
 ## 7. Processors
 
+The site uses the following services to run.
+
 | Processor | Purpose |
 |---|---|
 | Cloudflare, Inc. | Website hosting, content delivery (CDN) and access logs |

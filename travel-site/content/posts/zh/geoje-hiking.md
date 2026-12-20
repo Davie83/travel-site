@@ -68,6 +68,15 @@ info:
 
 搭船和走路是兩種體驗。**如果有一整天，上午搭船，下午走路。**
 
+## 風之丘周邊，知道了更有味道
+
+- **風之丘**位在往海金剛的路上，從這裡往도장포村的方向下去，就在村子北邊的山丘。原本叫「띠밭늘」，2002 年起才用現在的名字。山丘的象徵——風車，是 2009 年 11 月建起來的。
+- 風之丘前方海上的岩石島就是**海金剛**。因為奇岩怪石的模樣像金剛山的海金剛而得名，也叫갈도、약초섬。屬於閑麗海上國立公園，1971 年被指定為名勝。
+- 海金剛真正的看點要在船上才看得到。遊覽船會經過**十字洞窟、獅子岩、彌勒岩、燭台岩**等，島的周邊也被視為日出、日落的名所。海金剛一帶的航路也和학동、구조라、外島、매물도相連。
+- **外島 Botania**分成整理成庭園的西島，和維持自然狀態的東島。維納斯花園（Venus Garden）和電視劇《冬季戀歌》的拍攝地很有名。參觀時間冬季是 08:30～17:00，夏季是 08:00～19:00（截至2026年12月，依韓國觀光公社資訊）。如果打算搭上午的船，建議一併確認各季節的結束時間。
+
+資料來源：[「대한민국 구석구석」（韓國觀光公社國內旅遊網站）風之丘](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=90c5cf0c-ff79-4b64-a3b9-afa02a465e46)、[韓國民族文化大百科全書「巨濟 海金剛」](https://encykorea.aks.ac.kr/Article/E0001885)、[VISITKOREA「Geojedo Haegeumgang Islets」](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110618)、[VISITKOREA「Oedo-Botania」](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110753)（2026年12月確認）
+
 ## 出發前
 
 - **有車會輕鬆很多。** 只靠大眾運輸在島上移動，會花掉一天裡很大一塊

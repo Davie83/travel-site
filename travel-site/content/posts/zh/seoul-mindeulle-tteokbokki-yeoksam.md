@@ -54,4 +54,13 @@ info:
 
 下次經過附近的時候，會不會又想起這裡呢？我一邊這麼想，一邊又好好吃完了一頓午餐。如果想找用炒飯收尾的即煮辣炒年糕店，汝矣島還有 [써니즉석떡볶이（Sunny） — 份量剛好，不夠就用炒飯補上的汝矣島即煮辣炒年糕](/zh/posts/seoul-sunny-jeuktteokbokki-yeouido)。
 
+## 🥘 即煮辣炒年糕從哪裡來
+
+- 辣炒年糕原本是用醬油調味的高級料理。以辣椒醬調味的紅色辣炒年糕成為街頭小吃而普及，是在韓戰之後。
+- 被視為即煮辣炒年糕始祖的地方是首爾中區的新堂洞。1953 年開業的마복림할머니집（Mabongnim Halmeonijip），使用辣椒醬混合춘장（黑豆醬）調成的醬料，並主打讓客人在餐桌上自己煮來吃的方式。
+- 1970 年代後期周邊辣炒年糕店增加，形成了「新堂洞辣炒年糕街」。1980 年代以每家店都設 DJ 台放音樂而聞名，現在被指定為首爾未來遺產。
+- 即煮辣炒年糕除了年糕，通常還會加蛋、粉絲、魚板、冷麵（쫄면）、泡麵等「사리（加料）」，最近也有店家加魷魚、蝦、起司。吃完後在鍋裡炒飯收尾也是熟悉的流程，首爾市 Media Hub 的報導還曾把這種炒飯收尾稱為「K-Dessert」。
+
+資料來源：[韓國農村振興廳 Webzine](https://rda.go.kr/webzine/2023/06/sub2-3.html)、[VISIT SEOUL「마복림할머니집」](https://korean.visitseoul.net/restaurants/MabongnimHalmeonijip/KOP8wjib6)、[韓國觀光公社 VISITKOREA「新堂洞辣炒年糕街」](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=79297)、[首爾市 Media Hub](https://mediahub.seoul.go.kr/archives/2013732)（2026年12月確認）
+
 > 這是親自去過之後寫下的紀錄，對味道的感想是個人口味。營業時間與公休日為**（截至2026年11月）**。

@@ -308,8 +308,8 @@ module.exports = {
       food:   'Prices, how to order, and how long the queue really is — before you join it.'
     },
     categoryIntro: {
-      travel: 'Notes from places in Korea we walked ourselves. Rather than a headline sight or two, the weight here is on the order we moved between them and how it actually went. We add the things that save you time on the day — entry fees, opening hours, when it gets crowded — and you can narrow by region and neighbourhood.',
-      food:   'Notes from places Koreans actually went to eat. Instead of star ratings, we write down roughly what it costs, how to order, when it gets busy, and whether it is comfortable for a visitor to sit down. So you can choose even if Korean food is unfamiliar, we include the spice level and the Korean name of the signature dish. Filter by type of food or by region.'
+      travel: 'Notes from places in Korea I walked myself. Rather than a headline sight or two, the weight here is on the order I moved between them and how it actually went. I add the things that save you time on the day — entry fees, opening hours, when it gets crowded — and you can narrow by region and neighbourhood.',
+      food:   'Notes from restaurants I, a Korean, actually went to eat at. Instead of star ratings, I write down roughly what it costs, how to order, when it gets busy, and whether it is comfortable for a visitor to sit down. So you can choose even if Korean food is unfamiliar, I include the spice level and the Korean name of the signature dish. Filter by type of food or by region.'
     },
 
     findByRegion: 'Browse by region',
@@ -338,7 +338,7 @@ module.exports = {
     faqOrder:  'How do I order in Korean?',
     faqClosed: 'Is there a closing day?',
     genreTitleTpl: 'Best {name} in Korea',
-    genreDescTpl:  '{name} places we actually visited, across Korea. Honest notes on price, how to order, and how tourist-friendly each spot is.',
+    genreDescTpl:  '{name} places I actually visited, across Korea. Honest notes on price, how to order, and how tourist-friendly each spot is.',
     genreIntroTpl: '{count} {name} write-ups, all from visits in person. Instead of star ratings, each notes the price range, how to order, the spice level, and whether it is comfortable for a visitor. Regions covered: {regions} — use the buttons below to filter.',
     genreTitles: {
       'korean-hangover-soup': 'Korean Hangover Soup, Tried in Person',
@@ -368,7 +368,7 @@ module.exports = {
       'western':           'Sit-down food that is not Korean: pasta, steak, tacos, burgers and pizza. It covers the cream gnocchi gratin at Far Niente in Sinsa-dong, Urban Garden on Jeongdong-gil, the beef-brisket and bracken pasta at Szimpatikus by Seoul Station, tacos in Yeouido and Mullae, Bas Burger in Yeoksam, Little Diner in Gangneung, Ijaemo Pizza on Jeju, the wine buffet at Mercure Magok, and the old-school Korean-Western cutlet at Haengun Donkkaseu in Wangsimni.\n**How to choose** — for a light meal, Bittles Taco in the food court of The Hyundai Seoul or The Taco Booth in front of Yeouido Station is easy. For a room worth going to, choose Urban Garden or Far Niente. Haengun Donkkaseu is not a Japanese-style cutlet but the old-school Korean-Western one, with brown sauce and a fried egg on top.\n**Good to know** — the unlimited wine buffet at Mercure Magok runs at dinner only, with a discount if you book on Naver. At Far Niente, a private room is available above a certain order amount.'
     },
     areaTitleTpl:  'Where to Eat in {area}, {region}',
-    areaDescTpl:   'Places in {area}, {region} that we have actually been to — with notes on routes, budget, and how to get there.',
+    areaDescTpl:   'Places in {area}, {region} that I have actually been to — with notes on routes, budget, and how to get there.',
     genreHomeTitle: 'What to eat?',
     genreHomeHint:  'Pick by dish',
     themeToggle: 'Switch light / dark',
@@ -456,7 +456,7 @@ module.exports = {
     mapPanelNote:   'A rough sketch map for a sense of distance — not an actual map.',
     mapPanelAttrib: 'Map © OpenStreetMap contributors /',
     guideBackSuffix: 'see all posts',
-    guideBannerLabel: 'See our picks for this neighborhood',
+    guideBannerLabel: 'See my picks for this neighborhood',
     searchPlaceholder: 'Search a place or food (e.g. Jeju, Korean BBQ, gukbap)',
     searchGo:      'Search',
     searchTitle:   'Search results',
@@ -841,7 +841,7 @@ module.exports = {
       food:   '排隊之前該知道的價位、點餐方式和等候時間。'
     },
     categoryIntro: {
-      travel: '這是我們親自在韓國走過的景點記錄。比起列出一兩個有名的地方，我們更著重在這些點之間是用什麼順序、怎麼移動的。也會補上門票、開放時間、什麼時候人多這些出發前知道就能省時間的事，並且可以按地區和街區篩選。',
+      travel: '這是我親自在韓國走過的景點記錄。比起列出一兩個有名的地方，我更著重在這些點之間是用什麼順序、怎麼移動的。也會補上門票、開放時間、什麼時候人多這些出發前知道就能省時間的事，並且可以按地區和街區篩選。',
       food:   '這是韓國人親自去吃過的餐廳記錄。不打星等，而是寫大概多少錢、怎麼點餐、什麼時候人多、遊客坐下來自不自在。為了讓不熟悉韓國菜的人也能挑，還加上了辣度和招牌菜的韓文寫法。可以用料理種類或地區來篩選。'
     },
 
@@ -871,7 +871,7 @@ module.exports = {
     faqOrder:  '用韓語怎麼點餐？',
     faqClosed: '有公休日嗎？',
     genreTitleTpl: '韓國{name}',
-    genreDescTpl:  '我們實際去過的{name}餐廳彙整。價位、點餐方式、對遊客是否友善，都據實記錄。',
+    genreDescTpl:  '我實際去過的{name}餐廳彙整。價位、點餐方式、對遊客是否友善，都據實記錄。',
     genreIntroTpl: '親自跑過、寫下來的{name}記錄共{count}篇。不打星等，而是寫價位、點餐方式、辣度，以及遊客坐下來自不自在。涵蓋地區：{regions}，可用下方按鈕篩選。',
     genreTitles: {
       'korean-hangover-soup': '韓式解酒湯（해장국），親自吃過的店',

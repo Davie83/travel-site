@@ -3264,7 +3264,9 @@ async function build() {
     for (const pg of pages) {
       const bodyMd = pg.body
         .replace(/\{\{email\}\}/g, site.email)
-        .replace(/\{\{siteName\}\}/g, siteName(code));
+        .replace(/\{\{siteName\}\}/g, siteName(code))
+        // 소개 페이지의 "전국 N곳" — 글 수가 늘어도 숫자가 맞도록 빌드 때 채웁니다 (Dec 2026).
+        .replace(/\{\{placeCount\}\}/g, String(byLocale[code].posts.filter(p => !DEMO_POSTS.has(p.slug)).length));
 
       /* 여행 팁 = 허브(/tips: intro + 항목별 목차) + 섹션별 개별 페이지(/tips/transport 등).
          한 파일(tips.md)에서 나오며, 섹션 본문은 개별 페이지에만 둡니다 (중복 콘텐츠 방지). */

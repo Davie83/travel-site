@@ -47,7 +47,7 @@ module.exports = {
 
     findByRegion: '지역으로 찾기',
 
-    heroTitle: '오늘, 한국에서 뭐 먹을까요?',
+    heroTitle: '외국인 친구에게 알려주듯 쓰는 한국 맛집 가이드',
 
     heroFlagLabel: '이런 곳만 보기',
 
@@ -314,7 +314,7 @@ module.exports = {
 
     findByRegion: 'Browse by region',
 
-    heroTitle: 'What should you eat in Korea today?',
+    heroTitle: 'A guide to Korean food, written the way I’d tell a friend visiting Korea.',
 
     heroFlagLabel: 'Show only',
 

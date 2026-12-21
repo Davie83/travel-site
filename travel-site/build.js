@@ -829,7 +829,7 @@ function splitSentencesAny(s) {
 }
 
 /** 본문 마크다운(리드 문단을 뺀 나머지)을 화면용으로 정리합니다. 원본 파일은 바꾸지 않습니다. */
-function tidyPostBody(md, m, code) {
+function tidyPostBody(md, m, code, slug) {
   let lines = String(md).replace(/\r\n/g, '\n').split('\n');
   // ④ 소제목 앞 이모지를 뺍니다 (모든 글에 같은 🌐·👥가 붙어 틀처럼 보이던 부분)
   lines = lines.map(l => l.replace(TIDY.headEmoji, '$1'));
@@ -888,7 +888,7 @@ function tidyPostBody(md, m, code) {
     kept.push(sec);
   }
 
-  let text = kept.map(s => s.join('\n')).join('\n');
+  let text = varySections(kept, m, code, slug).map(s => s.join('\n')).join('\n');
 
   // ③⑤ 맨 마지막 인용 상자(맺음말)를 걷어냅니다.
   //    "직접 다녀온 기록 / 맛은 개인 취향 / ○○ 기준, 방문 전 확인" 같은 문장은 모든 글에 같아서 빼고
@@ -909,6 +909,134 @@ function tidyPostBody(md, m, code) {
     }
   }
   return text;
+}
+
+/* ==========================================================================
+   글마다 뒷부분 구성 다르게 (2026-12-21)
+   모든 글이 '메뉴 풀이 → 외국인 방문자께 → 이런 분께 → 가기 전에'를 같은 이름, 같은 순서로
+   달고 있어 찍어낸 글처럼 보이던 부분입니다. .md 원본은 그대로 두고, 화면에 그릴 때만
+   ⑦ 글 종류(식당·카페·시장·여행지)에 맞는 순서 몇 가지 중 하나로 뒷부분 섹션을 배치하고,
+   ⑧ '외국인 방문자께'와 '가기 전에'가 둘 다 짧으면 한 섹션으로 합치고,
+   ⑨ 틀에서 온 소제목(메뉴 풀이, 이런 분께 …)은 같은 뜻의 자연스러운 이름 몇 개 중 하나로 바꾸고,
+   ⑩ 목록 앞의 ✅ ⚠️ 표시를 뺍니다.
+   고르는 기준은 글 주소(slug)의 해시라서, 빌드할 때마다 바뀌지 않고 한·영 글이 같은 모양이 됩니다.
+   글쓴이가 직접 지은 소제목은 건드리지 않습니다. 한국어·영어 글에만 적용합니다.
+   ========================================================================== */
+const VARY = {
+  kinds: {
+    ko: {
+      menu:    /^(?:메뉴 풀이|메뉴 읽는|메뉴판)/,
+      foreign: /외국인|여행자에게|여행자가 알아|처음이라면/,
+      suits:   /^(?:이런 분|어떤 사람|이런 사람|잘 맞는)|어울/,
+      before:  /^(?:가기 전|방문 전)/
+    },
+    en: {
+      menu:    /^(?:menu words|menu notes)/i,
+      foreign: /visitor|foreign|abroad|international/i,
+      suits:   /suits|^who (?:this|it)|^good for you|^go if|^good fit/i,
+      before:  /^(?:before you go|practical notes|good to know|worth knowing)/i
+    }
+  },
+  // 틀에서 나온 소제목만 바꿉니다 (이 목록에 똑같이 있는 것만). 글쓴이가 지은 제목은 그대로.
+  stock: {
+    ko: ['메뉴 풀이', '외국인 방문자께', '외국인에게', '외국인 여행자에게', '외국인이 알아두면 좋은 것들', '외국인 방문객이 알아둘 점',
+         '이런 분께', '이런 분께 어울립니다', '어떤 사람에게', '이런 사람에게', '잘 맞는 분, 아쉬울 수 있는 분',
+         '가기 전에', '가기 전에 알아둘 것', '가기 전 체크리스트'],
+    en: ['Menu words', 'Menu notes', 'For visitors', 'For foreign visitors', 'For visitors from abroad', 'For international visitors',
+         'A note for international visitors', 'What foreign visitors should know',
+         'Who it suits', 'Who this suits', 'Who this is for', "Who it's for", 'Good for you if', 'Go if', 'Good fit, or not',
+         'Before you go', 'Practical notes', 'Good to know', 'Worth knowing', 'Worth knowing before you go']
+  },
+  names: {
+    ko: {
+      menu:    ['메뉴 풀이', '처음 보는 이름들', '이름이 낯선 메뉴들'],
+      foreign: ['외국인 방문자께', '한국이 처음이라면', '외국인 친구에게 알려 준다면', '여행자가 알아두면 좋은 것'],
+      suits:   ['이런 분께', '누구에게 맞을까', '잘 맞는 사람, 아쉬울 수 있는 사람'],
+      before:  ['가기 전에', '가기 전에 알아둘 것', '찾아가기 전에']
+    },
+    en: {
+      menu:    ['Menu words', 'Names you might not know', 'Words on the menu'],
+      foreign: ['For visitors', 'If it is your first time in Korea', 'What I would tell a friend visiting', 'Good to know as a visitor'],
+      suits:   ['Who it suits', 'Is it for you?', 'Who will like it, and who might not'],
+      before:  ['Before you go', 'Before you head over', 'Worth knowing first']
+    }
+  },
+  // 글 종류별로 뒷부분 섹션을 놓는 순서 (빠진 섹션은 건너뜀)
+  orders: {
+    restaurant: [['menu', 'foreign', 'suits', 'before'], ['menu', 'suits', 'before', 'foreign'],
+                 ['suits', 'menu', 'foreign', 'before'], ['menu', 'before', 'foreign', 'suits']],
+    cafe:       [['suits', 'before', 'foreign', 'menu'], ['before', 'suits', 'menu', 'foreign'], ['menu', 'suits', 'before', 'foreign']],
+    market:     [['before', 'menu', 'foreign', 'suits'], ['menu', 'before', 'suits', 'foreign'], ['foreign', 'menu', 'before', 'suits']],
+    travel:     [['before', 'foreign', 'suits', 'menu'], ['suits', 'before', 'foreign', 'menu'], ['foreign', 'before', 'suits', 'menu']]
+  },
+  mergeMaxItems: 5
+};
+
+/** 글 주소로 정해지는 0~(n-1) 사이 숫자. salt 로 항목마다 다른 값을 씁니다. */
+function slugPick(slug, n, salt) {
+  let h = 2166136261;
+  for (const ch of String(slug) + '|' + salt) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return n > 0 ? h % n : 0;
+}
+function postKind(m) {
+  if (m.cat === 'travel') return 'travel';
+  const g = genreOf(m);
+  if (g && g.slug === 'cafe-dessert') return 'cafe';
+  const keys = (m.tagKeys || []).map(String).join(' ');
+  if (/시장|야시장|오일장|market/i.test(keys)) return 'market';
+  return 'restaurant';
+}
+function sectionKind(head, L) {
+  const h = String(head).replace(/^#{2,3}\s+/, '').trim();
+  for (const [k, re] of Object.entries(VARY.kinds[L])) if (re.test(h)) return k;
+  return null;
+}
+function varySections(secs, m, code, slug) {
+  const L = code === 'ko' || code === 'en' ? code : null;
+  // ⑩ ✅ ⚠️ 표시 (모든 언어) — 맨 끝에서 뺍니다. 소제목을 고를 때 ⚠️ 줄이 있는지 먼저 봅니다.
+  //    목록 기호 없이 ✅로 시작하는 줄(한 문단으로 뭉쳐 보이던 2편)은 목록으로 그립니다.
+  const unmark = list => list.map(sec => sec.map(l => l.replace(/^(\s*[-*]\s+)?(?:✅|⚠️|⚠)\s*/u, (_, b) => b || '- ')));
+  if (!L || !slug) return unmark(secs);
+  const isH2 = sec => /^##\s/.test(sec[0] || '');
+  const kinds = secs.map(sec => isH2(sec) ? sectionKind(sec[0], L) : null);
+
+  // ⑧ 외국인 안내 + 가기 전에 — 둘 다 짧으면 하나로
+  const fi = kinds.indexOf('foreign'), bi = kinds.indexOf('before');
+  if (fi > 0 && bi > 0) {
+    const items = sec => sec.slice(1).filter(l => /^\s*[-*]\s+/.test(l)).length;
+    const prose = sec => sec.slice(1).filter(l => l.trim() && !/^\s*[-*]\s+/.test(l)).length;
+    const f = secs[fi], b = secs[bi];
+    if (items(f) + items(b) <= VARY.mergeMaxItems && prose(f) === 0 && prose(b) === 0) {
+      const body = l => l.slice(1).filter(x => x.trim());
+      secs[bi] = [b[0], ''].concat(body(b), body(f), ['']);
+      secs = secs.filter((_, i) => i !== fi);
+      kinds.splice(fi, 1);
+    }
+  }
+
+  // ⑦ 뒷부분(틀 섹션이 이어지는 꼬리)의 순서
+  let start = secs.length;
+  while (start > 1 && kinds[start - 1]) start--;
+  if (secs.length - start >= 2) {
+    const opts = VARY.orders[postKind(m)];
+    const order = opts[slugPick(slug, opts.length, 'order')];
+    const tail = secs.slice(start).map((sec, i) => ({ sec, k: kinds[start + i], i }));
+    tail.sort((a, b) => (order.indexOf(a.k) - order.indexOf(b.k)) || (a.i - b.i));
+    secs = secs.slice(0, start).concat(tail.map(x => x.sec));
+  }
+
+  // ⑨ 틀에서 온 소제목 이름
+  const stock = new Set(VARY.stock[L]);
+  return unmark(secs.map(sec => {
+    if (!isH2(sec)) return sec;
+    const title = sec[0].replace(/^##\s+/, '').trim();
+    const k = sectionKind(sec[0], L);
+    if (!k || !stock.has(title)) return sec;
+    let names = VARY.names[L][k];
+    // '잘 맞는 사람, 아쉬울 수 있는 사람'은 아쉬운 점(⚠️) 줄이 실제로 있는 글에만
+    if (k === 'suits' && !sec.some(l => /^\s*[-*]\s+(?:⚠️|⚠)/u.test(l))) names = names.slice(0, 2);
+    return ['## ' + names[slugPick(slug, names.length, k)]].concat(sec.slice(1));
+  }));
 }
 
 /** '한눈에 보기' 표 아래 안내 한 줄 — 영업시간 줄이 있는 글에만. */
@@ -3276,7 +3404,7 @@ async function build() {
           mapBtn: mapBtnHTML,
           side: sideHTML,
           sideLabel: escapeHtml(t.nearby || ''),
-          content: markdown(tidyPostBody(restMd, m, code)),
+          content: markdown(tidyPostBody(restMd, m, code, p.slug)),
           adTop: adSlotHTML('post-top'), adBottom: adSlotHTML('post-bottom'),
           reactions: reactionsHTML(p.slug, t),
           related: rel.length ? `<section class="related">

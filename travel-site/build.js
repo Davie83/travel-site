@@ -833,6 +833,23 @@ function tidyPostBody(md, m, code, slug) {
   let lines = String(md).replace(/\r\n/g, '\n').split('\n');
   // ④ 소제목 앞 이모지를 뺍니다 (모든 글에 같은 🌐·👥가 붙어 틀처럼 보이던 부분)
   lines = lines.map(l => l.replace(TIDY.headEmoji, '$1'));
+  // ③⑤ 맨 마지막 인용 상자(맺음말)를 걷어냅니다. 섹션 순서를 바꾸기(⑦) 전에 해야
+  //    상자가 글 중간으로 따라가지 않습니다.
+  //    "직접 다녀온 기록 / 맛은 개인 취향 / ○○ 기준, 방문 전 확인" 같은 문장은 모든 글에 같아서 빼고
+  //    (같은 안내는 소개 페이지와 '한눈에 보기' 표 아래 한 줄에 있습니다),
+  //    그 밖의 문장(예: "추워지니 짬뽕이 생각날 때 또 들를 생각입니다.")은 상자 없이 마지막 문단으로 남깁니다.
+  {
+    let end = lines.length - 1;
+    while (end >= 0 && !lines[end].trim()) end--;
+    if (end >= 0 && /^\s*>/.test(lines[end])) {
+      let start = end;
+      while (start > 0 && /^\s*>/.test(lines[start - 1])) start--;
+      const quote = lines.slice(start, end + 1).map(l => l.replace(/^\s*>\s?/, '')).join(' ');
+      const boiler = TIDY.closingBoiler[code] || TIDY.closingBoiler.en;
+      const keep = splitSentencesAny(quote).filter(x => !boiler.test(x));
+      lines.splice(start, end - start + 1, ...(keep.length ? [keep.join(' ')] : []));
+    }
+  }
   // ⑥ 주문 카드가 이미 보여주는 "주문할 때는 '○○ 주세요'라고 하면 된다" 문장을 본문 목록에서 뺍니다
   if (m.cat === 'food' && m.order) {
     const order = String(m.order);
@@ -890,24 +907,6 @@ function tidyPostBody(md, m, code, slug) {
 
   let text = varySections(kept, m, code, slug).map(s => s.join('\n')).join('\n');
 
-  // ③⑤ 맨 마지막 인용 상자(맺음말)를 걷어냅니다.
-  //    "직접 다녀온 기록 / 맛은 개인 취향 / ○○ 기준, 방문 전 확인" 같은 문장은 모든 글에 같아서 빼고
-  //    (같은 안내는 소개 페이지와 '한눈에 보기' 표 아래 한 줄에 있습니다),
-  //    그 밖의 문장(예: "추워지니 짬뽕이 생각날 때 또 들를 생각이다.")은 상자 없이 마지막 문단으로 남깁니다.
-  {
-    const ls = text.split('\n');
-    let end = ls.length - 1;
-    while (end >= 0 && !ls[end].trim()) end--;
-    if (end >= 0 && /^\s*>/.test(ls[end])) {
-      let start = end;
-      while (start > 0 && /^\s*>/.test(ls[start - 1])) start--;
-      const quote = ls.slice(start, end + 1).map(l => l.replace(/^\s*>\s?/, '')).join(' ');
-      const boiler = TIDY.closingBoiler[code] || TIDY.closingBoiler.en;
-      const keep = splitSentencesAny(quote).filter(x => !boiler.test(x));
-      ls.splice(start, end - start + 1, ...(keep.length ? [keep.join(' ')] : []));
-      text = ls.join('\n');
-    }
-  }
   return text;
 }
 

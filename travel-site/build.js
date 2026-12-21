@@ -787,7 +787,11 @@ function spicyHTML(m, t) {
       그 줄에 시간·가격이 아닌 문장(대기, 추천 등)이 있으면 그 문장만 남깁니다.
    ③ 맺음말 상자의 "가격·영업시간은 ○○ 기준" 안내 문장을 빼고,
       같은 안내는 '한눈에 보기' 표 아래 한 줄로 한 번만 보여줍니다.
-   ②③은 표에 영업시간 줄이 있는 글에만 적용합니다 (정보가 사라지지 않게).
+   ②는 표에 영업시간 줄이 있는 글에만 적용합니다 (정보가 사라지지 않게).
+   (2026-12-21 사람 냄새 점검에서 추가)
+   ④ 소제목 앞 이모지(🌐 👥 …)를 뺍니다.
+   ⑤ 맺음말 상자를 통째로 걷어내고, 상자 안의 개인 문장만 마지막 문단으로 남깁니다 (모든 언어).
+   ⑥ 주문 카드와 겹치는 "○○ 주세요라고 하면 된다" 문장을 본문 목록에서 뺍니다.
    ========================================================================== */
 const TIDY = {
   photoHead: /^##\s+(?:\S+\s+)?(?:사진으로 보면|What it looks like|写真で見ると|看照片)/,
@@ -804,20 +808,41 @@ const TIDY = {
     ko: /\d{1,2}\s*[:시]|\d[\d,]*\s*원|만\s?원|휴무|쉬는|쉰다|브레이크|라스트\s?오더|연중무휴|24시간|영업|확인/,
     en: /\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2}|₩|\bwon\b|KRW|closed|closing|break ?time|last order|open (?:daily|every|24)|24 hours|\bhours\b|check|confirm|verify/i
   },
-  closingNote: {
-    ko: /(?:가격|영업\s?시간).*(?:기준|확인|바뀌|변동)/,
-    en: /(?:prices?|hours).*(?:as of|check|change)/i
-  },
-  infoHours: /영업|시간|hours|open/i
+  infoHours: /영업|시간|hours|open/i,
+  // ④ 소제목 앞에 붙은 이모지 (🌐 외국인 방문자께, 👥 이런 분께 …)
+  headEmoji: /^(#{2,3}\s+)(?:[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}][\u{FE0F}\u{200D}\u{20E3}\p{Extended_Pictographic}]*\s*)+/u,
+  // ⑤ 맺음말 상자의 "직접 다녀온 기록 / 개인 취향 / ○○ 기준, 방문 전 확인" 문장
+  closingBoiler: {
+    ko: /직접|실제로|여러 번|이 글은|기록|경험|개인|취향|입맛|기준|확인|바뀔|바뀌|달라|변동|정리|사람마다|영업\s?시간|가격|요금|이용 시간/,
+    en: /personal|first-hand|firsthand|in person|visit|record|written|write-up|based on|put together|taste|opinion|subjective|as of|check|change|confirm|verify|vary|varies|differ|shift|prices? and hours|hours and prices/i,
+    ja: /実際|個人|記録|訪問|好み|感じ方|時点|確認|変わ|変更|基準|体験|経験|人によ|営業時間|価格|料金/,
+    zh: /實際|親自|個人|記錄|紀錄|造訪|拜訪|口味|喜好|為準|截至|確認|變動|變更|改變|經驗|體驗|因人|營業時間|價格|費用/
+  }
 };
 
 function splitSentences(s) {
   return String(s).split(/(?<=[.!?。])\s+/).map(x => x.trim()).filter(Boolean);
 }
+/** 한·영 문장은 마침표 뒤 공백으로, 일·중 문장은 。！？ 바로 뒤에서 나눕니다. (2026.08 같은 숫자 안의 점은 나누지 않습니다) */
+function splitSentencesAny(s) {
+  return String(s).split(/(?<=[.!?])\s+|(?<=[。！？])/).map(x => x.trim()).filter(Boolean);
+}
 
 /** 본문 마크다운(리드 문단을 뺀 나머지)을 화면용으로 정리합니다. 원본 파일은 바꾸지 않습니다. */
 function tidyPostBody(md, m, code) {
-  const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+  let lines = String(md).replace(/\r\n/g, '\n').split('\n');
+  // ④ 소제목 앞 이모지를 뺍니다 (모든 글에 같은 🌐·👥가 붙어 틀처럼 보이던 부분)
+  lines = lines.map(l => l.replace(TIDY.headEmoji, '$1'));
+  // ⑥ 주문 카드가 이미 보여주는 "주문할 때는 '○○ 주세요'라고 하면 된다" 문장을 본문 목록에서 뺍니다
+  if (m.cat === 'food' && m.order) {
+    const order = String(m.order);
+    lines = lines.flatMap(l => {
+      const b = l.match(/^(\s*[-*]\s+)(.*)$/);
+      if (!b || !b[2].includes(order)) return [l];
+      const rest = splitSentencesAny(b[2]).filter(x => !x.includes(order));
+      return rest.length ? [b[1] + rest.join(' ')] : [];
+    });
+  }
   const hasHoursRow = Array.isArray(m.info) &&
     m.info.some(r => TIDY.infoHours.test(String(r).split('|')[0] || ''));
   const L = code === 'ko' || code === 'en' ? code : null;
@@ -865,8 +890,11 @@ function tidyPostBody(md, m, code) {
 
   let text = kept.map(s => s.join('\n')).join('\n');
 
-  // ③ 맨 마지막 인용 상자(맺음말)의 "가격·영업시간은 ○○ 기준" 문장
-  if (L && hasHoursRow) {
+  // ③⑤ 맨 마지막 인용 상자(맺음말)를 걷어냅니다.
+  //    "직접 다녀온 기록 / 맛은 개인 취향 / ○○ 기준, 방문 전 확인" 같은 문장은 모든 글에 같아서 빼고
+  //    (같은 안내는 소개 페이지와 '한눈에 보기' 표 아래 한 줄에 있습니다),
+  //    그 밖의 문장(예: "추워지니 짬뽕이 생각날 때 또 들를 생각이다.")은 상자 없이 마지막 문단으로 남깁니다.
+  {
     const ls = text.split('\n');
     let end = ls.length - 1;
     while (end >= 0 && !ls[end].trim()) end--;
@@ -874,9 +902,9 @@ function tidyPostBody(md, m, code) {
       let start = end;
       while (start > 0 && /^\s*>/.test(ls[start - 1])) start--;
       const quote = ls.slice(start, end + 1).map(l => l.replace(/^\s*>\s?/, '')).join(' ');
-      const keep = splitSentences(quote).filter(x => !TIDY.closingNote[L].test(x));
-      const repl = keep.length ? ['> ' + keep.join(' ')] : [];
-      ls.splice(start, end - start + 1, ...repl);
+      const boiler = TIDY.closingBoiler[code] || TIDY.closingBoiler.en;
+      const keep = splitSentencesAny(quote).filter(x => !boiler.test(x));
+      ls.splice(start, end - start + 1, ...(keep.length ? [keep.join(' ')] : []));
       text = ls.join('\n');
     }
   }
@@ -1790,13 +1818,13 @@ const AREA_INTRO = {
   },
   en: {
     lead: (r, a, n, f, tv) =>
-      (f && tv) ? `${n} places in ${a}, ${r}, that we visited in person — a mix of where to eat and what to see.`
-      : tv      ? `${n} places to visit in ${a}, ${r}, that we went to in person.`
-      :           `${n} restaurants in ${a}, ${r}, that we ate at in person.`,
+      (f && tv) ? `${n} places in ${a}, ${r}, that I visited in person — a mix of where to eat and what to see.`
+      : tv      ? `${n} places to visit in ${a}, ${r}, that I went to in person.`
+      :           `${n} restaurants in ${a}, ${r}, that I ate at in person.`,
     food:   gs => `Mostly ${gs.join(', ')}.`,
     travel:     `Most of them are spots you take in on foot.`,
     closers: [
-      `We note the price range, how to order, and when it gets busy — the things worth knowing before you go.`,
+      `I note the price range, how to order, and when it gets busy — the things worth knowing before you go.`,
       `Each write-up covers how tourist-friendly the place is and how ordering works.`,
       `Open any entry below for its map and how it fits into a route.`,
     ],
